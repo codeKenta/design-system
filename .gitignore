@@ -1,0 +1,15 @@
+node_modules/
+dist/
+storybook-static/
+coverage/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+# Vitest browser mode screenshots on failure
+__screenshots__/

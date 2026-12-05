@@ -18,12 +18,17 @@
     "access": "restricted"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('./dist/index.js')\"",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run"
   },
   "devDependencies": {
-    "@ds/eslint-config": "workspace:*"
+    "@ds/eslint-config": "workspace:*",
+    "@types/culori": "4.0.1"
+  },
+  "dependencies": {
+    "culori": "4.0.2",
+    "zod": "4.6.7"
   }
 }

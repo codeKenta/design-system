@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, lint, test (incl. a11y matrix), build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium for Storybook tests
+        run: pnpm --filter @ds/storybook exec playwright install --with-deps chromium
+
+      - name: Format
+        run: pnpm format:check
+
+      # test runs every story's play function + axe (WCAG 2.2 A/AA) in every brand × mode.
+      - name: Typecheck, lint, test, build
+        run: pnpm turbo run typecheck lint test build
+        env:
+          TURBO_TELEMETRY_DISABLED: 1
+          STORYBOOK_DISABLE_TELEMETRY: 1

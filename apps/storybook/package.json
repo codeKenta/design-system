@@ -1,0 +1,39 @@
+{
+  "name": "@ds/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:visual": "storybook build --quiet && node scripts/visual.mjs",
+    "test:visual:update": "storybook build --quiet && node scripts/visual.mjs --update-snapshots"
+  },
+  "dependencies": {
+    "@ds/react": "workspace:*",
+    "@ds/theme": "workspace:*",
+    "@ds/tokens": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@ds/eslint-config": "workspace:*",
+    "@playwright/test": "1.65.2",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vanilla-extract/vite-plugin": "5.2.6",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.65.2",
+    "storybook": "11.0.2",
+    "vite": "8.4.1"
+  }
+}

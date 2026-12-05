@@ -1,0 +1,34 @@
+{
+  "name": "@ds/theme",
+  "version": "0.0.0",
+  "description": "vanilla-extract theme contract, build-time theme CSS and runtime theme application.",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ds/tokens": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
+    "@vanilla-extract/dynamic": "2.1.5"
+  },
+  "devDependencies": {
+    "@ds/eslint-config": "workspace:*"
+  }
+}

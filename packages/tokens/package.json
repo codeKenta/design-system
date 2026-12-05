@@ -1,0 +1,29 @@
+{
+  "name": "@ds/tokens",
+  "version": "0.0.0",
+  "description": "Token schema, brand definitions and theme resolution. Framework-agnostic.",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@ds/eslint-config": "workspace:*"
+  }
+}

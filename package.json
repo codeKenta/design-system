@@ -1,0 +1,32 @@
+{
+  "name": "design-system",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "storybook": "pnpm --filter @ds/storybook dev",
+    "test:visual": "pnpm --filter @ds/storybook test:visual",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.4",
+    "eslint": "9.39.5",
+    "jsdom": "^31.0.1",
+    "prettier": "3.10.2",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

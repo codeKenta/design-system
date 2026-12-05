@@ -263,6 +263,14 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
 - Checkbox, Radio and Switch are native `<input>`s (not Radix): they submit with forms, need no
   JavaScript to toggle and get keyboard behaviour (Space, radio arrow keys) from the browser. An
   invisible input sits over a token-styled indicator; states are styled with sibling selectors.
+- Select is a native `<select>` (not Radix Select), for the same reasons: the browser's own list
+  works with keyboard, screen readers, touch and forms, and needs no JavaScript. Only the closed
+  field is token-styled; the open list is the browser's. A Radix listbox can be added later if
+  styled option lists are needed.
+- Choice lists (Select, RadioGroup) take `options: { value, label, disabled? }[]`, which is
+  serialisable, so a generated UI can fill them.
+- Error messages come before hints in `aria-describedby`, and carry an icon so colour is not the
+  only signal. They are not live regions: they are read when the control gets focus.
 - Loading buttons stay focusable (`aria-disabled` + `aria-busy`) and keep their colours, so their
   text still has to meet contrast.
 

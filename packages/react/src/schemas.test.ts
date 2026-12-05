@@ -7,6 +7,13 @@ type JsonProperty = { description?: string; enum?: unknown[]; anyOf?: JsonProper
 const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
   Avatar: { alt: 'Ada Lovelace', fallback: 'AL' },
   Checkbox: { label: 'Accept terms' },
+  FormField: { label: 'Email' },
+  RadioGroup: {
+    legend: 'Delivery',
+    name: 'delivery',
+    options: [{ value: 'standard', label: 'Standard' }],
+  },
+  Select: { options: [{ value: 'se', label: 'Sweden' }] },
   IconButton: { label: 'Close' },
   Radio: { label: 'Standard delivery' },
   Switch: { label: 'Notifications' },

@@ -17,8 +17,8 @@ turned into CSS custom properties, with a light and a dark mode per brand. See
 ## Requirements
 
 - Node 24 (`.nvmrc`)
-- pnpm 12 (pinned in `package.json`). Corepack (0.36 and older) cannot launch pnpm 12, which ships as
-  a native binary: install pnpm itself, e.g. `npm i -g pnpm@12`.
+- pnpm 11 (pinned in `package.json`; `corepack enable` picks it up). Stay on pnpm 11 for now:
+  corepack (0.36 and older) cannot launch pnpm 12, which ships as a native binary.
 - Docker, for visual regression tests only.
 
 ## Commands

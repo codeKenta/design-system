@@ -1,4 +1,12 @@
 import type { z } from 'zod';
+import { buttonSchema } from './components/atoms/Button/Button.schema';
+import { checkboxSchema } from './components/atoms/Checkbox/Checkbox.schema';
+import { iconButtonSchema } from './components/atoms/IconButton/IconButton.schema';
+import { inputSchema } from './components/atoms/Input/Input.schema';
+import { labelSchema } from './components/atoms/Label/Label.schema';
+import { radioSchema } from './components/atoms/Radio/Radio.schema';
+import { switchSchema } from './components/atoms/Switch/Switch.schema';
+import { textareaSchema } from './components/atoms/Textarea/Textarea.schema';
 import { avatarSchema } from './components/atoms/Avatar/Avatar.schema';
 import { badgeSchema } from './components/atoms/Badge/Badge.schema';
 import { headingSchema } from './components/atoms/Heading/Heading.schema';
@@ -29,6 +37,14 @@ export interface ComponentSchemaEntry {
  * so apps do not load Zod).
  */
 export const componentSchemas = {
+  Button: { layer: 'atoms', schema: buttonSchema },
+  Checkbox: { layer: 'atoms', schema: checkboxSchema },
+  IconButton: { layer: 'atoms', schema: iconButtonSchema },
+  Input: { layer: 'atoms', schema: inputSchema },
+  Label: { layer: 'atoms', schema: labelSchema },
+  Radio: { layer: 'atoms', schema: radioSchema },
+  Switch: { layer: 'atoms', schema: switchSchema },
+  Textarea: { layer: 'atoms', schema: textareaSchema },
   Avatar: { layer: 'atoms', schema: avatarSchema },
   Badge: { layer: 'atoms', schema: badgeSchema },
   Heading: { layer: 'atoms', schema: headingSchema },
@@ -49,6 +65,14 @@ export const componentSchemas = {
 export type ComponentName = keyof typeof componentSchemas;
 
 export {
+  buttonSchema,
+  checkboxSchema,
+  iconButtonSchema,
+  inputSchema,
+  labelSchema,
+  radioSchema,
+  switchSchema,
+  textareaSchema,
   avatarSchema,
   badgeSchema,
   headingSchema,

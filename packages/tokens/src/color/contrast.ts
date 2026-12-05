@@ -23,11 +23,8 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   { foreground: 'text', backgrounds: surfaces, minimum: TEXT_CONTRAST },
   { foreground: 'textMuted', backgrounds: surfaces, minimum: TEXT_CONTRAST },
   { foreground: 'textInverse', backgrounds: ['surfaceInverse'], minimum: TEXT_CONTRAST },
-  {
-    foreground: 'borderStrong',
-    backgrounds: ['background', 'surface'],
-    minimum: NON_TEXT_CONTRAST,
-  },
+  // Boundaries of form controls (inputs, unchecked checkboxes, switch tracks): WCAG 1.4.11.
+  { foreground: 'borderStrong', backgrounds: surfaces, minimum: NON_TEXT_CONTRAST },
   { foreground: 'focusRing', backgrounds: surfaces, minimum: NON_TEXT_CONTRAST },
   ...INTENTS.flatMap((intent): ContrastPair[] => [
     {

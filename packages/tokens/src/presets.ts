@@ -204,4 +204,15 @@ export const COMPONENT_DEFAULTS: ComponentTokens = {
     paddingY: S['0.5'],
     radius: '{semantic.radius.pill}',
   },
+  input: {
+    paddingX: '{semantic.space.sm}',
+    paddingY: '{semantic.space.xs}',
+    radius: '{semantic.radius.control}',
+    borderWidth: '{semantic.borderWidth.default}',
+  },
+  // Box size is literal: a checkbox should not shrink with density (target size, WCAG 2.5.8).
+  checkbox: {
+    size: S['5'],
+    radius: R.xs,
+  },
 };

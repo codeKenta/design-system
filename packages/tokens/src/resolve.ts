@@ -119,13 +119,7 @@ function resolveColors(
   b.accessible('text', 'neutral', light ? 900 : 50, surfaces, TEXT_CONTRAST);
   b.accessible('textMuted', 'neutral', light ? 600 : 400, surfaces, TEXT_CONTRAST);
   b.accessible('textInverse', 'neutral', light ? 50 : 900, ['surfaceInverse'], TEXT_CONTRAST);
-  b.accessible(
-    'borderStrong',
-    'neutral',
-    light ? 400 : 500,
-    ['background', 'surface'],
-    NON_TEXT_CONTRAST,
-  );
+  b.accessible('borderStrong', 'neutral', light ? 400 : 500, surfaces, NON_TEXT_CONTRAST);
 
   for (const intent of INTENTS) resolveIntent(b, intent, mode, palettes[intent]);
 

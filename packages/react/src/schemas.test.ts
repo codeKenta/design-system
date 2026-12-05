@@ -6,6 +6,10 @@ type JsonProperty = { description?: string; enum?: unknown[]; anyOf?: JsonProper
 /** Smallest valid props for components with required props. Others accept `{}`. */
 const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
   Avatar: { alt: 'Ada Lovelace', fallback: 'AL' },
+  Checkbox: { label: 'Accept terms' },
+  IconButton: { label: 'Close' },
+  Radio: { label: 'Standard delivery' },
+  Switch: { label: 'Notifications' },
   Heading: { as: 'h2' },
   Link: { href: '/' },
   Spinner: { label: 'Loading' },
@@ -50,5 +54,13 @@ describe('Link schema refinements', () => {
     ).toBe(true);
     expect(schema.safeParse({}).success).toBe(false);
     expect(schema.safeParse({ asChild: true }).success).toBe(true);
+  });
+});
+
+describe('Button schema refinements', () => {
+  it('requires loadingLabel while loading', () => {
+    const { schema } = componentSchemas.Button;
+    expect(schema.safeParse({ loading: true }).success).toBe(false);
+    expect(schema.safeParse({ loading: true, loadingLabel: 'Saving' }).success).toBe(true);
   });
 });

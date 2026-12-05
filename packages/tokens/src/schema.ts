@@ -206,6 +206,16 @@ export const componentSchema = {
     paddingY: 'space',
     radius: 'radius',
   },
+  input: {
+    paddingX: 'space',
+    paddingY: 'space',
+    radius: 'radius',
+    borderWidth: 'borderWidth',
+  },
+  checkbox: {
+    size: 'space',
+    radius: 'radius',
+  },
 } as const satisfies SchemaNode;
 
 export type SemanticSchema = typeof semanticSchema;

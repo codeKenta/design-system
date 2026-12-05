@@ -260,6 +260,11 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
 - `asChild` (Radix Slot) where shadcn has it, e.g. Button as a link.
 - Forms: FormField wires `id`, `aria-describedby` (hint + error), `aria-invalid` and `required`
   onto its control.
+- Checkbox, Radio and Switch are native `<input>`s (not Radix): they submit with forms, need no
+  JavaScript to toggle and get keyboard behaviour (Space, radio arrow keys) from the browser. An
+  invisible input sits over a token-styled indicator; states are styled with sibling selectors.
+- Loading buttons stay focusable (`aria-disabled` + `aria-busy`) and keep their colours, so their
+  text still has to meet contrast.
 
 ### 7.4 Generative-UI readiness (no renderer in v1)
 

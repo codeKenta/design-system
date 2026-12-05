@@ -27,7 +27,7 @@ Status: draft, agreed in planning interview 2026-12-05.
 | Modes                  | Every brand has `light` and `dark`                                                                                            | Requirement                                                                                                      |
 | Brands in v1           | 2 invented brands (see §5)                                                                                                    | Proves multi-brand switching and the a11y matrix                                                                 |
 | Theme application      | Build-time CSS per brand × mode **and** runtime injection                                                                     | Fast first paint for known brands; instant preview for generated ones                                            |
-| Responsive             | Primitives accept responsive values, using breakpoints as tokens                                                              | Generated UIs adapt without custom CSS                                                                           |
+| Responsive             | Primitives accept responsive values; breakpoints are build-time constants (CSS variables cannot be used in media queries)     | Generated UIs adapt without custom CSS                                                                           |
 | Fonts                  | Font family stack is a token; apps load the font files                                                                        | Keeps the library small and agnostic                                                                             |
 | Icons                  | `lucide-react` behind our `Icon`; size and colour from tokens; decorative unless given a `label`                              | shadcn default, consistent API                                                                                   |
 | Props source of truth  | One **Zod schema per component** → TS props type, Storybook `argTypes`, and a JSON manifest for generative UI                 | One definition, no drift between docs, types and the model's catalog                                             |
@@ -44,11 +44,15 @@ Status: draft, agreed in planning interview 2026-12-05.
 design-system/
 ├─ packages/
 │  ├─ tokens/          @ds/tokens   — pure TS, no React, no CSS tooling
-│  │  ├─ schema/       token schema types + Zod, allowed value sets
-│  │  ├─ brands/       brand inputs (seeds + choices) for the 2 v1 brands
-│  │  ├─ resolve/      brand input → full token object {core, semantic, component} × {light, dark}
-│  │  ├─ color/        OKLCH scale generation, contrast checks
-│  │  └─ css/          token object → CSS custom properties (string), names
+│  │  ├─ values.ts     allowed value sets (core scales), breakpoints, z-index
+│  │  ├─ schema.ts     the token schema (single source) + derived types
+│  │  ├─ validate.ts   Zod theme schema + contrast check → validateTheme()
+│  │  ├─ brand.ts      BrandInput (what a brand or generator decides) + its schema
+│  │  ├─ presets.ts    brand choices → semantic tokens; component defaults
+│  │  ├─ resolve.ts    BrandInput → Theme {light, dark}, contrast-adjusted
+│  │  ├─ color/        OKLCH palettes, contrast pairs
+│  │  ├─ css.ts        Theme → CSS custom properties
+│  │  └─ brands/       fjord, ember
 │  ├─ theme/           @ds/theme    — vanilla-extract contract + build-time theme CSS + runtime apply
 │  ├─ react/           @ds/react    — components, recipes, sprinkles, prop schemas, manifest
 │  └─ eslint-config/   house rules (see §8)
@@ -65,126 +69,106 @@ Dependency direction: `tokens` ← `theme` ← `react` ← `storybook`. `tokens`
 
 ### 4.1 Tiers
 
-```
-core        raw scales; theme-independent of mode (except colour scales)
-  color.<palette>.<50..950>   generated from seeds (primary, neutral, accent, success, warning, danger, info)
-  space.<0..N>                from SPACE_VALUES
-  fontSize.<step>, fontWeight, lineHeight, letterSpacing, fontFamily.{sans, serif, mono}
-  radius.<step>, borderWidth.<step>, shadow.<step>, duration.<step>, easing.<name>
-  breakpoint.{sm, md, lg, xl}, zIndex.<layer>
+The schema lives in `packages/tokens/src/schema.ts`; types, validation, CSS names and (M2) the
+vanilla-extract contract are derived from it.
 
-semantic    global meaning, one value set per mode; references core
-  color.{background, surface, surfaceRaised, surfaceSunken, text, textMuted, textInverse,
-         border, borderStrong, focusRing, overlay,
-         primary, primaryHover, primaryActive, onPrimary, (same for secondary/danger/success/warning/info),
-         disabled, onDisabled}
-  space.{3xs, 2xs, xs, sm, md, lg, xl, 2xl, 3xl}
-  radius.{control, container, pill, none}
-  typography.{display, heading1..6, body, bodySm, label, caption, code} → {family, size, weight, lineHeight, letterSpacing}
-  elevation.{raised, overlay, modal}, motion.{fast, base, slow}, focus.{width, offset}
-
-component   local tokens, used only by the named component; defaults are references to semantic
-  button.{paddingX, paddingY, radius, gap, fontWeight}   → e.g. button.radius = {semantic.radius.control}
-  input.{…}, card.{…}, dialog.{…}, …
 ```
+core        raw scales, not part of a theme (values.ts + generated palettes)
+  SPACE_SCALE, FONT_SIZE_SCALE, FONT_WEIGHT_SCALE, LINE_HEIGHT_SCALE, LETTER_SPACING_SCALE,
+  RADIUS_SCALE, BORDER_WIDTH_SCALE, DURATION_SCALE; colour palettes 50…950 per seed
+
+semantic    global meaning, one value set per mode (what components read)
+  color       background, surface, surfaceRaised, surfaceSunken, surfaceInverse,
+              text, textMuted, textInverse, border, borderStrong, focusRing, overlay,
+              disabled, onDisabled, and per intent (primary, accent, neutral, success,
+              warning, danger, info): <intent>, <intent>Hover, <intent>Active,
+              on<Intent>, <intent>Subtle, <intent>Text
+  space       3xs, 2xs, xs, sm, md, lg, xl, 2xl, 3xl
+  radius      none, control, container, pill
+  borderWidth default, strong        focus   width, offset
+  font        sans, serif, mono
+  typography  display, heading1…6, body, bodySm, label, caption, code
+              → { family, size, weight, lineHeight, letterSpacing }
+  elevation   raised, overlay, modal  motion  fast, base, slow, easeStandard, easeEmphasized
+
+component   local tokens; literal or a typed reference to a semantic token of the same type
+  button      paddingX, paddingY, gap, radius, fontWeight, letterSpacing
+  card        padding, radius, borderWidth, shadow
+```
+
+A `Theme` is `{ name, light: { semantic, component }, dark: { semantic, component } }`, with every
+leaf a CSS value.
 
 Rules:
 
 - Components read **semantic** tokens and **their own** component tokens. Never core, never another
   component's tokens.
-- A component token is added only when a brand must be able to diverge for that component alone.
-  The default is to use semantic tokens.
-- Values are references (`{semantic.radius.control}`) or literal CSS values. The resolver flattens
-  references, and cycles are a build error.
+- A component token is added only when a brand must be able to diverge for that component alone,
+  and it defaults to a reference (`button.radius = '{semantic.radius.control}'`). Component tokens
+  for further components are added in M3–M5 as the components are built.
+- References are typed: `{semantic.space.md}` is accepted for a `space` token only, in TypeScript
+  and at runtime.
+- Breakpoints and z-index layers are constants, not tokens: CSS custom properties cannot be used
+  in media or container queries.
 
 ### 4.2 Constrained values
 
-Range-type values are validated against predefined sets. Each set is both a TS literal union and a
-Zod enum, so the editor flags a wrong value and so does a generated theme at runtime. Examples:
-
-```ts
-export const SPACE_VALUES = [
-  '0',
-  '0.125rem',
-  '0.25rem',
-  '0.375rem',
-  '0.5rem',
-  '0.75rem',
-  '1rem',
-  '1.25rem',
-  '1.5rem',
-  '2rem',
-  '2.5rem',
-  '3rem',
-  '4rem',
-  '5rem',
-  '6rem',
-] as const;
-export const FONT_WEIGHTS = ['300', '400', '500', '600', '700', '800'] as const;
-export const FONT_SIZES = [
-  '0.75rem',
-  '0.875rem',
-  '1rem',
-  '1.125rem',
-  '1.25rem',
-  '1.5rem',
-  '1.875rem',
-  '2.25rem',
-  '3rem',
-  '3.75rem',
-] as const;
-export const LETTER_SPACINGS = [
-  '-0.025em',
-  '-0.0125em',
-  '0',
-  '0.0125em',
-  '0.025em',
-  '0.05em',
-] as const;
-export const RADII = [
-  '0',
-  '0.125rem',
-  '0.25rem',
-  '0.375rem',
-  '0.5rem',
-  '0.75rem',
-  '1rem',
-  '9999px',
-] as const;
-```
-
-Free-form values (font family stacks, easing curves, shadows) are validated by shape, not by a set.
+Range-type values come from predefined sets in `values.ts`. Each set is both a TS literal union and
+a Zod enum, so the editor flags a wrong value and so does a generated theme at runtime. Free-form
+values (font stacks, shadows, easing curves) are validated by shape, with patterns that cannot
+close a CSS declaration or rule, so generated values cannot inject CSS.
 
 ### 4.3 Brand input → theme
 
 ```ts
 const fjord = defineBrand({
   name: 'fjord',
-  seeds: { primary: '#2563eb', neutral: '#64748b', accent: '#0891b2' /* status seeds… */ },
-  typography: { sans: 'Inter, system-ui, sans-serif', serif: '…', mono: '…', scale: 'default' },
-  shape: { radius: 'rounded' }, // maps to semantic.radius.*
-  density: 'comfortable', // maps to semantic.space.* steps
-  overrides: { component: { button: { fontWeight: '600' } } }, // optional, validated
+  seeds: { primary: '#1f5fbf', neutral: '#64748b', accent: '#0e8a96' }, // status seeds optional
+  typography: {
+    sans: '…',
+    serif: '…',
+    mono: '…',
+    headings: 'sans',
+    headingWeight: '600',
+    scale: 'default',
+  },
+  shape: 'rounded', // sharp | soft | rounded → semantic.radius
+  density: 'comfortable', // compact | comfortable → semantic.space
+  elevation: 'soft', // flat | soft | pronounced → semantic.elevation
+  overrides: { component: { button: { fontWeight: '700' } } }, // optional, validated
 });
 
-const theme = resolveTheme(fjord); // { light: Tokens, dark: Tokens }, validated, contrast-checked
+const { theme, adjustments } = resolveTheme(fjord); // validated and contrast-checked, or throws
+validateTheme(unknownValue); // for themes written by hand or by a generator
 ```
 
-The future generator produces a `BrandInput` (small, safe surface) or, at most, overrides. It never
-writes raw CSS.
+The future generator produces a `BrandInput` (small, safe surface) or a full `Theme`; both go
+through the same validation. It never writes raw CSS.
 
 ### 4.4 Contrast guarantees
 
-`resolveTheme` checks the defined pairs (text/background, onPrimary/primary, border/surface for
-non-text 3:1, focusRing/background 3:1, and so on) in both modes and fails with a readable report.
-Build-time brands fail CI; generated themes are rejected or auto-adjusted along the tonal scale.
+`CONTRAST_PAIRS` (color/contrast.ts) lists every colour pair components may combine, with its WCAG
+minimum: 4.5:1 for text, 3:1 for control borders and the focus ring. `validateTheme` rejects a
+theme that fails any pair, in either mode.
+
+`resolveTheme` makes any seeds pass by construction:
+
+- Text-like colours start at a step of their palette and walk darker (light mode) or lighter (dark
+  mode) until they pass, falling back to black or white. Each move is reported in `adjustments`.
+- Text on a solid fill is white if that passes, otherwise black; one of them always reaches 4.58:1.
+- Hover and active states move away from that text colour, so their contrast only increases.
+
+The test suite checks this for both brands and for 300 random and 8 extreme seed sets.
 
 ### 4.5 CSS variables
 
-- Naming: `--ds-<tier>-<path>`, e.g. `--ds-color-surface`, `--ds-button-radius`. Core variables are
-  emitted only where a semantic or component variable needs them; components never use them.
+- Naming: kebab-case, semantic tier omitted: `--ds-color-surface-raised`,
+  `--ds-typography-body-line-height`; component tokens keep their component: `--ds-button-radius`.
+- Component references are emitted as `var(--ds-radius-control)`, so a runtime change to a semantic
+  token also updates the components that reference it.
+- Each mode rule sets `color-scheme`, so native controls and scrollbars follow the mode.
 - Scoping: `[data-ds-brand="fjord"][data-ds-mode="dark"] { … }`. Set the attributes on `<html>`
-  (recommended) or on a theme root.
+  (recommended) or on a theme root. `themeToCss` takes a custom selector for preview roots.
 - **Portals:** Radix portals render into `body`. If the theme root is not `<html>`, `ThemeRoot`
   provides the portal container so dialogs, menus and toasts inherit the theme.
 

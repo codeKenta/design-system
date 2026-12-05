@@ -1,4 +1,4 @@
-import { themeSelector } from './index';
+import { themeSelector } from './index.ts';
 
 describe('themeSelector', () => {
   it('scopes by brand and mode attributes', () => {

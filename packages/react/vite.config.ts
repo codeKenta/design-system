@@ -15,7 +15,15 @@ export default defineConfig({
     minify: false,
     rolldownOptions: {
       // Dependencies and peers stay imports; only our own modules are built.
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@ds\//, /^@vanilla-extract\//, /^zod($|\/)/],
+      external: [
+        /^react($|\/)/,
+        /^react-dom($|\/)/,
+        /^@ds\//,
+        /^@vanilla-extract\//,
+        /^zod($|\/)/,
+        /^radix-ui($|\/)/,
+        /^lucide-react($|\/)/,
+      ],
       // One output file per module keeps each module's 'use client' directive, so server
       // components can import the server-safe components directly.
       output: { preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js' },

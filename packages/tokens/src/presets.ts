@@ -187,4 +187,21 @@ export const COMPONENT_DEFAULTS: ComponentTokens = {
     borderWidth: '{semantic.borderWidth.default}',
     shadow: '{semantic.elevation.raised}',
   },
+  // Icon and avatar sizes are literal: they should not change with density.
+  icon: {
+    sizeSm: FS.md,
+    sizeMd: FS.xl,
+    sizeLg: FS['2xl'],
+  },
+  avatar: {
+    sizeSm: S['8'],
+    sizeMd: S['10'],
+    sizeLg: S['12'],
+    radius: '{semantic.radius.pill}',
+  },
+  badge: {
+    paddingX: '{semantic.space.xs}',
+    paddingY: S['0.5'],
+    radius: '{semantic.radius.pill}',
+  },
 };

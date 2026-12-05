@@ -85,16 +85,21 @@ export function react(tsconfigRootDir) {
         ...reactHooks.configs.recommended.rules,
         'react/prop-types': 'off',
         // No text children: `<span>Close</span>` must be `<span>{label}</span>`.
-        'react/jsx-no-literals': ['error', { noStrings: true, ignoreProps: true }],
-        // No literal copy in attributes that are read out or shown to users.
+        // A lone space (word separator) is not copy.
+        'react/jsx-no-literals': [
+          'error',
+          { noStrings: true, ignoreProps: true, allowedStrings: [' '] },
+        ],
+        // No literal copy in attributes that are read out or shown to users. Empty values (alt="",
+        // marking an image decorative) are not copy.
         'no-restricted-syntax': [
           'error',
           {
-            selector: `JSXAttribute[name.name=/${COPY_ATTRIBUTES}/] > Literal`,
+            selector: `JSXAttribute[name.name=/${COPY_ATTRIBUTES}/] > Literal[value=/\\S/]`,
             message: 'User-facing text and aria labels must come in via props (no i18n layer).',
           },
           {
-            selector: `JSXAttribute[name.name=/${COPY_ATTRIBUTES}/] > JSXExpressionContainer > Literal`,
+            selector: `JSXAttribute[name.name=/${COPY_ATTRIBUTES}/] > JSXExpressionContainer > Literal[value=/\\S/]`,
             message: 'User-facing text and aria labels must come in via props (no i18n layer).',
           },
           {

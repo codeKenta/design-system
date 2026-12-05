@@ -24,6 +24,8 @@ export const ember = defineBrand({
     component: {
       button: { fontWeight: '700', letterSpacing: '0.025em' },
       card: { borderWidth: '{semantic.borderWidth.strong}' },
+      badge: { radius: '{semantic.radius.control}' },
+      avatar: { radius: '{semantic.radius.control}' },
     },
   },
 });

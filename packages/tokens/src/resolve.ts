@@ -173,7 +173,7 @@ function resolveIntent(
     `${intent}Text` as SemanticColor,
     intent,
     light ? 700 : 300,
-    ['background', 'surface', `${intent}Subtle` as SemanticColor],
+    ['background', 'surface', 'surfaceRaised', 'surfaceSunken', `${intent}Subtle` as SemanticColor],
     TEXT_CONTRAST,
   );
 }

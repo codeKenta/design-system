@@ -37,7 +37,7 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
     },
     {
       foreground: `${intent}Text` as SemanticColor,
-      backgrounds: ['background', 'surface', `${intent}Subtle`] as SemanticColor[],
+      backgrounds: [...surfaces, `${intent}Subtle`] as SemanticColor[],
       minimum: TEXT_CONTRAST,
     },
   ]),

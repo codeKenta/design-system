@@ -9,5 +9,7 @@ export const OPTIMIZE_DEPS = [
   '@ds/react > @vanilla-extract/sprinkles/createRuntimeSprinkles',
   '@ds/react > @vanilla-extract/css',
   '@ds/tokens > culori',
+  '@ds/react > radix-ui',
+  'lucide-react',
   'zod',
 ];

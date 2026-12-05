@@ -37,6 +37,17 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
       backgrounds: [...surfaces, `${intent}Subtle`] as SemanticColor[],
       minimum: TEXT_CONTRAST,
     },
+    // Body text on tinted panels (Alert), and the glyph of a ghost neutral IconButton on them.
+    {
+      foreground: 'text',
+      backgrounds: [`${intent}Subtle`] as SemanticColor[],
+      minimum: TEXT_CONTRAST,
+    },
+    {
+      foreground: 'neutralText',
+      backgrounds: [`${intent}Subtle`] as SemanticColor[],
+      minimum: NON_TEXT_CONTRAST,
+    },
   ]),
 ];
 

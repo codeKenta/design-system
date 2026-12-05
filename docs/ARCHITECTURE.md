@@ -271,6 +271,12 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
   serialisable, so a generated UI can fill them.
 - Error messages come before hints in `aria-describedby`, and carry an icon so colour is not the
   only signal. They are not live regions: they are read when the control gets focus.
+- Tabs and Tooltip use Radix (keyboard model, focus handling, positioning). Tooltips render into
+  the nearest ThemeRoot's portal container, so they keep its theme. Tabs are compound
+  (`Tabs` > `TabList` + `Tab`, `TabPanel`); only the root's props are in the schema registry.
+- Alerts are not live regions unless `live` is set (`polite` → `role="status"`, `assertive` →
+  `role="alert"`), so alerts present on page load are not announced.
+- Breadcrumb takes serialisable `items`, plus an optional `linkComponent` for router links.
 - Loading buttons stay focusable (`aria-disabled` + `aria-busy`) and keep their colours, so their
   text still has to meet contrast.
 

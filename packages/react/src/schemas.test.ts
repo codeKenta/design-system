@@ -6,6 +6,7 @@ type JsonProperty = { description?: string; enum?: unknown[]; anyOf?: JsonProper
 /** Smallest valid props for components with required props. Others accept `{}`. */
 const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
   Avatar: { alt: 'Ada Lovelace', fallback: 'AL' },
+  Breadcrumb: { label: 'Breadcrumb', items: [{ label: 'Home' }] },
   Checkbox: { label: 'Accept terms' },
   FormField: { label: 'Email' },
   RadioGroup: {
@@ -20,6 +21,7 @@ const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
   Heading: { as: 'h2' },
   Link: { href: '/' },
   Spinner: { label: 'Loading' },
+  Tooltip: { content: 'Copy link' },
 };
 
 describe.each(Object.entries(componentSchemas))('%s schema', (name, { schema }) => {
@@ -61,6 +63,14 @@ describe('Link schema refinements', () => {
     ).toBe(true);
     expect(schema.safeParse({}).success).toBe(false);
     expect(schema.safeParse({ asChild: true }).success).toBe(true);
+  });
+});
+
+describe('Card schema refinements', () => {
+  it('requires headingAs with a title', () => {
+    const { schema } = componentSchemas.Card;
+    expect(schema.safeParse({ title: 'Plan' }).success).toBe(false);
+    expect(schema.safeParse({ title: 'Plan', headingAs: 'h3' }).success).toBe(true);
   });
 });
 

@@ -1,18 +1,11 @@
-import { CircleAlert, CircleCheck, Info, TriangleAlert, X, type LucideIcon } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { HTMLAttributes, MouseEvent, ReactNode, Ref } from 'react';
 import { cx } from '../../../internal/cx';
+import { TONE_ICONS } from '../../../internal/toneIcons';
 import { IconButton } from '../../atoms/IconButton';
 import * as s from './Alert.css';
-import { alertDefaults, type ALERT_HEADING_LEVELS, type ALERT_TONES } from './Alert.props';
+import { alertDefaults, type ALERT_HEADING_LEVELS } from './Alert.props';
 import type { AlertOwnProps } from './Alert.schema';
-
-const ICONS: Record<(typeof ALERT_TONES)[number], LucideIcon> = {
-  info: Info,
-  success: CircleCheck,
-  warning: TriangleAlert,
-  danger: CircleAlert,
-  neutral: Info,
-};
 
 const ROLES = { off: undefined, polite: 'status', assertive: 'alert' } as const;
 
@@ -46,7 +39,7 @@ export function Alert({
   children,
   ...rest
 }: AlertProps) {
-  const Glyph = ICONS[tone];
+  const Glyph = TONE_ICONS[tone];
   const Title: (typeof ALERT_HEADING_LEVELS)[number] | 'p' = headingAs ?? 'p';
   return (
     <div {...rest} role={ROLES[live]} className={cx(s.alert, s.tone[tone], className)}>

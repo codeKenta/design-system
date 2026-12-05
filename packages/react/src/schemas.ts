@@ -28,6 +28,13 @@ import {
   tabsSchema,
 } from './components/molecules/Tabs/Tabs.schema';
 import { tooltipSchema } from './components/molecules/Tooltip/Tooltip.schema';
+import { dialogSchema } from './components/organisms/Dialog/Dialog.schema';
+import {
+  dropdownMenuSchema,
+  menuItemSchema,
+  menuSeparatorSchema,
+} from './components/organisms/DropdownMenu/DropdownMenu.schema';
+import { toastProviderSchema, toastSchema } from './components/organisms/Toast/Toast.schema';
 import { boxSchema } from './components/primitives/Box/Box.schema';
 import { containerSchema } from './components/primitives/Container/Container.schema';
 import { gridSchema } from './components/primitives/Grid/Grid.schema';
@@ -74,6 +81,9 @@ export const componentSchemas = {
   Select: { layer: 'molecules', schema: selectSchema },
   Tabs: { layer: 'molecules', schema: tabsSchema },
   Tooltip: { layer: 'molecules', schema: tooltipSchema },
+  Dialog: { layer: 'organisms', schema: dialogSchema },
+  DropdownMenu: { layer: 'organisms', schema: dropdownMenuSchema },
+  Toast: { layer: 'organisms', schema: toastSchema },
   Box: { layer: 'primitives', schema: boxSchema },
   Container: { layer: 'primitives', schema: containerSchema },
   Grid: { layer: 'primitives', schema: gridSchema },
@@ -113,6 +123,12 @@ export {
   tabSchema,
   tabPanelSchema,
   tooltipSchema,
+  dialogSchema,
+  dropdownMenuSchema,
+  menuItemSchema,
+  menuSeparatorSchema,
+  toastSchema,
+  toastProviderSchema,
   boxSchema,
   containerSchema,
   gridSchema,

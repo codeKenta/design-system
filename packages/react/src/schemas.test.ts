@@ -22,6 +22,9 @@ const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
   Link: { href: '/' },
   Spinner: { label: 'Loading' },
   Tooltip: { content: 'Copy link' },
+  Dialog: { title: 'Delete project?', closeLabel: 'Close' },
+  DropdownMenu: { items: [{ value: 'edit', label: 'Edit' }, { type: 'separator' }] },
+  Toast: { title: 'Changes saved' },
 };
 
 describe.each(Object.entries(componentSchemas))('%s schema', (name, { schema }) => {

@@ -1,5 +1,5 @@
 import { style } from '@vanilla-extract/css';
-import { utilities } from '../../styles/layers.css';
+import { utilities } from '../../../styles/layers.css';
 
 /** Hides content visually while keeping it in the accessibility tree. */
 export const visuallyHidden = style({

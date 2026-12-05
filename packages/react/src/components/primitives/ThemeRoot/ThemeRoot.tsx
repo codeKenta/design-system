@@ -1,22 +1,13 @@
 'use client';
 
-import {
-  BRAND_ATTRIBUTE,
-  MODE_ATTRIBUTE,
-  themeStylesheet,
-  type Brand,
-  type Mode,
-  type Theme,
-} from '@ds/theme';
+import { BRAND_ATTRIBUTE, MODE_ATTRIBUTE, themeStylesheet, type Theme } from '@ds/theme';
 import { useMemo, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { PortalContainerContext } from '../../internal/PortalContainer';
+import { PortalContainerContext } from '../../../internal/PortalContainer';
 import { themeRoot } from './ThemeRoot.css';
+import { themeRootDefaults } from './ThemeRoot.props';
+import type { ThemeRootOwnProps } from './ThemeRoot.schema';
 
-export type ThemeRootProps = {
-  /** Brand theme for this region. Ignored when `theme` is given. */
-  brand?: Brand;
-  /** Colour mode for this region. */
-  mode?: Mode;
+export type ThemeRootProps = ThemeRootOwnProps & {
   /**
    * A theme object to apply at runtime, e.g. one generated from a brand input. It is validated
    * (allowed values, WCAG contrast) and throws if invalid. Its stylesheet is added to the document
@@ -33,8 +24,8 @@ export type ThemeRootProps = {
  * loading `@ds/theme/themes.css`; use ThemeRoot for themed regions and runtime themes.
  */
 export function ThemeRoot({
-  brand = 'fjord',
-  mode = 'light',
+  brand = themeRootDefaults.brand,
+  mode = themeRootDefaults.mode,
   theme,
   className,
   children,

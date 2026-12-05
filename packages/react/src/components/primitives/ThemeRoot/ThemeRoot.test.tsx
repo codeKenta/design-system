@@ -1,6 +1,6 @@
 import { getTheme, resolveTheme, fjord } from '@ds/tokens';
 import { render, screen, waitFor } from '@testing-library/react';
-import { usePortalContainer } from '../../internal/PortalContainer';
+import { usePortalContainer } from '../../../internal/PortalContainer';
 import { ThemeRoot } from './ThemeRoot';
 
 function PortalProbe() {

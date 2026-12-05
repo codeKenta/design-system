@@ -7,15 +7,15 @@ export default defineConfig({
   resolve: { conditions: ['source'] },
   build: {
     lib: {
-      entry: 'src/index.ts',
+      entry: { index: 'src/index.ts', schemas: 'src/schemas.ts' },
       formats: ['es'],
-      fileName: 'index',
       cssFileName: 'styles',
     },
     // Libraries ship readable code; apps minify.
     minify: false,
     rolldownOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@ds\//],
+      // Dependencies and peers stay imports; only our own modules are built.
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@ds\//, /^@vanilla-extract\//, /^zod($|\/)/],
       // One output file per module keeps each module's 'use client' directive, so server
       // components can import the server-safe components directly.
       output: { preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js' },

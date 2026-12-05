@@ -5,6 +5,45 @@ import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+/**
+ * House rule: component styles use tokens, never raw values. Flags colour literals and lengths
+ * with units in `.css.ts` files. Use `vars.*` / `componentVars.*` from `@ds/theme/contract`, or a
+ * constant from `@ds/tokens` (e.g. BREAKPOINTS). Numbers (`width: 1`) are not checked.
+ */
+const RAW_CSS_VALUE =
+  /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|(?<![\w.-])-?\d*\.?\d+(?:px|rem|em|pt|vh|vw|vmin|vmax|ch|ex|cqi|cqw)\b/;
+
+const dsPlugin = {
+  rules: {
+    'no-raw-css-values': {
+      meta: {
+        type: 'problem',
+        docs: {
+          description: 'Disallow raw colours and lengths in vanilla-extract styles; use tokens.',
+        },
+        messages: {
+          raw: 'Raw CSS value "{{value}}": use a token (vars.* / componentVars.*) or a @ds/tokens constant.',
+        },
+        schema: [],
+      },
+      create(context) {
+        const check = (node, text) => {
+          const match = RAW_CSS_VALUE.exec(text);
+          if (match) context.report({ node, messageId: 'raw', data: { value: match[0] } });
+        };
+        return {
+          Literal(node) {
+            if (typeof node.value === 'string') check(node, node.value);
+          },
+          TemplateElement(node) {
+            check(node, node.value.raw);
+          },
+        };
+      },
+    },
+  },
+};
+
 const ignores = { ignores: ['dist/**', 'storybook-static/**', 'coverage/**', '.turbo/**'] };
 const COPY_ATTRIBUTES =
   '^(aria-label|aria-description|aria-roledescription|aria-valuetext|aria-placeholder|alt|title|placeholder|label)$';
@@ -68,6 +107,11 @@ export function react(tsconfigRootDir) {
     {
       files: testFiles,
       rules: { 'react/jsx-no-literals': 'off', 'no-restricted-syntax': 'off' },
+    },
+    {
+      files: ['**/*.css.ts'],
+      plugins: { ds: dsPlugin },
+      rules: { 'ds/no-raw-css-values': 'error' },
     },
   );
 }

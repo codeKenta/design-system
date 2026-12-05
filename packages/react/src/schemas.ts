@@ -15,9 +15,19 @@ import { linkSchema } from './components/atoms/Link/Link.schema';
 import { separatorSchema } from './components/atoms/Separator/Separator.schema';
 import { spinnerSchema } from './components/atoms/Spinner/Spinner.schema';
 import { textSchema } from './components/atoms/Text/Text.schema';
+import { alertSchema } from './components/molecules/Alert/Alert.schema';
+import { breadcrumbSchema } from './components/molecules/Breadcrumb/Breadcrumb.schema';
+import { cardSchema } from './components/molecules/Card/Card.schema';
 import { formFieldSchema } from './components/molecules/FormField/FormField.schema';
 import { radioGroupSchema } from './components/molecules/RadioGroup/RadioGroup.schema';
 import { selectSchema } from './components/molecules/Select/Select.schema';
+import {
+  tabListSchema,
+  tabPanelSchema,
+  tabSchema,
+  tabsSchema,
+} from './components/molecules/Tabs/Tabs.schema';
+import { tooltipSchema } from './components/molecules/Tooltip/Tooltip.schema';
 import { boxSchema } from './components/primitives/Box/Box.schema';
 import { containerSchema } from './components/primitives/Container/Container.schema';
 import { gridSchema } from './components/primitives/Grid/Grid.schema';
@@ -56,9 +66,14 @@ export const componentSchemas = {
   Separator: { layer: 'atoms', schema: separatorSchema },
   Spinner: { layer: 'atoms', schema: spinnerSchema },
   Text: { layer: 'atoms', schema: textSchema },
+  Alert: { layer: 'molecules', schema: alertSchema },
+  Breadcrumb: { layer: 'molecules', schema: breadcrumbSchema },
+  Card: { layer: 'molecules', schema: cardSchema },
   FormField: { layer: 'molecules', schema: formFieldSchema },
   RadioGroup: { layer: 'molecules', schema: radioGroupSchema },
   Select: { layer: 'molecules', schema: selectSchema },
+  Tabs: { layer: 'molecules', schema: tabsSchema },
+  Tooltip: { layer: 'molecules', schema: tooltipSchema },
   Box: { layer: 'primitives', schema: boxSchema },
   Container: { layer: 'primitives', schema: containerSchema },
   Grid: { layer: 'primitives', schema: gridSchema },
@@ -87,9 +102,17 @@ export {
   separatorSchema,
   spinnerSchema,
   textSchema,
+  alertSchema,
+  breadcrumbSchema,
+  cardSchema,
   formFieldSchema,
   radioGroupSchema,
   selectSchema,
+  tabsSchema,
+  tabListSchema,
+  tabSchema,
+  tabPanelSchema,
+  tooltipSchema,
   boxSchema,
   containerSchema,
   gridSchema,

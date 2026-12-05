@@ -2,6 +2,7 @@ import path from 'node:path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+import { OPTIMIZE_DEPS } from './.storybook/optimize-deps.ts';
 import { THEME_MATRIX } from './.storybook/theme-matrix.ts';
 
 /**
@@ -9,6 +10,7 @@ import { THEME_MATRIX } from './.storybook/theme-matrix.ts';
  * check) runs once in each theme, because contrast and focus visibility differ per theme.
  */
 export default defineConfig({
+  optimizeDeps: { include: OPTIMIZE_DEPS },
   test: {
     projects: THEME_MATRIX.map(({ brand, mode }) => ({
       extends: true,

@@ -7,7 +7,7 @@
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-stories.mjs",
     "test": "vitest run",
     "test:visual": "storybook build --quiet && node scripts/visual.mjs",
     "test:visual:update": "storybook build --quiet && node scripts/visual.mjs --update-snapshots"
@@ -17,7 +17,8 @@
     "@ds/theme": "workspace:*",
     "@ds/tokens": "workspace:*",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@ds/eslint-config": "workspace:*",

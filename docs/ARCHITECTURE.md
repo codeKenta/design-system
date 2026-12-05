@@ -213,15 +213,27 @@ They are deliberately far apart, so tokens that leak or get hard-coded show up i
 
 ### 7.1 Per-component structure
 
-```
-Button/
-  Button.tsx          component ('use client' only if interactive)
-  Button.css.ts       vanilla-extract recipe; reads vars.* and componentVars.button.*
-  Button.schema.ts    Zod props schema; exports the props type, argTypes metadata, manifest entry
-  index.ts
+Components live in a folder per atomic layer: `packages/react/src/components/{primitives,atoms,molecules,organisms}/`.
 
-apps/storybook/stories/Atoms/Button.stories.tsx   (+ Button.mdx)
 ```
+atoms/Button/
+  Button.tsx          component ('use client' only if interactive); imports only types from the schema
+  Button.css.ts       vanilla-extract styles/recipe; reads vars.* and componentVars.button.*
+  Button.props.ts     allowed options and defaults as constants (no Zod: safe for runtime code)
+  Button.schema.ts    Zod props schema built from those constants: values, defaults, descriptions
+  index.ts            component + props type (no schema: keeps Zod out of the main entry)
+
+packages/react/src/schemas.ts                     registry: name → { layer, schema } (`@ds/react/schemas`)
+apps/storybook/stories/Atoms/Button.stories.tsx   args/argTypes from controlsFromSchema(buttonSchema)
+```
+
+- Layout props are sprinkles (`styles/sprinkles.css.ts`) in `ds.utilities`: token keys only, and
+  responsive values per breakpoint (`gap={{ base: 'sm', md: 'lg' }}`).
+- Component styles go in `ds.components`. Layout `Box` surfaces set their paired text colour, so
+  surface/text combinations always come from `CONTRAST_PAIRS`.
+- `Responsive<T>`, `SpaceOption` and the other token-key types are exported from `@ds/react`.
+- Schemas describe serialisable props. `children`, handlers and objects such as `theme` are added
+  in the story by hand (`control: false`).
 
 ### 7.2 v1 component set
 
@@ -266,9 +278,9 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
 | Keyboard / focus                  | play functions for interactive components (Tab order, Esc, arrow keys, focus return)                                                                                                              | test failure                                        |
 | Visual regression (local, not CI) | Playwright screenshots per story × brand × mode, `pnpm test:visual`; run before opening a PR, baselines committed and updated with `--update-snapshots`                                           | an unapproved diff                                  |
 | Lint: copy                        | `react/jsx-no-literals` in `packages/react`                                                                                                                                                       | a raw string in JSX                                 |
-| Lint: tokens                      | custom rule: no raw colour, length or font values in `.css.ts`; only `vars.*`                                                                                                                     | a raw value                                         |
-| Lint: stories                     | custom check: every exported component has a story file whose title matches its layer                                                                                                             | a missing story                                     |
-| Lint: stories args                | custom check: every schema prop appears in `args` and `argTypes`; handlers use `fn()`                                                                                                             | a missing prop                                      |
+| Lint: tokens                      | `ds/no-raw-css-values` (eslint-config): no raw colours or lengths in `.css.ts`                                                                                                                    | a raw value                                         |
+| Lint: stories                     | `check-stories.mjs` (Storybook lint): schema, registry entry, story with matching title                                                                                                           | a missing story                                     |
+| Lint: stories args                | stories build controls with `controlsFromSchema` (checked); handlers use `fn()`                                                                                                                   | a missing prop                                      |
 
 Note: axe catches only part of WCAG 2.2 / EN 301 549. The keyboard play tests and a manual review
 checklist in the PR template cover the rest (reflow, target size, focus appearance, screen reader

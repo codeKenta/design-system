@@ -1,6 +1,10 @@
 import { ThemeRoot, type ThemeRootProps } from '@ds/react';
-import { BRANDS, fjord, MODES, resolveTheme } from '@ds/tokens';
+import { themeRootSchema } from '@ds/react/schemas';
+import { fjord, resolveTheme } from '@ds/tokens';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { controlsFromSchema } from '../../.storybook/schema-controls';
+
+const { args, argTypes } = controlsFromSchema(themeRootSchema);
 
 const sample = (
   <div
@@ -45,24 +49,14 @@ const meta = {
     },
   },
   args: {
+    ...args,
     brand: 'ember',
     mode: 'dark',
     children: sample,
     style: { padding: 'var(--ds-space-lg)' },
-  },
+  } as Partial<ThemeRootProps>,
   argTypes: {
-    brand: {
-      control: 'select',
-      options: [...BRANDS],
-      description: 'Brand theme for this region. Ignored when `theme` is given.',
-      table: { type: { summary: 'Brand' }, defaultValue: { summary: 'fjord' } },
-    },
-    mode: {
-      control: 'radio',
-      options: [...MODES],
-      description: 'Colour mode for this region.',
-      table: { type: { summary: "'light' | 'dark'" }, defaultValue: { summary: 'light' } },
-    },
+    ...argTypes,
     theme: {
       control: false,
       description:
@@ -75,7 +69,7 @@ const meta = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-  render: (args: ThemeRootProps) => <ThemeRoot {...args} />,
+  render: (props: ThemeRootProps) => <ThemeRoot {...props} />,
 } satisfies Meta<typeof ThemeRoot>;
 
 export default meta;

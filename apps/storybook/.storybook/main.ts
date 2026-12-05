@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import { mergeConfig } from 'vite';
+import { OPTIMIZE_DEPS } from './optimize-deps.ts';
 
 const config: StorybookConfig = {
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
@@ -11,6 +12,7 @@ const config: StorybookConfig = {
       plugins: [vanillaExtractPlugin()],
       // Read workspace packages from source, so stories never need a prior build.
       resolve: { conditions: ['source'] },
+      optimizeDeps: { include: OPTIMIZE_DEPS },
     }),
 };
 

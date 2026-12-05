@@ -1,6 +1,10 @@
 import { VisuallyHidden, type VisuallyHiddenProps } from '@ds/react';
+import { visuallyHiddenSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
+import { controlsFromSchema } from '../../.storybook/schema-controls';
+
+const { args, argTypes } = controlsFromSchema(visuallyHiddenSchema);
 
 const meta = {
   title: 'Components/Primitives/VisuallyHidden',
@@ -14,20 +18,15 @@ const meta = {
     },
   },
   args: {
+    ...args,
     children: 'Text announced by screen readers only',
-    as: 'span',
-  },
+  } as Partial<VisuallyHiddenProps>,
   argTypes: {
+    ...argTypes,
     children: {
       control: 'text',
       description: 'Content announced by screen readers but not shown on screen.',
       table: { type: { summary: 'ReactNode' } },
-    },
-    as: {
-      control: 'radio',
-      options: ['span', 'div'],
-      description: 'Element to render. Use `div` when wrapping block content.',
-      table: { type: { summary: "'span' | 'div'" }, defaultValue: { summary: 'span' } },
     },
   },
   render: (args: VisuallyHiddenProps) => <VisuallyHidden {...args} />,

@@ -2,7 +2,6 @@
 // so screenshots render identically on every machine. Extra arguments are passed to
 // `playwright test`, e.g. `pnpm test:visual --update-snapshots`.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createConnection } from 'node:net';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
@@ -25,20 +24,17 @@ try {
   process.exit(1);
 }
 
-const waitForPort = () =>
-  new Promise((resolve, reject) => {
-    const deadline = Date.now() + 60_000;
-    const attempt = () => {
-      const socket = createConnection(port, '127.0.0.1');
-      socket.once('connect', () => (socket.end(), resolve()));
-      socket.once('error', () => {
-        socket.destroy();
-        if (Date.now() > deadline) reject(new Error('Playwright server did not start'));
-        else setTimeout(attempt, 500);
-      });
-    };
-    attempt();
-  });
+// Docker's port forwarding accepts TCP connections before the server inside the container is
+// listening, so wait for the server's own "Listening on" log line rather than an open port.
+async function waitForServer() {
+  const deadline = Date.now() + 120_000;
+  while (Date.now() < deadline) {
+    const logs = spawnSync('docker', ['logs', container], { encoding: 'utf8' });
+    if (`${logs.stdout}${logs.stderr}`.includes('Listening on')) return;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error('Playwright server in Docker did not start within 2 minutes');
+}
 
 docker(['rm', '-f', container], { stdio: 'ignore' });
 docker([
@@ -63,7 +59,7 @@ docker([
 
 let status = 1;
 try {
-  await waitForPort();
+  await waitForServer();
   status =
     spawnSync('playwright', ['test', ...process.argv.slice(2)], {
       stdio: 'inherit',

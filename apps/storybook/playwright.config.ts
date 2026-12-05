@@ -25,7 +25,7 @@ export default defineConfig({
     ...(wsEndpoint ? { connectOptions: { wsEndpoint } } : {}),
   },
   webServer: {
-    command: `./node_modules/.bin/vite preview --outDir storybook-static --port ${String(port)} --strictPort --host 0.0.0.0`,
+    command: `./node_modules/.bin/vite preview --config vite.preview.config.ts --outDir storybook-static --port ${String(port)} --strictPort --host 127.0.0.1`,
     port,
     reuseExistingServer: false,
   },

@@ -82,7 +82,8 @@ describe('resolveTheme', () => {
       const result = validateTheme(theme);
       expect(result.ok ? [] : result.issues, JSON.stringify(seeds)).toEqual([]);
     }
-  });
+    // ~0.2 s locally, but CI runs it beside the Storybook browser tests on a 2-core runner.
+  }, 30_000);
 
   it('rejects invalid brand input with readable issues', () => {
     const bad = { ...fjord, seeds: { ...fjord.seeds, primary: 'blue' } } as BrandInput;

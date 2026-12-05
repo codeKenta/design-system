@@ -1,13 +1,22 @@
 import { z } from 'zod';
-import { componentSchemas } from './schemas';
+import { componentSchemas, type ComponentName } from './schemas';
 
-type JsonProperty = { description?: string };
+type JsonProperty = { description?: string; enum?: unknown[]; anyOf?: JsonProperty[] };
 
-describe.each(Object.entries(componentSchemas))('%s schema', (_name, { schema }) => {
+/** Smallest valid props for components with required props. Others accept `{}`. */
+const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
+  Avatar: { alt: 'Ada Lovelace', fallback: 'AL' },
+  Heading: { as: 'h2' },
+  Link: { href: '/' },
+  Spinner: { label: 'Loading' },
+};
+
+describe.each(Object.entries(componentSchemas))('%s schema', (name, { schema }) => {
   const json = z.toJSONSchema(schema, { io: 'input' }) as {
     description?: string;
     properties: Record<string, JsonProperty>;
   };
+  const minimal = MINIMAL_PROPS[name as ComponentName] ?? {};
 
   it('converts to JSON Schema with a component description', () => {
     expect(json.description).toBeTruthy();
@@ -19,12 +28,27 @@ describe.each(Object.entries(componentSchemas))('%s schema', (_name, { schema })
     }
   });
 
-  it('accepts no props (every prop has a default or is optional)', () => {
-    expect(schema.safeParse({}).success).toBe(true);
+  it('accepts its minimal props; every other prop has a default or is optional', () => {
+    expect(schema.safeParse(minimal).success).toBe(true);
   });
 
-  it('rejects unknown values', () => {
-    const [prop] = Object.keys(json.properties);
-    expect(schema.safeParse({ [prop ?? '']: '__not-allowed__' }).success).toBe(false);
+  it('rejects values outside the allowed set', () => {
+    const enumProp = Object.entries(json.properties).find(
+      ([, p]) => p.enum ?? p.anyOf?.some((v) => v.enum),
+    )?.[0];
+    if (!enumProp) return;
+    expect(schema.safeParse({ ...minimal, [enumProp]: '__not-allowed__' }).success).toBe(false);
+  });
+});
+
+describe('Link schema refinements', () => {
+  const { schema } = componentSchemas.Link;
+  it('requires newTabHint with openInNewTab and href without asChild', () => {
+    expect(schema.safeParse({ href: '/', openInNewTab: true }).success).toBe(false);
+    expect(
+      schema.safeParse({ href: '/', openInNewTab: true, newTabHint: 'opens in a new tab' }).success,
+    ).toBe(true);
+    expect(schema.safeParse({}).success).toBe(false);
+    expect(schema.safeParse({ asChild: true }).success).toBe(true);
   });
 });

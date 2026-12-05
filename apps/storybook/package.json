@@ -16,6 +16,7 @@
     "@ds/react": "workspace:*",
     "@ds/theme": "workspace:*",
     "@ds/tokens": "workspace:*",
+    "lucide-react": "1.88.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"

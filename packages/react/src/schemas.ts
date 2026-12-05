@@ -1,4 +1,12 @@
 import type { z } from 'zod';
+import { avatarSchema } from './components/atoms/Avatar/Avatar.schema';
+import { badgeSchema } from './components/atoms/Badge/Badge.schema';
+import { headingSchema } from './components/atoms/Heading/Heading.schema';
+import { iconSchema } from './components/atoms/Icon/Icon.schema';
+import { linkSchema } from './components/atoms/Link/Link.schema';
+import { separatorSchema } from './components/atoms/Separator/Separator.schema';
+import { spinnerSchema } from './components/atoms/Spinner/Spinner.schema';
+import { textSchema } from './components/atoms/Text/Text.schema';
 import { boxSchema } from './components/primitives/Box/Box.schema';
 import { containerSchema } from './components/primitives/Container/Container.schema';
 import { gridSchema } from './components/primitives/Grid/Grid.schema';
@@ -21,6 +29,14 @@ export interface ComponentSchemaEntry {
  * so apps do not load Zod).
  */
 export const componentSchemas = {
+  Avatar: { layer: 'atoms', schema: avatarSchema },
+  Badge: { layer: 'atoms', schema: badgeSchema },
+  Heading: { layer: 'atoms', schema: headingSchema },
+  Icon: { layer: 'atoms', schema: iconSchema },
+  Link: { layer: 'atoms', schema: linkSchema },
+  Separator: { layer: 'atoms', schema: separatorSchema },
+  Spinner: { layer: 'atoms', schema: spinnerSchema },
+  Text: { layer: 'atoms', schema: textSchema },
   Box: { layer: 'primitives', schema: boxSchema },
   Container: { layer: 'primitives', schema: containerSchema },
   Grid: { layer: 'primitives', schema: gridSchema },
@@ -33,6 +49,14 @@ export const componentSchemas = {
 export type ComponentName = keyof typeof componentSchemas;
 
 export {
+  avatarSchema,
+  badgeSchema,
+  headingSchema,
+  iconSchema,
+  linkSchema,
+  separatorSchema,
+  spinnerSchema,
+  textSchema,
   boxSchema,
   containerSchema,
   gridSchema,

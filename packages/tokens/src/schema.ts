@@ -190,6 +190,22 @@ export const componentSchema = {
     borderWidth: 'borderWidth',
     shadow: 'shadow',
   },
+  icon: {
+    sizeSm: 'fontSize',
+    sizeMd: 'fontSize',
+    sizeLg: 'fontSize',
+  },
+  avatar: {
+    sizeSm: 'space',
+    sizeMd: 'space',
+    sizeLg: 'space',
+    radius: 'radius',
+  },
+  badge: {
+    paddingX: 'space',
+    paddingY: 'space',
+    radius: 'radius',
+  },
 } as const satisfies SchemaNode;
 
 export type SemanticSchema = typeof semanticSchema;

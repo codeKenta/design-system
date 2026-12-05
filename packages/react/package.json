@@ -33,13 +33,15 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "lucide-react": ">=1.0.0"
   },
   "dependencies": {
     "@ds/theme": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
     "@vanilla-extract/recipes": "0.5.7",
     "@vanilla-extract/sprinkles": "1.7.1",
+    "radix-ui": "1.8.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -49,8 +51,14 @@
     "@types/react-dom": "^19.3.0",
     "@vanilla-extract/vite-plugin": "5.2.6",
     "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.88.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.1"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    }
   }
 }

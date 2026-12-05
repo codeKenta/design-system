@@ -51,3 +51,48 @@ export type BackgroundOption = (typeof BACKGROUND_OPTIONS)[number];
 
 export const BORDER_OPTIONS = ['none', 'default', 'strong'] as const;
 export type BorderOption = (typeof BORDER_OPTIONS)[number];
+
+export const TYPOGRAPHY_ROLES = [
+  'display',
+  'heading1',
+  'heading2',
+  'heading3',
+  'heading4',
+  'heading5',
+  'heading6',
+  'body',
+  'bodySm',
+  'label',
+  'caption',
+  'code',
+] as const satisfies readonly (keyof SemanticTokens['typography'])[];
+export type TypographyRole = (typeof TYPOGRAPHY_ROLES)[number];
+
+/** Intents with a colour set (solid, on-solid, subtle, text). */
+export const INTENT_KEYS = [
+  'primary',
+  'accent',
+  'neutral',
+  'success',
+  'warning',
+  'danger',
+  'info',
+] as const;
+export type IntentKey = (typeof INTENT_KEYS)[number];
+
+/**
+ * Text colours. `inherit` keeps the surrounding colour (safe on any surface, including inverse);
+ * the others are contrast-checked against every standard surface.
+ */
+export const TEXT_TONES = [
+  'inherit',
+  'default',
+  'muted',
+  'primary',
+  'accent',
+  'success',
+  'warning',
+  'danger',
+  'info',
+] as const;
+export type TextTone = (typeof TEXT_TONES)[number];

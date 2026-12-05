@@ -277,6 +277,20 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
 - Alerts are not live regions unless `live` is set (`polite` → `role="status"`, `assertive` →
   `role="alert"`), so alerts present on page load are not announced.
 - Breadcrumb takes serialisable `items`, plus an optional `linkComponent` for router links.
+- Dialog, DropdownMenu and Toast use Radix and render into the nearest ThemeRoot's portal
+  container. Dialog takes `title` (its accessible name, level via `headingAs`, default `h2`), an
+  optional `description`, a required `closeLabel`, a `trigger` and a `footer`. The close button is
+  last in the DOM, so focus starts in the content; `DialogClose` makes a footer button close it.
+  An `alertdialog` variant (no close on outside click) is not in v1.
+- DropdownMenu takes serialisable `items` (`{ value, label, href?, tone?, disabled? }` or
+  `{ type: 'separator' }`) and calls `onSelect(value)`; `href` items are links, with an optional
+  `linkComponent`. It is not modal: the page is not hidden from assistive technology or
+  scroll-locked, as in the WAI-ARIA menu button pattern.
+- Toasts come from `useToast()` (or `<Toast>`) inside one `ToastProvider`, which requires `label`,
+  `regionLabel` and `closeLabel`. They are announced without moving focus, F8 focuses them, and the
+  timer pauses on hover, focus and when the window is in the background. `persistent` keeps a
+  toast until closed; an action needs `actionAltText`, because a toast is never the only way to
+  do something.
 - Loading buttons stay focusable (`aria-disabled` + `aria-busy`) and keep their colours, so their
   text still has to meet contrast.
 

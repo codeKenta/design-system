@@ -186,15 +186,28 @@ They are deliberately far apart, so tokens that leak or get hard-coded show up i
 
 ## 6. Theme package (`@ds/theme`)
 
-- `vars`: `createThemeContract()` generated from the token schema shape. This is the only way
-  `.css.ts` files reference tokens.
-- Build time: `createGlobalTheme(selector, vars, values)` for every brand × mode →
-  `@ds/theme/css/fjord.css`, `ember.css` (or one combined file).
-- Runtime: `applyTheme(target, resolvedTokens)` sets the variables inline (via `assignInlineVars`),
-  or `themeToCss(resolvedTokens, selector)` returns a `<style>` string. Generated themes need no
-  build.
-- `ThemeRoot` (React, in `@ds/react`): sets brand and mode attributes, provides the portal
-  container, and optionally applies a runtime theme.
+- **Contract** (`@ds/theme/contract`): `vars` (semantic) and `componentVars`, built with
+  vanilla-extract's `createGlobalThemeContract` from the token schema, so `vars.color.surface` is
+  `var(--ds-color-surface)`. This is the only way `.css.ts` files reference tokens. Kept out of the
+  main entry so runtime code does not load vanilla-extract.
+- **One CSS generator for build and runtime:** `themeStylesheet(theme)` validates a theme and
+  returns `themeToCss` output inside the `ds.theme` layer; it throws `InvalidThemeError` for an
+  invalid theme. The build writes it to files; runtime injection uses the same function, so the
+  two cannot diverge. (The plan's `createGlobalTheme` was dropped for this reason.)
+- **Files:** `@ds/theme/base.css` (theme-root background, text colour, body type, border-box, in
+  `ds.reset`), `@ds/theme/fjord.css`, `@ds/theme/ember.css`, and `@ds/theme/themes.css` (base +
+  all brands).
+- **Runtime:** `injectTheme(theme)` and `injectStylesheet(id, css)` add or replace a
+  `<style data-ds-stylesheet>` and return a dispose function. Generated themes need no build.
+- **Layers:** `LAYERS` / `LAYER_ORDER_STATEMENT` are shared constants; every stylesheet starts
+  with the order statement and `@ds/react` declares the same layers.
+- **Reduced motion:** each theme sets all motion durations to `0ms` under
+  `prefers-reduced-motion: reduce`.
+- **`ThemeRoot`** (React, in `@ds/react`): renders a region with the brand and mode attributes,
+  provides it as the portal container (`usePortalContainer`), and applies a runtime `theme` with
+  React 19's `<style href precedence>`, which is hoisted and deduplicated, also on the server.
+- **Page setup** (recommended): `data-ds-brand` + `data-ds-mode` on `<html>`, and
+  `@ds/theme/themes.css` (or base + one brand) loaded before `@ds/react/styles.css`.
 
 ## 7. Component layer (`@ds/react`)
 
@@ -203,7 +216,7 @@ They are deliberately far apart, so tokens that leak or get hard-coded show up i
 ```
 Button/
   Button.tsx          component ('use client' only if interactive)
-  Button.css.ts       vanilla-extract recipe; reads vars.semantic.* and vars.component.button.*
+  Button.css.ts       vanilla-extract recipe; reads vars.* and componentVars.button.*
   Button.schema.ts    Zod props schema; exports the props type, argTypes metadata, manifest entry
   index.ts
 

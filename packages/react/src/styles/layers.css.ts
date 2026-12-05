@@ -1,12 +1,13 @@
+import { LAYER_ROOT, LAYERS, type Layer } from '@ds/theme';
 import { globalLayer } from '@vanilla-extract/css';
 
 /**
- * Cascade layers for all library CSS. App styles written outside these layers always win, so
- * consumers never need specificity hacks to override us. Order (lowest to highest priority):
- * reset → theme → components → utilities.
+ * The design-system cascade layers (see @ds/theme). Declared here in the same order, so component
+ * CSS and theme CSS agree whichever loads first.
  */
-export const ds = globalLayer('ds');
-export const reset = globalLayer({ parent: ds }, 'reset');
-export const theme = globalLayer({ parent: ds }, 'theme');
-export const components = globalLayer({ parent: ds }, 'components');
-export const utilities = globalLayer({ parent: ds }, 'utilities');
+const root = globalLayer(LAYER_ROOT);
+const layers = Object.fromEntries(
+  LAYERS.map((name) => [name, globalLayer({ parent: root }, name)]),
+) as Record<Layer, string>;
+
+export const { reset, theme, components, utilities } = layers;

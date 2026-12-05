@@ -63,13 +63,34 @@ export interface ThemeCssOptions {
   selector?: (mode: Mode) => string;
 }
 
-/** CSS for a theme: one rule per mode, each setting `color-scheme` and every custom property. */
+/** Every motion duration variable, so reduced-motion users get no animation. */
+const DURATION_VARS: readonly string[] = (() => {
+  const names: string[] = [];
+  walkSchema(semanticSchema, (path, type) => {
+    if (type === 'duration') names.push(cssVarName(path));
+  });
+  return names;
+})();
+
+/**
+ * CSS for a theme: one rule per mode, each setting `color-scheme` and every custom property, plus
+ * a `prefers-reduced-motion` rule that sets every motion duration to 0ms.
+ */
 export function themeToCss(theme: Theme, options: ThemeCssOptions = {}): string {
   const selector = options.selector ?? ((mode: Mode) => themeSelector(theme.name, mode));
-  return MODES.map((mode) => {
+  const modes = MODES.map((mode) => {
     const declarations = Object.entries(themeVars(theme[mode]))
       .map(([name, value]) => `  ${name}: ${value};`)
       .join('\n');
     return `${selector(mode)} {\n  color-scheme: ${mode};\n${declarations}\n}\n`;
-  }).join('\n');
+  });
+  const reducedMotion = [
+    '@media (prefers-reduced-motion: reduce) {',
+    `  ${MODES.map(selector).join(',\n  ')} {`,
+    ...DURATION_VARS.map((name) => `    ${name}: 0ms;`),
+    '  }',
+    '}',
+    '',
+  ].join('\n');
+  return [...modes, reducedMotion].join('\n');
 }

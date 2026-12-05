@@ -306,15 +306,9 @@ importers:
       '@ds/theme':
         specifier: workspace:*
         version: link:../theme
-      '@ds/tokens':
-        specifier: workspace:*
-        version: link:../tokens
       '@vanilla-extract/css':
         specifier: 1.21.3
         version: 1.21.3
-      '@vanilla-extract/dynamic':
-        specifier: 2.1.5
-        version: 2.1.5
       '@vanilla-extract/recipes':
         specifier: 0.5.7
         version: 0.5.7(@vanilla-extract/css@1.21.3)
@@ -325,6 +319,9 @@ importers:
       '@ds/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@ds/tokens':
+        specifier: workspace:*
+        version: link:../tokens
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -355,9 +352,6 @@ importers:
       '@vanilla-extract/css':
         specifier: 1.21.3
         version: 1.21.3
-      '@vanilla-extract/dynamic':
-        specifier: 2.1.5
-        version: 2.1.5
     devDependencies:
       '@ds/eslint-config':
         specifier: workspace:*
@@ -1398,9 +1392,6 @@ packages:
 
   '@vanilla-extract/css@1.21.3':
     resolution: {integrity: sha512-h7wXxEowNLjhGfTHqReoSBWjAzxDADM8yUuUL/enDWXQVwy50JnY8xFNaie04XHTmrBPKJjwcwRNuTGlFIJLSA==}
-
-  '@vanilla-extract/dynamic@2.1.5':
-    resolution: {integrity: sha512-QGIFGb1qyXQkbzx6X6i3+3LMc/iv/ZMBttMBL+Wm/DetQd36KsKsFg5CtH3qy+1hCA/5w93mEIIAiL4fkM8ycw==}
 
   '@vanilla-extract/integration@8.0.11':
     resolution: {integrity: sha512-f24QLKpY6qN1AJcWxvbfP6H3BNJPkLC6La52OfRje6KNPTrlFX4nBlw10UDyPI7pwwh6zXR7IKyD/LCmWQBnpg==}
@@ -3835,10 +3826,6 @@ snapshots:
       picocolors: 1.1.1
     transitivePeerDependencies:
       - babel-plugin-macros
-
-  '@vanilla-extract/dynamic@2.1.5':
-    dependencies:
-      '@vanilla-extract/private': 1.0.9
 
   '@vanilla-extract/integration@8.0.11(supports-color@7.2.0)':
     dependencies:

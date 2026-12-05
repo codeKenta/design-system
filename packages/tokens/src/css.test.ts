@@ -49,3 +49,14 @@ describe('themeToCss', () => {
     expect(css).toContain('#preview[data-mode="dark"] {');
   });
 });
+
+describe('reduced motion', () => {
+  it('sets every motion duration to 0ms for users who prefer reduced motion', () => {
+    const css = themeToCss(getTheme('fjord'));
+    const block = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+    for (const name of ['--ds-motion-fast', '--ds-motion-base', '--ds-motion-slow']) {
+      expect(block).toContain(`${name}: 0ms;`);
+    }
+    expect(block).toContain(themeSelector('fjord', 'dark'));
+  });
+});

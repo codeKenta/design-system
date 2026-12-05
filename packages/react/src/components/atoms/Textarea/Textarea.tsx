@@ -1,5 +1,6 @@
 import type { Ref, TextareaHTMLAttributes } from 'react';
 import { cx } from '../../../internal/cx';
+import { isInvalid } from '../../../internal/invalid';
 import { field } from '../../../styles/field.css';
 import { resize as resizeClass } from './Textarea.css';
 import { textareaDefaults } from './Textarea.props';
@@ -13,6 +14,7 @@ export function Textarea({
   rows = textareaDefaults.rows,
   resize = textareaDefaults.resize,
   invalid = false,
+  'aria-invalid': ariaInvalid,
   className,
   ...rest
 }: TextareaProps) {
@@ -20,7 +22,7 @@ export function Textarea({
     <textarea
       {...rest}
       rows={rows}
-      aria-invalid={invalid || undefined}
+      aria-invalid={isInvalid(invalid, ariaInvalid) || undefined}
       className={cx(field, resizeClass[resize], className)}
     />
   );

@@ -9,6 +9,18 @@ interface JsonSchema {
   description?: string;
   minimum?: number;
   maximum?: number;
+  items?: JsonSchema;
+  properties?: Record<string, JsonSchema>;
+  required?: string[];
+}
+
+/** `{ value: string; label: string; disabled?: boolean }`, from an object schema. */
+function objectSummary(schema: JsonSchema): string {
+  const fields = Object.entries(schema.properties ?? {}).map(
+    ([key, field]) =>
+      `${key}${schema.required?.includes(key) ? '' : '?'}: ${field.type ?? 'unknown'}`,
+  );
+  return `{ ${fields.join('; ')} }`;
 }
 
 const quote = (value: unknown) => (typeof value === 'string' ? `'${value}'` : String(value));
@@ -40,6 +52,9 @@ export function controlsFromSchema(schema: z.ZodObject): {
       options = value.enum;
       summary = value.enum.map(quote).join(' | ');
       control = { type: value.enum.length <= 4 ? 'radio' : 'select' };
+    } else if (value.type === 'array') {
+      summary = value.items?.type === 'object' ? `${objectSummary(value.items)}[]` : 'array';
+      control = { type: 'object' };
     } else if (value.type === 'boolean') {
       summary = 'boolean';
       control = { type: 'boolean' };

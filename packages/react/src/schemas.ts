@@ -15,6 +15,9 @@ import { linkSchema } from './components/atoms/Link/Link.schema';
 import { separatorSchema } from './components/atoms/Separator/Separator.schema';
 import { spinnerSchema } from './components/atoms/Spinner/Spinner.schema';
 import { textSchema } from './components/atoms/Text/Text.schema';
+import { formFieldSchema } from './components/molecules/FormField/FormField.schema';
+import { radioGroupSchema } from './components/molecules/RadioGroup/RadioGroup.schema';
+import { selectSchema } from './components/molecules/Select/Select.schema';
 import { boxSchema } from './components/primitives/Box/Box.schema';
 import { containerSchema } from './components/primitives/Container/Container.schema';
 import { gridSchema } from './components/primitives/Grid/Grid.schema';
@@ -53,6 +56,9 @@ export const componentSchemas = {
   Separator: { layer: 'atoms', schema: separatorSchema },
   Spinner: { layer: 'atoms', schema: spinnerSchema },
   Text: { layer: 'atoms', schema: textSchema },
+  FormField: { layer: 'molecules', schema: formFieldSchema },
+  RadioGroup: { layer: 'molecules', schema: radioGroupSchema },
+  Select: { layer: 'molecules', schema: selectSchema },
   Box: { layer: 'primitives', schema: boxSchema },
   Container: { layer: 'primitives', schema: containerSchema },
   Grid: { layer: 'primitives', schema: gridSchema },
@@ -81,6 +87,9 @@ export {
   separatorSchema,
   spinnerSchema,
   textSchema,
+  formFieldSchema,
+  radioGroupSchema,
+  selectSchema,
   boxSchema,
   containerSchema,
   gridSchema,

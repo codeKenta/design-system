@@ -40,7 +40,8 @@ export const field = style({
           borderColor: vars.color.border,
           cursor: 'not-allowed',
         },
-        '&:read-only:not(:disabled)': { backgroundColor: vars.color.surfaceSunken },
+        // A select is never editable text, so it always matches :read-only; skip it.
+        '&:read-only:not(:disabled):not(select)': { backgroundColor: vars.color.surfaceSunken },
       },
     },
   },

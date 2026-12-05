@@ -72,7 +72,12 @@ export function react(tsconfigRootDir) {
   );
 }
 
-/** Storybook app config. */
+/**
+ * Storybook app config. Stories and docs pages are not library code, so the copy rules (which
+ * keep the library locale-agnostic) do not apply here.
+ */
 export function storybookApp(tsconfigRootDir) {
-  return tseslint.config(...react(tsconfigRootDir), ...storybook.configs['flat/recommended']);
+  return tseslint.config(...react(tsconfigRootDir), ...storybook.configs['flat/recommended'], {
+    rules: { 'react/jsx-no-literals': 'off', 'no-restricted-syntax': 'off' },
+  });
 }

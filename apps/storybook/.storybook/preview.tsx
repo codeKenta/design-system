@@ -1,5 +1,21 @@
-import { BRAND_ATTRIBUTE, BRANDS, MODE_ATTRIBUTE, MODES, type Brand, type Mode } from '@ds/theme';
+import {
+  BRAND_ATTRIBUTE,
+  BRANDS,
+  baseStylesheet,
+  getTheme,
+  injectStylesheet,
+  injectTheme,
+  MODE_ATTRIBUTE,
+  MODES,
+  type Brand,
+  type Mode,
+} from '@ds/theme';
 import type { Decorator, Preview } from '@storybook/react-vite';
+
+// Themes are injected with the runtime API (the same path a generated theme takes). It produces
+// exactly the CSS that @ds/theme ships as files, and updates live while editing tokens.
+injectStylesheet('base', baseStylesheet());
+for (const brand of BRANDS) injectTheme(getTheme(brand));
 
 /**
  * Applies the toolbar brand and mode to <html>, not to a wrapper, so Radix portals (dialogs,

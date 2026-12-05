@@ -4,7 +4,6 @@
     "types": ["vitest/globals"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true
   },
   "include": ["src", "*.ts"]

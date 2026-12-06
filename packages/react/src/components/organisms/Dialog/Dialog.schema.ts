@@ -32,4 +32,8 @@ export const dialogSchema = z
     'A modal window over the page for a short task or decision. Focus moves into it and stays there; Escape, the close button or a click outside closes it, and focus returns to the element that opened it. The page behind is inert. Put actions in `footer` and wrap the one that cancels in DialogClose.',
   );
 
+export const dialogCloseSchema = z
+  .object({})
+  .describe('Makes its one child, usually a Cancel Button, close the surrounding Dialog.');
+
 export type DialogOwnProps = z.input<typeof dialogSchema>;

@@ -14,6 +14,9 @@ turned into CSS custom properties, with a light and a dark mode per brand. See
 | `@ds/eslint-config` | Shared lint rules, including the house rules.                         |
 | `apps/storybook`    | Storybook: docs, a11y matrix, visual regression.                      |
 
+Components and brands are also described as JSON, for generative UI and theme generators: see
+[docs/MANIFEST.md](docs/MANIFEST.md).
+
 ## Requirements
 
 - Node 24 (`.nvmrc`)

@@ -12,13 +12,14 @@
       "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./brand-input.schema.json": "./dist/brand-input.schema.json"
   },
   "publishConfig": {
     "access": "restricted"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node -e \"import('./dist/index.js')\"",
+    "build": "tsc -p tsconfig.build.json && node scripts/write-brand-schema.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run"

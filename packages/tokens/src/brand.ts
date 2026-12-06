@@ -64,35 +64,77 @@ const fontFamily = z
  * Runtime schema for a brand input (e.g. from a generator). Overrides are checked loosely here
  * and strictly when the resolved theme is validated.
  */
-export const brandInputSchema = z.strictObject({
-  name: z.string().regex(/^[a-z][a-z0-9-]{0,39}$/, 'Brand name must be a lower-case identifier'),
-  seeds: z.strictObject({
-    primary: hexSeed,
-    neutral: hexSeed,
-    accent: hexSeed,
-    success: hexSeed.optional(),
-    warning: hexSeed.optional(),
-    danger: hexSeed.optional(),
-    info: hexSeed.optional(),
-  }),
-  typography: z.strictObject({
-    sans: fontFamily,
-    serif: fontFamily,
-    mono: fontFamily,
-    headings: z.enum(['sans', 'serif']),
-    headingWeight: z.enum(FONT_WEIGHTS),
-    scale: z.enum(TYPE_SCALES),
-  }),
-  shape: z.enum(SHAPES),
-  density: z.enum(DENSITIES),
-  elevation: z.enum(ELEVATIONS),
-  overrides: z
-    .strictObject({
-      semantic: z.record(z.string(), z.unknown()).optional(),
-      component: z.record(z.string(), z.unknown()).optional(),
-    })
-    .optional(),
-});
+export const brandInputSchema = z
+  .strictObject({
+    name: z
+      .string()
+      .regex(/^[a-z][a-z0-9-]{0,39}$/, 'Brand name must be a lower-case identifier')
+      .describe(
+        'Lower-case identifier (letters, digits, hyphens; up to 40), used in the `data-ds-brand` attribute.',
+      ),
+    seeds: z
+      .strictObject({
+        primary: hexSeed.describe('Main brand colour: primary buttons, links, selection.'),
+        neutral: hexSeed.describe(
+          'Greys for text, surfaces and borders. A slightly tinted grey gives the brand warmth or coolness.',
+        ),
+        accent: hexSeed.describe('Secondary brand colour for highlights.'),
+        success: hexSeed.optional().describe('Success messages. Defaults to a green.'),
+        warning: hexSeed.optional().describe('Warnings. Defaults to an amber.'),
+        danger: hexSeed.optional().describe('Errors and destructive actions. Defaults to a red.'),
+        info: hexSeed.optional().describe('Information messages. Defaults to a blue.'),
+      })
+      .describe(
+        'Hex seed colours. Each becomes an 11-step OKLCH palette; light and dark colours are picked from it and adjusted until every pair meets WCAG AA, so any seed gives an accessible theme.',
+      ),
+    typography: z
+      .strictObject({
+        sans: fontFamily.describe('Sans-serif font stack, e.g. "Inter, system-ui, sans-serif".'),
+        serif: fontFamily.describe('Serif font stack, e.g. "Georgia, serif".'),
+        mono: fontFamily.describe('Monospace font stack, for code.'),
+        headings: z.enum(['sans', 'serif']).describe('Font used for display and heading styles.'),
+        headingWeight: z.enum(FONT_WEIGHTS).describe('Font weight of display and heading styles.'),
+        scale: z
+          .enum(TYPE_SCALES)
+          .describe(
+            'Size steps between text styles: `compact` for dense apps, `expressive` for marketing pages.',
+          ),
+      })
+      .describe(
+        'Fonts and type scale. Font stacks cannot contain characters that end a CSS value.',
+      ),
+    shape: z
+      .enum(SHAPES)
+      .describe('Corner rounding of controls and containers: `sharp`, `soft` or `rounded`.'),
+    density: z.enum(DENSITIES).describe('Spacing scale: `compact` fits more on screen.'),
+    elevation: z.enum(ELEVATIONS).describe('Shadow strength of raised surfaces and overlays.'),
+    overrides: z
+      .strictObject({
+        semantic: z
+          .record(z.string(), z.unknown())
+          .optional()
+          .describe('Semantic tokens other than colour, e.g. `{ radius: { control: "…" } }`.'),
+        component: z
+          .record(z.string(), z.unknown())
+          .optional()
+          .describe('Component tokens, e.g. `{ button: { fontWeight: "700" } }`.'),
+      })
+      .optional()
+      .describe(
+        'Escape hatch for single tokens, applied to both modes. Colours cannot be overridden: they come from seeds. Checked strictly when the theme is validated.',
+      ),
+  })
+  .describe(
+    'What a brand decides: seed colours and a few design choices. `resolveTheme` turns it into a complete light and dark theme, validated and contrast-checked. This is the surface a theme generator writes; it never writes CSS.',
+  );
+
+/**
+ * JSON Schema of a brand input, for a theme generator (e.g. a model asked to produce a brand).
+ * Also shipped as `@ds/tokens/brand-input.schema.json`.
+ */
+export function brandInputJsonSchema(): Record<string, unknown> {
+  return z.toJSONSchema(brandInputSchema);
+}
 
 /** Identity helper that gives brand definitions full type checking and autocompletion. */
 export function defineBrand<const B extends BrandInput>(brand: B): B {

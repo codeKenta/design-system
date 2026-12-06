@@ -308,9 +308,13 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
 
 ### 7.4 Generative-UI readiness (no renderer in v1)
 
-- `@ds/react/manifest` exports every component's JSON schema (from Zod): name, atomic layer,
-  serialisable props, allowed children, slot props.
-- A `render(tree)` renderer and a test chat come later and only use the manifest.
+- `@ds/react/manifest` exports `componentManifest` (also `@ds/react/manifest.json`): for every
+  component and compound part, its layer, description, props as JSON Schema (from Zod), allowed
+  children, slots, icon props and events. `validateTree(tree)` checks a JSON UI tree against it.
+- `@ds/tokens` exports `brandInputJsonSchema()` (also `brand-input.schema.json`), the described
+  surface a theme generator fills in.
+- A `render(tree)` renderer and a test chat come later and only use the manifest. Format, tree
+  shape and validation rules: [MANIFEST.md](MANIFEST.md).
 
 ## 8. Quality gates (CI on every PR)
 

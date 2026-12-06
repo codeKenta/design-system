@@ -29,11 +29,13 @@ export const accordionSchema = z
     'Sections that expand and collapse under their titles. Each title is a heading with a button inside (`aria-expanded`, `aria-controls`). Tab moves between the buttons; Enter or Space opens one; Up and Down Arrow, Home and End move between them. Compose with AccordionItem.',
   );
 
-export const accordionItemSchema = z.object({
-  value: z.string().describe('Identifies the item in `defaultValue` and `value`.'),
-  title: z.string().describe('Text of the heading button.'),
-  disabled: z.boolean().default(false).describe('The item cannot be opened or closed.'),
-});
+export const accordionItemSchema = z
+  .object({
+    value: z.string().describe('Identifies the item in `defaultValue` and `value`.'),
+    title: z.string().describe('Text of the heading button.'),
+    disabled: z.boolean().default(false).describe('The item cannot be opened or closed.'),
+  })
+  .describe('One section of an Accordion: a heading button (`title`) and the content it shows.');
 
 export type AccordionOwnProps = z.input<typeof accordionSchema>;
 export type AccordionItemOwnProps = z.input<typeof accordionItemSchema>;

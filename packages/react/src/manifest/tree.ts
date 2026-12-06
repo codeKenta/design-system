@@ -11,6 +11,11 @@ export interface UiNode {
   children?: UiChild[];
   /** Props that take components, e.g. `{ footer: [{ component: 'Button', … }] }`. */
   slots?: Record<string, UiChild[]>;
+  /**
+   * What the component's events do, as action names the app handles, e.g.
+   * `{ onClick: 'create-account' }`. Event names come from the manifest's `events`.
+   */
+  actions?: Record<string, string>;
 }
 export type UiChild = UiNode | string;
 
@@ -28,7 +33,9 @@ export interface TreeValidation {
 /** PascalCase lucide-react export names, e.g. "Search" or "ChevronDown". */
 const ICON_NAME = /^[A-Z][A-Za-z0-9]*$/;
 const MAX_DEPTH = 64;
-const NODE_KEYS = new Set(['component', 'props', 'children', 'slots']);
+const NODE_KEYS = new Set(['component', 'props', 'children', 'slots', 'actions']);
+/** Action names: identifiers that may contain `.`, `:`, `-` and `_`, e.g. "cart:add-item". */
+const ACTION_NAME = /^[A-Za-z][\w.:-]{0,63}$/;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -64,7 +71,7 @@ class Validator {
       return;
     }
     if (!isRecord(value)) {
-      this.report(path, 'Expected a node: { component, props?, children?, slots? }.');
+      this.report(path, 'Expected a node: { component, props?, children?, slots?, actions? }.');
       return;
     }
     for (const key of Object.keys(value))
@@ -90,6 +97,28 @@ class Validator {
     this.props(component, value.props, spec, `${path}.props`);
     this.children(component, value.children, spec.children, `${path}.children`, depth);
     this.slots(component, value.slots, spec.slots ?? {}, `${path}.slots`, depth);
+    this.actions(component, value.actions, spec, `${path}.actions`);
+  }
+
+  actions(component: string, actions: unknown, spec: Composition, path: string) {
+    if (actions === undefined) return;
+    if (!isRecord(actions)) {
+      this.report(path, 'Actions must be an object of event name to action name.');
+      return;
+    }
+    const events = Object.keys(spec.events ?? {});
+    for (const [event, action] of Object.entries(actions)) {
+      if (!events.includes(event))
+        this.report(
+          `${path}.${event}`,
+          `${component} has no event "${event}".${events.length > 0 ? ` Events: ${events.join(', ')}.` : ''}`,
+        );
+      else if (typeof action !== 'string' || !ACTION_NAME.test(action))
+        this.report(
+          `${path}.${event}`,
+          'Expected an action name: a letter, then letters, digits or . : - _ (up to 64).',
+        );
+    }
   }
 
   props(

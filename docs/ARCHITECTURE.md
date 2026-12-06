@@ -313,8 +313,10 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
   children, slots, icon props and events. `validateTree(tree)` checks a JSON UI tree against it.
 - `@ds/tokens` exports `brandInputJsonSchema()` (also `brand-input.schema.json`), the described
   surface a theme generator fills in.
-- A `render(tree)` renderer and a test chat come later and only use the manifest. Format, tree
-  shape and validation rules: [MANIFEST.md](MANIFEST.md).
+- `@ds/react/render` (after v1): `renderTree(tree)` and `<UiTree>` render a valid tree, resolve
+  icon names from an app-provided allowlist and report events as named actions with JSON-safe
+  payloads. A test chat comes later. Format, tree shape, validation and renderer:
+  [MANIFEST.md](MANIFEST.md).
 
 ## 8. Quality gates (CI on every PR)
 

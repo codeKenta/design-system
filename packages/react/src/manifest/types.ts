@@ -43,7 +43,7 @@ export interface IconSpec {
   required: boolean;
 }
 
-/** A callback prop. Not part of a UI tree in v1; listed so a renderer can wire actions to it. */
+/** A callback prop. In a UI tree, a node's `actions` maps it to an action name the app handles. */
 export interface EventSpec {
   description: string;
   /** Arguments, as TypeScript, e.g. `value: string`. */

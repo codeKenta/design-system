@@ -55,6 +55,9 @@ export function controlsFromSchema(schema: z.ZodObject): {
     } else if (value.type === 'array') {
       summary = value.items?.type === 'object' ? `${objectSummary(value.items)}[]` : 'array';
       control = { type: 'object' };
+    } else if (value.type === 'object' && !responsive) {
+      summary = objectSummary(value);
+      control = { type: 'object' };
     } else if (value.type === 'boolean') {
       summary = 'boolean';
       control = { type: 'boolean' };

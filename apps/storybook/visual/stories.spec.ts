@@ -12,6 +12,7 @@ const index = JSON.parse(
 
 /** Render phases from `completed` on: the play function and animations have finished. */
 const DONE_PHASES = ['completed', 'afterEach'];
+const BLOCK_VIEWPORTS = { wide: { width: 1280, height: 800 }, narrow: { width: 390, height: 844 } };
 
 const stories = Object.values(index.entries).filter(
   (entry) => entry.type === 'story' && !entry.tags?.includes('no-visual'),
@@ -38,7 +39,18 @@ for (const { brand, mode } of THEME_MATRIX) {
         }, DONE_PHASES);
         expect(await phase.jsonValue(), 'story render phase').not.toBe('errored');
         await page.evaluate(() => document.fonts.ready);
-        await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}.png`);
+        if (!story.tags?.includes('block')) {
+          await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}.png`);
+          return;
+        }
+        // Blocks are page sections: capture the whole block on a desktop and on a phone, so
+        // both the wide and the narrow layout are covered.
+        for (const [name, viewport] of Object.entries(BLOCK_VIEWPORTS)) {
+          await page.setViewportSize(viewport);
+          await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}--${name}.png`, {
+            fullPage: true,
+          });
+        }
       });
     }
   });

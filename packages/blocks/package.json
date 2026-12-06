@@ -1,0 +1,68 @@
+{
+  "name": "@ds/blocks",
+  "version": "0.0.0",
+  "description": "Page-section blocks built on @ds/react, grouped in suites that are designed to be stacked together.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./generic": {
+      "source": "./src/generic/index.ts",
+      "types": "./dist/generic/index.d.ts",
+      "default": "./dist/generic/index.js"
+    },
+    "./schemas": {
+      "source": "./src/schemas.ts",
+      "types": "./dist/schemas.d.ts",
+      "default": "./dist/schemas.js"
+    },
+    "./manifest": {
+      "source": "./src/manifest.ts",
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./mocks": {
+      "source": "./src/mocks.ts",
+      "types": "./dist/mocks.d.ts",
+      "default": "./dist/mocks.js"
+    },
+    "./placeholders": {
+      "source": "./src/placeholders.ts",
+      "types": "./dist/placeholders.d.ts",
+      "default": "./dist/placeholders.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/write-manifest.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@ds/react": "workspace:*",
+    "@ds/theme": "workspace:*",
+    "@ds/tokens": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@ds/eslint-config": "workspace:*",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vanilla-extract/vite-plugin": "5.2.6",
+    "@vitejs/plugin-react": "6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.1"
+  }
+}

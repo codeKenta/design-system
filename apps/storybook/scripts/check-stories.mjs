@@ -48,8 +48,59 @@ for (const [dir, title] of Object.entries(LAYERS)) {
   }
 }
 
+// Blocks: packages/blocks/src/<suite>/<group>/<Name>/. Each has a schema and a mock (blocks always
+// show copy), is registered, and has a story at `Blocks/<Suite>/<Group>/<Name>` that uses both.
+const blocksDir = join(root, 'packages/blocks/src');
+const blockRegistry = readFileSync(join(blocksDir, 'schemas.ts'), 'utf8');
+const blockMockRegistry = readFileSync(join(blocksDir, 'mocks.ts'), 'utf8');
+const SUITES = ['generic'];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const subdirs = (dir) =>
+  existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && d.name !== 'shared')
+        .map((d) => d.name)
+    : [];
+let blockCount = 0;
+for (const suite of SUITES) {
+  for (const group of subdirs(join(blocksDir, suite))) {
+    for (const name of subdirs(join(blocksDir, suite, group))) {
+      blockCount++;
+      const dir = join(blocksDir, suite, group, name);
+      const where = `blocks/${suite}/${group}/${name}`;
+      for (const file of ['tsx', 'schema.ts', 'mock.ts', 'props.ts'].map((ext) => `${name}.${ext}`))
+        if (!existsSync(join(dir, file))) problems.push(`${where}: missing ${file}`);
+      if (!new RegExp(`\\b${name}: \\{ suite: '${suite}', group: '${group}'`).test(blockRegistry))
+        problems.push(`${where}: not registered in packages/blocks/src/schemas.ts`);
+      if (!blockMockRegistry.includes(`./${suite}/${group}/${name}/${name}.mock'`))
+        problems.push(
+          `${where}: ${name}.mock.ts is not exported from packages/blocks/src/mocks.ts`,
+        );
+      const title = `Blocks/${cap(suite)}/${cap(group)}/${name}`;
+      const story = join(storiesDir, `${title}.stories.tsx`);
+      if (!existsSync(story)) {
+        problems.push(`${where}: missing story apps/storybook/stories/${title}.stories.tsx`);
+        continue;
+      }
+      const source = readFileSync(story, 'utf8');
+      if (!source.includes(`title: '${title}'`))
+        problems.push(`${where}: story title must be '${title}'`);
+      if (!source.includes('controlsFromSchema('))
+        problems.push(`${where}: story must build args/argTypes with controlsFromSchema()`);
+      if (!source.includes("from '@ds/blocks/mocks'"))
+        problems.push(`${where}: story must take its copy from ${name}.mock.ts (@ds/blocks/mocks)`);
+      if (!source.includes("tags: ['block']"))
+        problems.push(
+          `${where}: story must be tagged 'block' (full-page, wide and narrow screenshots)`,
+        );
+    }
+  }
+}
+
 if (problems.length > 0) {
   console.error(`Story check failed:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`Story check passed: ${String(count)} components, each with a schema and a story.`);
+console.log(
+  `Story check passed: ${String(count)} components and ${String(blockCount)} blocks, each with a schema and a story.`,
+);

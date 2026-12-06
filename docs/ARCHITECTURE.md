@@ -291,6 +291,18 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
   timer pauses on hover, focus and when the window is in the background. `persistent` keeps a
   toast until closed; an action needs `actionAltText`, because a toast is never the only way to
   do something.
+- Accordion uses Radix and is compound (`Accordion` > `AccordionItem`, only the root's props in
+  the registry). `headingAs` on the root is required and applies to every item's title; each
+  title is a heading with the button inside.
+- Table takes serialisable `columns` (`{ key, header, align?, sortable?, rowHeader? }`) and `rows`
+  (records of strings and numbers), plus `renderCell` for app content such as Links or Badges.
+  Its `caption` is required (it can be visually hidden). Sorting is natural (numbers by value,
+  text with numeric collation), keeps empty values last and can be controlled. The scroll area
+  is a focusable region named by the caption, so wide tables scroll with the keyboard.
+- Header is a `header` landmark with a name (optionally linked, with a decorative `logo`), a
+  `nav` named by `navLabel` (`aria-current="page"` on the current item) and `actions`. Below 48rem
+  of its own width (a container query) the links move behind a disclosure button named by
+  `menuLabel`; Escape closes the panel and returns focus to the button.
 - Loading buttons stay focusable (`aria-disabled` + `aria-busy`) and keep their colours, so their
   text still has to meet contrast.
 

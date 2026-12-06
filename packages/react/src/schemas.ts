@@ -28,12 +28,18 @@ import {
   tabsSchema,
 } from './components/molecules/Tabs/Tabs.schema';
 import { tooltipSchema } from './components/molecules/Tooltip/Tooltip.schema';
+import {
+  accordionItemSchema,
+  accordionSchema,
+} from './components/organisms/Accordion/Accordion.schema';
 import { dialogSchema } from './components/organisms/Dialog/Dialog.schema';
 import {
   dropdownMenuSchema,
   menuItemSchema,
   menuSeparatorSchema,
 } from './components/organisms/DropdownMenu/DropdownMenu.schema';
+import { headerNavItemSchema, headerSchema } from './components/organisms/Header/Header.schema';
+import { tableColumnSchema, tableSchema } from './components/organisms/Table/Table.schema';
 import { toastProviderSchema, toastSchema } from './components/organisms/Toast/Toast.schema';
 import { boxSchema } from './components/primitives/Box/Box.schema';
 import { containerSchema } from './components/primitives/Container/Container.schema';
@@ -81,8 +87,11 @@ export const componentSchemas = {
   Select: { layer: 'molecules', schema: selectSchema },
   Tabs: { layer: 'molecules', schema: tabsSchema },
   Tooltip: { layer: 'molecules', schema: tooltipSchema },
+  Accordion: { layer: 'organisms', schema: accordionSchema },
   Dialog: { layer: 'organisms', schema: dialogSchema },
   DropdownMenu: { layer: 'organisms', schema: dropdownMenuSchema },
+  Header: { layer: 'organisms', schema: headerSchema },
+  Table: { layer: 'organisms', schema: tableSchema },
   Toast: { layer: 'organisms', schema: toastSchema },
   Box: { layer: 'primitives', schema: boxSchema },
   Container: { layer: 'primitives', schema: containerSchema },
@@ -123,10 +132,16 @@ export {
   tabSchema,
   tabPanelSchema,
   tooltipSchema,
+  accordionSchema,
+  accordionItemSchema,
   dialogSchema,
   dropdownMenuSchema,
   menuItemSchema,
   menuSeparatorSchema,
+  headerSchema,
+  headerNavItemSchema,
+  tableSchema,
+  tableColumnSchema,
   toastSchema,
   toastProviderSchema,
   boxSchema,

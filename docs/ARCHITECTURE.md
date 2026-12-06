@@ -55,6 +55,7 @@ design-system/
 │  │  └─ brands/       fjord, ember
 │  ├─ theme/           @ds/theme    — vanilla-extract contract + build-time theme CSS + runtime apply
 │  ├─ react/           @ds/react    — components, recipes, sprinkles, prop schemas, manifest
+│  ├─ blocks/          @ds/blocks   — page-section blocks in suites (docs/BLOCKS.md)
 │  └─ eslint-config/   house rules (see §8)
 ├─ apps/
 │  └─ storybook/       stories, docs, a11y + visual regression
@@ -62,7 +63,7 @@ design-system/
 └─ turbo.json, pnpm-workspace.yaml
 ```
 
-Dependency direction: `tokens` ← `theme` ← `react` ← `storybook`. `tokens` and the CSS emitted by
+Dependency direction: `tokens` ← `theme` ← `react` ← `blocks` ← `storybook`. `tokens` and the CSS emitted by
 `theme` never depend on React.
 
 ## 4. Token layer

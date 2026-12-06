@@ -13,6 +13,7 @@
     "test:visual:update": "storybook build --quiet && node scripts/visual.mjs --update-snapshots"
   },
   "dependencies": {
+    "@ds/blocks": "workspace:*",
     "@ds/react": "workspace:*",
     "@ds/theme": "workspace:*",
     "@ds/tokens": "workspace:*",

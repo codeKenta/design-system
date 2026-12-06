@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { THEME_MATRIX } from '../.storybook/theme-matrix.ts';
 
 type IndexEntry = { id: string; type: 'story' | 'docs'; tags?: string[] };
@@ -12,33 +12,67 @@ const index = JSON.parse(
 
 /** Render phases from `completed` on: the play function and animations have finished. */
 const DONE_PHASES = ['completed', 'afterEach'];
+const BLOCK_VIEWPORTS = { wide: { width: 1280, height: 800 }, narrow: { width: 390, height: 844 } };
 
 const stories = Object.values(index.entries).filter(
   (entry) => entry.type === 'story' && !entry.tags?.includes('no-visual'),
 );
 
+/**
+ * Opens a story and waits until Storybook has rendered it, run its play function and let
+ * animations settle (the `completed` phase, when it emits STORY_RENDERED). Waiting only for the
+ * root element could capture a story mid-play under load.
+ */
+async function openStory(page: Page, id: string, brand: string, mode: string) {
+  await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=brand:${brand};mode:${mode}`);
+  const phase = await page.waitForFunction((done) => {
+    const render = (window as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } })
+      .__STORYBOOK_PREVIEW__?.currentRender;
+    const current = render?.phase;
+    return current !== undefined && (done.includes(current) || current === 'errored')
+      ? current
+      : false;
+  }, DONE_PHASES);
+  expect(await phase.jsonValue(), 'story render phase').not.toBe('errored');
+  await page.evaluate(() => document.fonts.ready);
+  // Load every image now (lazy ones too) and wait until each is decoded, so a screenshot never
+  // shows a responsive picture before its source for this width has replaced what was painted.
+  await page.evaluate(async () => {
+    const images = [...document.images];
+    for (const image of images) image.loading = 'eager';
+    await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+  });
+}
+
 for (const { brand, mode } of THEME_MATRIX) {
   test.describe(`${brand}-${mode}`, () => {
     for (const story of stories) {
       test(story.id, async ({ page }) => {
-        await page.goto(
-          `/iframe.html?id=${story.id}&viewMode=story&globals=brand:${brand};mode:${mode}`,
-        );
-        // Wait until Storybook has rendered the story, run its play function and let animations
-        // settle (the `completed` phase, when it emits STORY_RENDERED). Waiting only for the root
-        // element could capture a story mid-play under load.
-        const phase = await page.waitForFunction((done) => {
-          const render = (
-            window as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } }
-          ).__STORYBOOK_PREVIEW__?.currentRender;
-          const current = render?.phase;
-          return current !== undefined && (done.includes(current) || current === 'errored')
-            ? current
-            : false;
-        }, DONE_PHASES);
-        expect(await phase.jsonValue(), 'story render phase').not.toBe('errored');
-        await page.evaluate(() => document.fonts.ready);
-        await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}.png`);
+        if (!story.tags?.includes('block')) {
+          await openStory(page, story.id, brand, mode);
+          await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}.png`);
+          return;
+        }
+        // Two page loads and two tall screenshots: give block tests three times the timeout.
+        test.slow();
+        // Blocks are page sections: capture the whole block on a desktop and on a phone, so
+        // both layouts are covered. Each loads at its own width, as a real page would, so
+        // responsive pictures pick the source for that width. The viewport then grows to the
+        // page's height instead of using `fullPage`, whose capture can briefly change the width
+        // media queries see, and with it the picture source.
+        for (const [name, viewport] of Object.entries(BLOCK_VIEWPORTS)) {
+          await page.setViewportSize(viewport);
+          await openStory(page, story.id, brand, mode);
+          const height = await page.evaluate(() => document.documentElement.scrollHeight);
+          await page.setViewportSize({
+            width: viewport.width,
+            height: Math.max(height, viewport.height),
+          });
+          await page.evaluate(() =>
+            Promise.all([...document.images].map((i) => i.decode().catch(() => undefined))),
+          );
+          await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}--${name}.png`);
+        }
       });
     }
   });

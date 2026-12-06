@@ -11,11 +11,12 @@ turned into CSS custom properties, with a light and a dark mode per brand. See
 | `@ds/tokens`        | Token schema, brand definitions, theme resolution. No React.          |
 | `@ds/theme`         | vanilla-extract theme contract, theme CSS, runtime theme application. |
 | `@ds/react`         | React components (Primitives, Atoms, Molecules, Organisms).           |
+| `@ds/blocks`        | Page-section blocks in suites (Generic first), built on `@ds/react`.  |
 | `@ds/eslint-config` | Shared lint rules, including the house rules.                         |
 | `apps/storybook`    | Storybook: docs, a11y matrix, visual regression.                      |
 
 Components and brands are also described as JSON, for generative UI and theme generators: see
-[docs/MANIFEST.md](docs/MANIFEST.md).
+[docs/MANIFEST.md](docs/MANIFEST.md). Blocks, suites and their conventions: [docs/BLOCKS.md](docs/BLOCKS.md).
 
 ## Requirements
 
@@ -44,3 +45,4 @@ Storybook's first test run needs Chromium: `pnpm --filter @ds/storybook exec pla
 - Every component has a story; the a11y suite runs over stories (WCAG 2.2 A + AA, EN 301 549).
 - Headings take an `as` prop rather than a hard-coded level.
 - Components consume tokens only, never raw CSS values.
+- Every component and block with text props has a `<Name>.mock.ts` with placeholder copy.

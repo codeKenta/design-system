@@ -7,7 +7,12 @@ export default defineConfig({
   resolve: { conditions: ['source'] },
   build: {
     lib: {
-      entry: { index: 'src/index.ts', schemas: 'src/schemas.ts', manifest: 'src/manifest.ts' },
+      entry: {
+        index: 'src/index.ts',
+        schemas: 'src/schemas.ts',
+        manifest: 'src/manifest.ts',
+        render: 'src/render.ts',
+      },
       formats: ['es'],
       cssFileName: 'styles',
     },

@@ -173,6 +173,21 @@ describe('validateTree', () => {
     );
   });
 
+  it('checks actions against the manifest events', () => {
+    expect(
+      issues({ component: 'Button', children: ['Go'], actions: { onClick: 'cart:add-item' } }),
+    ).toEqual([]);
+    expect(
+      issues({ component: 'Badge', children: ['x'], actions: { onClick: 'x' } })[0]?.message,
+    ).toBe('Badge has no event "onClick".');
+    expect(
+      issues({ component: 'Button', children: ['Go'], actions: { onClick: 'alert(1)' } })[0],
+    ).toEqual({
+      path: '$.actions.onClick',
+      message: 'Expected an action name: a letter, then letters, digits or . : - _ (up to 64).',
+    });
+  });
+
   it('stops at a maximum depth', () => {
     let tree: UiNode = { component: 'Box' };
     for (let i = 0; i < 70; i++) tree = { component: 'Box', children: [tree] };

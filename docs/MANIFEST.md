@@ -1,9 +1,9 @@
 # Manifest: components and brands as data
 
-The design system describes itself as JSON, so tools that cannot read TypeScript can use it. The
-first such tools are planned, not built: a renderer that turns a model's JSON tree into React
-(generative UI), and a theme generator that writes a brand from a prompt or a form. This page
-describes what ships now and how those tools are meant to use it.
+The design system describes itself as JSON, so tools that cannot read TypeScript can use it: a
+renderer that turns a model's JSON tree into React (generative UI), and later a theme generator
+that writes a brand from a prompt or a form. This page describes the format, the tree validator
+and the renderer.
 
 | What                    | Import                                        | File                                 |
 | ----------------------- | --------------------------------------------- | ------------------------------------ |
@@ -48,8 +48,8 @@ The manifest entry imports Zod; the main `@ds/react` entry stays free of it.
   same rules as `children` and whether they are `required`.
 - **`icons`:** props that take a lucide-react icon. In a tree they are a PascalCase icon name such
   as `"Search"`; the renderer resolves the name to the component.
-- **`events`:** callback props (`onSelect`, `onValueChange`, …) with their arguments. They are not
-  part of a tree in v1; a renderer will wire them to actions.
+- **`events`:** callback props (`onSelect`, `onValueChange`, …) with their arguments. In a tree, a
+  node's `actions` maps them to action names (see below).
 - **`inTree: false`:** the component cannot be placed in a tree. Toast is shown with `useToast()`
   inside the `requires`d ToastProvider, so a renderer exposes it as an action.
 
@@ -101,11 +101,45 @@ It checks, at every level:
 - icon props are icon names, and required icons are present;
 - children and slots follow the manifest: kinds, allowed components, text, counts, required
   slots, no unknown slots;
+- actions name events the component has, and action names are well formed;
 - the tree is at most 64 levels deep.
 
 The issue messages are written so they can be returned to a model to fix its own output.
-Validation does not check that an icon name exists in lucide-react, or relations between props
-(e.g. a Tab's `value` matching a TabPanel); the renderer handles those.
+Validation does not check that an icon name exists, or relations between props (e.g. a Tab's
+`value` matching a TabPanel).
+
+## Renderer
+
+```tsx
+import { UiTree } from '@ds/react/render';
+import { ArrowRight, Search } from 'lucide-react';
+
+<UiTree
+  tree={treeFromModel}
+  icons={{ ArrowRight, Search }}
+  onAction={({ action, payload }) => handle(action, payload)}
+  onInvalid={(issues) => askModelToFix(issues)}
+  fallback={<p>…</p>}
+/>;
+```
+
+- `renderTree(tree, options)` returns `{ element, issues }`; `UiTree` wraps it as a component.
+  Nothing renders unless the whole tree is valid.
+- **Icons:** `icons` maps lucide names to components. Pass only the icons a tree may use (an
+  allowlist that keeps bundles small), or all of them with `import { icons } from 'lucide-react'`.
+  A name not in the map is an issue.
+- **Actions:** when an event with an action fires, `onAction` receives `{ action, event,
+component, path, payload }`. The payload is JSON-safe, never a DOM event: `{ value }` for text
+  inputs and selects, `{ checked, value }` for checkboxes, radios and switches, the chosen value
+  for `onValueChange` and `onSelect`, a boolean for `onOpenChange`, `{ key, direction }` for
+  `onSortChange`, and nothing for clicks and dismissals.
+- Where the manifest allows exactly one element (a Dialog `trigger`, the FormField control, a
+  Tooltip or DropdownMenu trigger), the renderer passes that element on its own.
+- The renderer holds no state: form controls are uncontrolled, and the app keeps what the actions
+  report. Select, RadioGroup and Tabs take a `defaultValue`; Input, Textarea, Checkbox and Switch
+  have no value props in their schemas yet, so a tree cannot prefill them.
+- Storybook's **Renderer/UiTree** story is a playground: edit the `tree` control and watch the
+  Actions panel.
 
 ## Brand input JSON Schema
 
@@ -117,7 +151,5 @@ never writes CSS: font stacks are validated so they cannot end a CSS value.
 
 ## Not built yet
 
-- `render(tree)`: maps a validated tree to React elements, resolves icon names and wires events
-  to actions. It will only use the manifest.
-- A test chat that asks a model for trees, validates them and renders them.
+- A test chat that asks a model for trees, validates them, sends issues back and renders them.
 - The theme generator UI.

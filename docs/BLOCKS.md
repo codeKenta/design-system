@@ -63,7 +63,7 @@ group. The story check fails until the block has all its files, is registered, a
 
 ## Conventions
 
-- **Plain-data props.** Text, links (`{ label, href }`), images (`{ src, alt }`) and options; no
+- **Plain-data props.** Text, links (`{ label, href }`), pictures (see below) and options; no
   `children` or React nodes. A model or a CMS can fill any block, and the manifest describes all
   of it. Router links come in through `linkComponent`.
 - **Sections.** Blocks in the page flow take `spaceBefore`, `spaceAfter` (`none`–`lg`, sized by
@@ -71,8 +71,27 @@ group. The story check fails until the block has all its files, is registered, a
   and `spaceBefore: "none"` or `"sm"` to join a heading to the block after it.
 - **Headings.** Heroes default to `h1` (`h2` further down the page); section blocks default to
   `h2`. A block with a heading is a `<section>` named by it, so it is a region landmark.
-- **Images.** `alt` describes the image, or is `""` when it is decorative (usual for a full-bleed
-  hero background). Heroes load their image straight away; other blocks load lazily.
+- **Pictures.** Every image is a responsive `<picture>`, described as data:
+
+  ```ts
+  image: {
+    src: '/chair-960.jpg',                                   // fallback
+    srcSet: '/chair-480.jpg 480w, /chair-960.jpg 960w, /chair-1920.jpg 1920w',
+    width: 960, height: 960,                                 // intrinsic size: no layout shift
+    alt: 'An oak lounge chair',                              // or '' when decorative
+    sources: [
+      { type: 'image/avif', srcSet: '/chair-480.avif 480w, /chair-960.avif 960w' },
+      { minWidth: 'md', srcSet: '/chair-wide-1280.jpg 1280w, /chair-wide-2560.jpg 2560w' },
+    ],
+  }
+  ```
+
+  `sources` offer other formats (`type`) or other crops from a breakpoint up (`minWidth`: `sm`,
+  `md`, `lg` or `xl`, the token breakpoints); the block orders them widest first, as the browser
+  takes the first match. Each block sets `sizes` from its layout (in `suite.ts`), so the browser
+  picks the right file; `image.sizes` overrides it. Heroes load their picture straight away with
+  high priority; other blocks load lazily.
+
 - **Text over images.** `HeroFull` puts text on a panel by default, so every colour is a checked
   pair. With `overlay: "scrim"` the image is covered by `surfaceInverse` at the suite's
   `scrimOpacity` (80%), which keeps `textInverse` at 4.5:1 over any image in every brand (unit
@@ -89,9 +108,11 @@ images. A mock is complete, valid props: `<HeroSplit {...heroSplitMock} />` rend
 the mocks, and a generated page can be previewed with them before it has copy. Unit tests check
 that a mock covers every text prop in the block's schema and that it parses.
 
-`placeholderImage(ratio, variant)` from `@ds/blocks/placeholders` returns a neutral SVG as a data
-URL, in `square`, `portrait`, `landscape` or `wide`. It ships with the package: stories, visual
-tests and previews never fetch an image.
+`@ds/blocks/placeholders` makes neutral SVG placeholders as data URLs, in `square`, `portrait`,
+`landscape` or `wide`: `placeholderPicture(ratio, variant)` returns a whole responsive picture
+(fallback, a 480/960/1920 `srcSet` and intrinsic size; add `alt`), `placeholderSrcSet()` a
+`srcSet` for sources, and `placeholderImage()` a single file. They ship with the package: stories,
+visual tests and previews never fetch an image.
 
 ## Manifest
 

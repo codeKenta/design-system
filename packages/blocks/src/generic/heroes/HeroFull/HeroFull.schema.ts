@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { actionsSchema, alignSchema, imageSchema } from '../../../shared/section.schema';
+import { actionsSchema, alignSchema, pictureSchema } from '../../../shared/section.schema';
 import {
   HERO_FULL_HEIGHTS,
   HERO_FULL_OVERLAYS,
@@ -17,7 +17,7 @@ export const heroFullSchema = z
       .describe('`h1` when the hero opens the page (usual); `h2` further down.'),
     text: z.string().optional().describe('One or two sentences under the heading.'),
     actions: actionsSchema,
-    image: imageSchema.describe(
+    image: pictureSchema.describe(
       'The background image, cropped to fill the hero. Usually decorative (`alt: ""`).',
     ),
     overlay: z

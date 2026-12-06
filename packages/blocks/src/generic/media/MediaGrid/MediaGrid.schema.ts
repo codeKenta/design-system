@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { ASPECT_RATIO_NAMES, type AspectRatio } from '../../../shared/section.props';
-import { imageSchema, sectionShape } from '../../../shared/section.schema';
+import { pictureSchema, sectionShape } from '../../../shared/section.schema';
 import { MEDIA_GRID_WIDTHS, SECTION_HEADING_LEVELS, mediaGridDefaults } from './MediaGrid.props';
 
-const itemSchema = imageSchema.extend({
+const itemSchema = pictureSchema.extend({
   caption: z.string().optional().describe('A short caption shown under the image.'),
 });
 

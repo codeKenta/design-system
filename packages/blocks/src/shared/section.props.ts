@@ -1,3 +1,4 @@
+import type { Breakpoint } from '@ds/tokens';
 import type { AnchorHTMLAttributes, ComponentType } from 'react';
 
 /** Space above or below a block's content. The suite decides what each step measures. */
@@ -27,11 +28,45 @@ export const sectionDefaults = {
   background: 'default',
 } as const;
 
-export interface BlockImage {
-  /** Image URL. */
+/** Image formats a `<source>` can offer; the browser takes the first it supports. */
+export const PICTURE_TYPES = ['image/avif', 'image/webp', 'image/jpeg', 'image/png'] as const;
+export type PictureType = (typeof PICTURE_TYPES)[number];
+
+/** Breakpoints a `<source>` can start at, ordered narrow to wide. */
+export const PICTURE_BREAKPOINTS = [
+  'sm',
+  'md',
+  'lg',
+  'xl',
+] as const satisfies readonly Breakpoint[];
+
+/** An alternative set of image files: another format, or another crop from a breakpoint up. */
+export interface BlockPictureSource {
+  /** Candidate files with their widths, e.g. `"a-640.avif 640w, a-1280.avif 1280w"`. */
+  srcSet: string;
+  /** Format of the files, so browsers that cannot show it skip this source. */
+  type?: PictureType | undefined;
+  /** Use this source from this breakpoint up (art direction), e.g. a wide crop from `md`. */
+  minWidth?: Breakpoint | undefined;
+  /** Display width hint for this source; defaults to the picture's `sizes`. */
+  sizes?: string | undefined;
+}
+
+/** A responsive picture: a fallback `src`, optional width candidates and optional sources. */
+export interface BlockPicture {
+  /** Fallback image URL, for browsers without `srcset` support. */
   src: string;
   /** What the image shows; `''` when it is decorative. */
   alt: string;
+  /** Candidate files with their widths, e.g. `"a-640.jpg 640w, a-1280.jpg 1280w"`. */
+  srcSet?: string | undefined;
+  /** Display width hint; each block sets one that fits its layout. Override only if needed. */
+  sizes?: string | undefined;
+  /** Intrinsic size of `src` in pixels: reserves space before the image loads. */
+  width?: number | undefined;
+  height?: number | undefined;
+  /** Alternative formats or crops, tried before the fallback. */
+  sources?: BlockPictureSource[] | undefined;
 }
 
 export interface BlockAction {

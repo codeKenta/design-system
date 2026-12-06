@@ -1,4 +1,4 @@
-import { placeholderImage } from '../../../placeholders';
+import { placeholderPicture, placeholderSrcSet } from '../../../placeholders';
 import type { HeroFullProps } from './HeroFull';
 
 /** Placeholder copy for each text prop. Used by stories, and to preview a generated layout before it has copy. */
@@ -10,5 +10,10 @@ export const heroFullMock = {
     { label: 'Shop the sale', href: '#sale' },
     { label: 'Find a store', href: '#stores' },
   ],
-  image: { src: placeholderImage('wide', 1), alt: '' },
+  // Art direction: a portrait crop on phones, a wide crop from the `md` breakpoint up.
+  image: {
+    ...placeholderPicture('portrait', 1),
+    sources: [{ minWidth: 'md', srcSet: placeholderSrcSet('wide', 1) }],
+    alt: '',
+  },
 } satisfies Partial<HeroFullProps>;

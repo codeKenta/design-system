@@ -1,4 +1,4 @@
-import { ASPECT_RATIOS, type AspectRatio } from './shared/section.props';
+import { ASPECT_RATIOS, type AspectRatio, type BlockPicture } from './shared/section.props';
 
 /** Neutral greys that read as "an image goes here" on light and dark pages alike. */
 const TONES = [
@@ -7,9 +7,12 @@ const TONES = [
   { back: '#c2c7cd', shape: '#a5acb5', sun: '#dcdfe3' },
 ] as const;
 
-function size(ratio: AspectRatio): [number, number] {
+/** Widths placeholder `srcSet`s offer, like a real image pipeline would. */
+const WIDTHS = [480, 960, 1920] as const;
+
+function size(ratio: AspectRatio, width: number): [number, number] {
   const [w = 1, h = 1] = ASPECT_RATIOS[ratio].split(' / ').map(Number);
-  return [w * 120, h * 120];
+  return [width, Math.round((width * h) / w)];
 }
 
 /**
@@ -17,8 +20,12 @@ function size(ratio: AspectRatio): [number, number] {
  * ratio. It ships with the package, so stories, visual tests and layout previews never load an
  * image from the network. `variant` (0–2) varies the shade, so a grid does not look repeated.
  */
-export function placeholderImage(ratio: AspectRatio = 'landscape', variant = 0): string {
-  const [w, h] = size(ratio);
+export function placeholderImage(
+  ratio: AspectRatio = 'landscape',
+  variant = 0,
+  width = 960,
+): string {
+  const [w, h] = size(ratio, width);
   const tone = TONES[Math.abs(variant) % TONES.length] ?? TONES[0];
   const m = Math.min(w, h);
   const svg = [
@@ -31,5 +38,27 @@ export function placeholderImage(ratio: AspectRatio = 'landscape', variant = 0):
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
+/** A `srcSet` of placeholder files at 480, 960 and 1920 pixels wide. */
+export function placeholderSrcSet(ratio: AspectRatio = 'landscape', variant = 0): string {
+  return WIDTHS.map((w) => `${placeholderImage(ratio, variant, w)} ${String(w)}w`).join(', ');
+}
+
+/**
+ * A responsive placeholder picture (everything but `alt`, which the caller writes): a 960 px
+ * fallback, a `srcSet` and the intrinsic size. Spread it into a block's image prop.
+ */
+export function placeholderPicture(
+  ratio: AspectRatio = 'landscape',
+  variant = 0,
+): Omit<BlockPicture, 'alt'> {
+  const [width, height] = size(ratio, 960);
+  return {
+    src: placeholderImage(ratio, variant, width),
+    srcSet: placeholderSrcSet(ratio, variant),
+    width,
+    height,
+  };
+}
+
 export { ASPECT_RATIOS, ASPECT_RATIO_NAMES } from './shared/section.props';
-export type { AspectRatio } from './shared/section.props';
+export type { AspectRatio, BlockPicture, BlockPictureSource } from './shared/section.props';

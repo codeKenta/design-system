@@ -27,4 +27,15 @@ export const genericSuite = {
    * `textInverse` at 4.5:1 or more over any image in every shipped brand (tested).
    */
   scrimOpacity: 80,
+  /**
+   * `sizes` hints: how wide each block shows its images, so the browser picks the right file from
+   * a `srcSet`. Viewport-relative, matching the layouts at the `md` breakpoint.
+   */
+  imageSizes: {
+    heroSplit: `(min-width: ${BREAKPOINTS.md}) 40vw, 100vw`,
+    heroFull: '100vw',
+    /** A gallery row of `columns` images; `narrowColumns` per row on phones. */
+    grid: (columns: number, narrowColumns: number) =>
+      `(min-width: ${BREAKPOINTS.sm}) ${String(Math.round(100 / columns))}vw, ${String(Math.round(100 / narrowColumns))}vw`,
+  },
 } as const;

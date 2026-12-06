@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { actionsSchema, imageSchema, sectionShape } from '../../../shared/section.schema';
+import { actionsSchema, pictureSchema, sectionShape } from '../../../shared/section.schema';
 import {
   HERO_HEADING_LEVELS,
   HERO_SPLIT_MEDIA_POSITIONS,
@@ -17,7 +17,7 @@ export const heroSplitSchema = z
       .describe('`h1` when the hero opens the page (usual); `h2` further down.'),
     text: z.string().optional().describe('One or two sentences under the heading.'),
     actions: actionsSchema,
-    image: imageSchema,
+    image: pictureSchema,
     mediaPosition: z
       .enum(HERO_SPLIT_MEDIA_POSITIONS)
       .default(heroSplitDefaults.mediaPosition)

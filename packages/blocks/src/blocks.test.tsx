@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { HeroFull, HeroSplit, MediaGrid, RichText, SectionHeading } from './generic';
+import { genericSuite, HeroFull, HeroSplit, MediaGrid, RichText, SectionHeading } from './generic';
+import { heroSplitSchema } from './schemas';
 import {
   heroFullMock,
   heroSplitMock,
@@ -97,5 +98,66 @@ describe('MediaGrid', () => {
   it('is not a landmark without a heading', () => {
     render(<MediaGrid rows={mediaGridMock.rows} />);
     expect(screen.queryByRole('region')).toBeNull();
+  });
+});
+
+describe('responsive pictures', () => {
+  const img = (container: HTMLElement) => container.querySelector('picture > img');
+
+  it('renders a <picture> whose <img> has the srcSet and the block’s sizes', () => {
+    const { container } = render(<HeroSplit {...heroSplitMock} />);
+    const image = img(container);
+    expect(image?.getAttribute('srcset')).toMatch(/ 480w, .* 960w, .* 1920w$/);
+    expect(image?.getAttribute('sizes')).toBe(genericSuite.imageSizes.heroSplit);
+    expect(image?.getAttribute('width')).toBe('960');
+    expect(image?.getAttribute('fetchpriority')).toBe('high');
+  });
+
+  it('art-directs with sources from a breakpoint up, widest first, then format-only sources', () => {
+    const { container } = render(
+      <HeroFull
+        {...heroFullMock}
+        image={{
+          src: '/hero.jpg',
+          alt: '',
+          sources: [
+            { srcSet: '/hero.avif 1x', type: 'image/avif' },
+            { srcSet: '/hero-md.jpg 1x', minWidth: 'md' },
+            { srcSet: '/hero-xl.jpg 1x', minWidth: 'xl' },
+          ],
+        }}
+      />,
+    );
+    const sources = [...container.querySelectorAll('picture > source')];
+    expect(sources.map((s) => [s.getAttribute('srcset'), s.getAttribute('media')])).toEqual([
+      ['/hero-xl.jpg 1x', '(min-width: 80rem)'],
+      ['/hero-md.jpg 1x', '(min-width: 48rem)'],
+      ['/hero.avif 1x', null],
+    ]);
+    expect(sources[2]?.getAttribute('type')).toBe('image/avif');
+    // Without a srcSet on the image, the <img> needs no sizes.
+    expect(img(container)?.hasAttribute('sizes')).toBe(false);
+  });
+
+  it('lets picture.sizes override the block’s hint', () => {
+    const { container } = render(
+      <HeroSplit {...heroSplitMock} image={{ ...heroSplitMock.image, sizes: '50vw' }} />,
+    );
+    expect(img(container)?.getAttribute('sizes')).toBe('50vw');
+  });
+
+  it('sizes gallery images by the number of images per row', () => {
+    const { container } = render(<MediaGrid {...mediaGridMock} />);
+    const sizes = [...container.querySelectorAll('img')].map((i) => i.getAttribute('sizes'));
+    expect(sizes[0]).toBe(genericSuite.imageSizes.grid(3, 2));
+    expect(sizes[3]).toBe(genericSuite.imageSizes.grid(1, 1));
+  });
+
+  it('rejects sources at unknown breakpoints in the schema', () => {
+    const result = heroSplitSchema.safeParse({
+      ...heroSplitMock,
+      image: { ...heroSplitMock.image, sources: [{ srcSet: 'a.jpg 1x', minWidth: 'tablet' }] },
+    });
+    expect(result.success).toBe(false);
   });
 });

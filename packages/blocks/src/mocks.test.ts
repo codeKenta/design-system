@@ -3,7 +3,7 @@ import { blockMocks } from './mocks';
 import { blockSchemas, type BlockName } from './schemas';
 
 /** String props that identify or link things rather than show copy. */
-const NOT_COPY = new Set(['id', 'href', 'src']);
+const NOT_COPY = new Set(['id', 'href', 'src', 'srcSet', 'sizes']);
 
 /** Paths of the free-text string props in a props schema, e.g. `heading` or `rows[].images[].alt`. */
 function copyPaths(schema: JsonSchema | undefined, path = ''): string[] {

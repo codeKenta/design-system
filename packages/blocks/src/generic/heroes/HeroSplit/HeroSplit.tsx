@@ -2,20 +2,21 @@ import { useId } from 'react';
 import { cx } from '../../../shared/cx';
 import type {
   BlockAction,
-  BlockImage as BlockImageData,
+  BlockPicture as BlockPictureData,
   LinkComponent,
 } from '../../../shared/section.props';
 import { BlockActions } from '../../shared/BlockActions';
 import { BlockHeader } from '../../shared/BlockHeader';
-import { BlockImage } from '../../shared/BlockImage';
+import { BlockPicture } from '../../shared/BlockPicture';
 import { Section } from '../../shared/Section';
+import { genericSuite } from '../../suite';
 import * as styles from './HeroSplit.css';
 import { heroSplitDefaults } from './HeroSplit.props';
 import type { HeroSplitOwnProps } from './HeroSplit.schema';
 
 export type HeroSplitProps = Omit<HeroSplitOwnProps, 'actions' | 'image'> & {
   actions?: readonly BlockAction[] | undefined;
-  image: BlockImageData;
+  image: BlockPictureData;
   /** Router link component for the actions; plain `<a>` by default. */
   linkComponent?: LinkComponent | undefined;
 };
@@ -49,8 +50,9 @@ export function HeroSplit({
           {text ? <p className={styles.text}>{text}</p> : null}
           <BlockActions actions={actions} linkComponent={linkComponent} />
         </div>
-        <BlockImage
-          image={image}
+        <BlockPicture
+          picture={image}
+          sizes={genericSuite.imageSizes.heroSplit}
           ratio={mediaShape === 'rounded' ? 'portrait' : 'square'}
           eager
           className={cx(

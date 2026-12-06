@@ -1,4 +1,4 @@
-import { placeholderImage } from '../../../placeholders';
+import { placeholderPicture } from '../../../placeholders';
 import type { MediaGridProps } from './MediaGrid';
 
 /** Placeholder copy for each text prop. Used by stories, and to preview a generated layout before it has copy. */
@@ -9,17 +9,17 @@ export const mediaGridMock = {
       ratio: 'portrait',
       images: [
         {
-          src: placeholderImage('portrait', 0),
+          ...placeholderPicture('portrait', 0),
           alt: 'A carpenter planing an oak board',
           caption: 'Planing the seat',
         },
         {
-          src: placeholderImage('portrait', 1),
+          ...placeholderPicture('portrait', 1),
           alt: 'Chair legs drying on a rack',
           caption: 'Oiled legs drying',
         },
         {
-          src: placeholderImage('portrait', 2),
+          ...placeholderPicture('portrait', 2),
           alt: 'Wool fabric samples in grey and green',
           caption: 'Our wool covers',
         },
@@ -29,7 +29,7 @@ export const mediaGridMock = {
       ratio: 'wide',
       images: [
         {
-          src: placeholderImage('wide', 0),
+          ...placeholderPicture('wide', 0),
           alt: 'The workshop floor with finished chairs in rows',
         },
       ],

@@ -1,4 +1,4 @@
-import { placeholderImage } from '../../../placeholders';
+import { placeholderPicture } from '../../../placeholders';
 import type { HeroSplitProps } from './HeroSplit';
 
 /** Placeholder copy for each text prop. Used by stories, and to preview a generated layout before it has copy. */
@@ -10,5 +10,5 @@ export const heroSplitMock = {
     { label: 'Shop the collection', href: '#shop' },
     { label: 'Visit a store', href: '#stores' },
   ],
-  image: { src: placeholderImage('square'), alt: 'A lounge chair in oak beside a window' },
+  image: { ...placeholderPicture('square'), alt: 'A lounge chair in oak beside a window' },
 } satisfies Partial<HeroSplitProps>;

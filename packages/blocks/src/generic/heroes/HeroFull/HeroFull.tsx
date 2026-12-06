@@ -3,18 +3,20 @@ import { useId } from 'react';
 import { cx } from '../../../shared/cx';
 import type {
   BlockAction,
-  BlockImage as BlockImageData,
+  BlockPicture as BlockPictureData,
   LinkComponent,
 } from '../../../shared/section.props';
 import { BlockActions } from '../../shared/BlockActions';
 import { BlockHeader } from '../../shared/BlockHeader';
+import { BlockPicture } from '../../shared/BlockPicture';
+import { genericSuite } from '../../suite';
 import * as styles from './HeroFull.css';
 import { heroFullDefaults } from './HeroFull.props';
 import type { HeroFullOwnProps } from './HeroFull.schema';
 
 export type HeroFullProps = Omit<HeroFullOwnProps, 'actions' | 'image'> & {
   actions?: readonly BlockAction[] | undefined;
-  image: BlockImageData;
+  image: BlockPictureData;
   /** Router link component for the actions; plain `<a>` by default. */
   linkComponent?: LinkComponent | undefined;
 };
@@ -40,11 +42,10 @@ export function HeroFull({
       aria-labelledby={headingId}
       className={cx(styles.hero, styles.height[height], overlay === 'scrim' && styles.scrim)}
     >
-      <img
-        src={image.src}
-        alt={image.alt}
-        loading="eager"
-        decoding="async"
+      <BlockPicture
+        picture={image}
+        sizes={genericSuite.imageSizes.heroFull}
+        eager
         className={styles.image}
       />
       <Container className={styles.inner}>

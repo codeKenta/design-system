@@ -1,8 +1,9 @@
 import { Heading } from '@ds/react';
 import { useId } from 'react';
 import { cx } from '../../../shared/cx';
-import { BlockImage } from '../../shared/BlockImage';
+import { BlockPicture } from '../../shared/BlockPicture';
 import { Section } from '../../shared/Section';
+import { genericSuite } from '../../suite';
 import * as styles from './MediaGrid.css';
 import { mediaGridDefaults } from './MediaGrid.props';
 import type { MediaGridOwnProps } from './MediaGrid.schema';
@@ -29,6 +30,7 @@ export function MediaGrid({
         {rows.map((row, rowIndex) => {
           const ratio = row.ratio ?? mediaGridDefaults.ratio;
           const pairs = (ratio === 'portrait' || ratio === 'square') && row.images.length > 1;
+          const sizes = genericSuite.imageSizes.grid(row.images.length, pairs ? 2 : 1);
           return (
             <ul
               key={`${String(rowIndex)}-${ratio}`}
@@ -37,7 +39,12 @@ export function MediaGrid({
               {row.images.map((image, index) => (
                 <li key={`${String(index)}-${image.src}`}>
                   <figure className={styles.figure}>
-                    <BlockImage image={image} ratio={ratio} className={styles.media} />
+                    <BlockPicture
+                      picture={image}
+                      sizes={sizes}
+                      ratio={ratio}
+                      className={styles.media}
+                    />
                     {image.caption ? (
                       <figcaption className={styles.caption}>{image.caption}</figcaption>
                     ) : null}

@@ -3,6 +3,9 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { ASPECT_RATIOS } from '../../shared/section.props';
 import { components } from '../../styles/layers.css';
 
+/** The `<picture>` wrapper takes no box: the `<img>` is what layouts place and style. */
+export const picture = style({ '@layer': { [components]: { display: 'contents' } } });
+
 export const image = style({
   '@layer': {
     [components]: {

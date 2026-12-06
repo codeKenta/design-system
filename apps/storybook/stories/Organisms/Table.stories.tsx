@@ -3,6 +3,7 @@ import { tableSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { tableMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(tableSchema);
 
@@ -12,45 +13,10 @@ const meta = {
   parameters: { docs: { description: { component: tableSchema.description ?? '' } } },
   args: {
     ...args,
-    caption: 'Invoices, 2026',
-    rowKey: 'invoice',
-    columns: [
-      { key: 'invoice', header: 'Invoice', rowHeader: true, sortable: true },
-      { key: 'customer', header: 'Customer', sortable: true },
-      { key: 'due', header: 'Due', sortable: true },
-      { key: 'amount', header: 'Amount (SEK)', align: 'end', sortable: true },
-      { key: 'status', header: 'Status' },
-    ],
-    rows: [
-      {
-        invoice: 'INV-1042',
-        customer: 'Fjällräven Café',
-        due: '2026-12-01',
-        amount: 12400,
-        status: 'Paid',
-      },
-      {
-        invoice: 'INV-1043',
-        customer: 'Bergström & Co',
-        due: '2026-12-15',
-        amount: 860,
-        status: 'Due',
-      },
-      {
-        invoice: 'INV-1044',
-        customer: 'Atlas Studio',
-        due: '2026-11-20',
-        amount: 3250,
-        status: 'Overdue',
-      },
-      {
-        invoice: 'INV-1045',
-        customer: 'Nordvik AB',
-        due: '2027-01-10',
-        amount: 47900,
-        status: 'Due',
-      },
-    ],
+    caption: tableMock.caption,
+    rowKey: tableMock.rowKey,
+    columns: tableMock.columns,
+    rows: tableMock.rows,
   } as Partial<TableProps>,
   argTypes: {
     ...argTypes,
@@ -106,4 +72,4 @@ export const Default: Story = {
 export const CompactStriped: Story = { args: { density: 'compact', striped: true } };
 
 /** Empty: the message spans every column. */
-export const Empty: Story = { args: { rows: [], emptyMessage: 'No invoices yet' } };
+export const Empty: Story = { args: { rows: [], emptyMessage: tableMock.emptyMessage } };

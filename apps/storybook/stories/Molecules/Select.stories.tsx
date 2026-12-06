@@ -3,6 +3,7 @@ import { selectSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { selectMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(selectSchema);
 
@@ -13,13 +14,8 @@ const meta = {
   args: {
     ...args,
     name: 'country',
-    placeholder: 'Choose a country',
-    options: [
-      { value: 'se', label: 'Sweden' },
-      { value: 'no', label: 'Norway' },
-      { value: 'dk', label: 'Denmark' },
-      { value: 'is', label: 'Iceland', disabled: true },
-    ],
+    placeholder: selectMock.placeholder,
+    options: selectMock.options,
     onChange: fn(),
   } as Partial<SelectProps>,
   argTypes: {

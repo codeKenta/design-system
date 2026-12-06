@@ -1,6 +1,7 @@
 // House rule check: every component has a props schema, is registered in @ds/react/schemas, and
 // has a story titled `Components/<Layer>/<Name>` whose controls come from its schema. Story files
-// are the a11y test surface, so a missing story is a missing accessibility test.
+// are the a11y test surface, so a missing story is a missing accessibility test. A component with
+// a `<Name>.mock.ts` (placeholder copy) must be in @ds/react/mocks, and its story must use it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -8,6 +9,7 @@ const root = new URL('../../../', import.meta.url).pathname;
 const componentsDir = join(root, 'packages/react/src/components');
 const storiesDir = join(root, 'apps/storybook/stories');
 const registry = readFileSync(join(root, 'packages/react/src/schemas.ts'), 'utf8');
+const mockRegistry = readFileSync(join(root, 'packages/react/src/mocks.ts'), 'utf8');
 
 const LAYERS = {
   primitives: 'Primitives',
@@ -45,6 +47,12 @@ for (const [dir, title] of Object.entries(LAYERS)) {
       problems.push(
         `${where}: story must build args/argTypes with controlsFromSchema() so every prop has a control`,
       );
+    if (existsSync(join(layerDir, name, `${name}.mock.ts`))) {
+      if (!mockRegistry.includes(`./components/${dir}/${name}/${name}.mock'`))
+        problems.push(`${where}: ${name}.mock.ts is not exported from packages/react/src/mocks.ts`);
+      if (!source.includes("from '@ds/react/mocks'"))
+        problems.push(`${where}: story must take its copy from ${name}.mock.ts (@ds/react/mocks)`);
+    }
   }
 }
 

@@ -2,6 +2,7 @@ import { Stack, Text, type TextProps } from '@ds/react';
 import { textSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { textMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(textSchema);
 const TONES = [
@@ -21,7 +22,7 @@ const meta = {
   parameters: { docs: { description: { component: textSchema.description ?? '' } } },
   args: {
     ...args,
-    children: 'Calm water reflects the light. Text inherits its colour unless a tone is set.',
+    children: textMock.children,
   } as Partial<TextProps>,
   argTypes: {
     ...argTypes,

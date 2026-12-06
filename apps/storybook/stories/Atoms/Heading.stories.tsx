@@ -2,6 +2,7 @@ import { Heading, Stack, type HeadingProps } from '@ds/react';
 import { headingSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { headingMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(headingSchema);
 const SIZES = [
@@ -18,7 +19,7 @@ const meta = {
   title: 'Components/Atoms/Heading',
   component: Heading,
   parameters: { docs: { description: { component: headingSchema.description ?? '' } } },
-  args: { ...args, as: 'h2', children: 'Section heading' } as Partial<HeadingProps>,
+  args: { ...args, as: 'h2', children: headingMock.children } as Partial<HeadingProps>,
   argTypes: {
     ...argTypes,
     children: {

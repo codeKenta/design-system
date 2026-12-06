@@ -3,6 +3,7 @@ import { accordionSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { accordionItemMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(accordionSchema);
 
@@ -25,8 +26,8 @@ const meta = {
   },
   render: (props: AccordionProps) => (
     <Accordion {...props}>
-      <AccordionItem value="shipping" title="How long does shipping take?">
-        Orders ship within two working days and arrive in three to five.
+      <AccordionItem value="shipping" title={accordionItemMock.title}>
+        {accordionItemMock.children}
       </AccordionItem>
       <AccordionItem value="returns" title="Can I return an item?">
         Yes, within 30 days, in its original packaging. Returns are free.

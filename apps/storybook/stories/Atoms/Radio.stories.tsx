@@ -3,6 +3,7 @@ import { radioSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { radioMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(radioSchema);
 
@@ -12,7 +13,7 @@ const meta = {
   parameters: { docs: { description: { component: radioSchema.description ?? '' } } },
   args: {
     ...args,
-    label: 'Standard delivery',
+    label: radioMock.label,
     name: 'delivery',
     value: 'standard',
     onChange: fn(),

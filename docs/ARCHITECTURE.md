@@ -221,9 +221,11 @@ atoms/Button/
   Button.css.ts       vanilla-extract styles/recipe; reads vars.* and componentVars.button.*
   Button.props.ts     allowed options and defaults as constants (no Zod: safe for runtime code)
   Button.schema.ts    Zod props schema built from those constants: values, defaults, descriptions
+  Button.mock.ts      placeholder copy for every text prop (plain JSON), when the component has any
   index.ts            component + props type (no schema: keeps Zod out of the main entry)
 
 packages/react/src/schemas.ts                     registry: name → { layer, schema } (`@ds/react/schemas`)
+packages/react/src/mocks.ts                       registry: name → mock (`@ds/react/mocks`)
 apps/storybook/stories/Atoms/Button.stories.tsx   args/argTypes from controlsFromSchema(buttonSchema)
 ```
 
@@ -234,6 +236,12 @@ apps/storybook/stories/Atoms/Button.stories.tsx   args/argTypes from controlsFro
 - `Responsive<T>`, `SpaceOption` and the other token-key types are exported from `@ds/react`.
 - Schemas describe serialisable props. `children`, handlers and objects such as `theme` are added
   in the story by hand (`control: false`).
+- **Mocks:** every component (and later every block) with text props has a `<Name>.mock.ts` with
+  placeholder copy for each of them: string props such as `label`, `title` or `placeholder`, list
+  items' labels, and `children` when it takes text. Identifiers (`id`, `name`, `value`, `href`)
+  are left out unless a list needs them. Mocks are the single source of copy for stories and for
+  previewing a generated layout before it has copy. A unit test derives each component's text props
+  from the manifest and fails when a mock misses one; the story check requires stories to use them.
 
 ### 7.2 v1 component set
 

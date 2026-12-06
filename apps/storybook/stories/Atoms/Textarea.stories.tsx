@@ -3,6 +3,7 @@ import { textareaSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { textareaMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(textareaSchema);
 
@@ -10,7 +11,12 @@ const meta = {
   title: 'Components/Atoms/Textarea',
   component: Textarea,
   parameters: { docs: { description: { component: textareaSchema.description ?? '' } } },
-  args: { ...args, id: 'textarea-demo', onChange: fn() } as Partial<TextareaProps>,
+  args: {
+    ...args,
+    id: 'textarea-demo',
+    placeholder: textareaMock.placeholder,
+    onChange: fn(),
+  } as Partial<TextareaProps>,
   argTypes: {
     ...argTypes,
     onChange: {

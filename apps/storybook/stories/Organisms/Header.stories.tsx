@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Search } from 'lucide-react';
 import { expect, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { headerMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(headerSchema);
 
@@ -16,16 +17,11 @@ const meta = {
   },
   args: {
     ...args,
-    title: 'Northwind',
+    title: headerMock.title,
     homeHref: '#',
-    navLabel: 'Main',
-    menuLabel: 'Menu',
-    items: [
-      { label: 'Products', href: '#products' },
-      { label: 'Pricing', href: '#pricing', current: true },
-      { label: 'Docs', href: '#docs' },
-      { label: 'Blog', href: '#blog' },
-    ],
+    navLabel: headerMock.navLabel,
+    menuLabel: headerMock.menuLabel,
+    items: headerMock.items,
     actions: (
       <>
         <IconButton icon={Search} label="Search" />

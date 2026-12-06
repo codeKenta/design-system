@@ -3,6 +3,7 @@ import { linkSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { linkMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(linkSchema);
 
@@ -13,7 +14,7 @@ const meta = {
   args: {
     ...args,
     href: '#documentation',
-    children: 'Read the documentation',
+    children: linkMock.children,
   } as Partial<LinkProps>,
   argTypes: {
     ...argTypes,
@@ -42,7 +43,7 @@ export const Default: Story = {
 export const NewTab: Story = {
   args: {
     openInNewTab: true,
-    newTabHint: 'opens in a new tab',
+    newTabHint: linkMock.newTabHint,
     href: 'https://example.com',
   },
   play: async ({ canvasElement }) => {

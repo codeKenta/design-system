@@ -2,6 +2,7 @@ import { Input, Label, Stack, type LabelProps } from '@ds/react';
 import { labelSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { labelMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(labelSchema);
 
@@ -9,7 +10,7 @@ const meta = {
   title: 'Components/Atoms/Label',
   component: Label,
   parameters: { docs: { description: { component: labelSchema.description ?? '' } } },
-  args: { ...args, htmlFor: 'label-demo', children: 'Full name' } as Partial<LabelProps>,
+  args: { ...args, htmlFor: 'label-demo', children: labelMock.children } as Partial<LabelProps>,
   argTypes: {
     ...argTypes,
     children: {

@@ -10,6 +10,9 @@ const index = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '../storybook-static/index.json'), 'utf8'),
 ) as { entries: Record<string, IndexEntry> };
 
+/** Render phases from `completed` on: the play function and animations have finished. */
+const DONE_PHASES = ['completed', 'afterEach'];
+
 const stories = Object.values(index.entries).filter(
   (entry) => entry.type === 'story' && !entry.tags?.includes('no-visual'),
 );
@@ -21,7 +24,19 @@ for (const { brand, mode } of THEME_MATRIX) {
         await page.goto(
           `/iframe.html?id=${story.id}&viewMode=story&globals=brand:${brand};mode:${mode}`,
         );
-        await page.locator('#storybook-root').waitFor({ state: 'attached' });
+        // Wait until Storybook has rendered the story, run its play function and let animations
+        // settle (the `completed` phase, when it emits STORY_RENDERED). Waiting only for the root
+        // element could capture a story mid-play under load.
+        const phase = await page.waitForFunction((done) => {
+          const render = (
+            window as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } }
+          ).__STORYBOOK_PREVIEW__?.currentRender;
+          const current = render?.phase;
+          return current !== undefined && (done.includes(current) || current === 'errored')
+            ? current
+            : false;
+        }, DONE_PHASES);
+        expect(await phase.jsonValue(), 'story render phase').not.toBe('errored');
         await page.evaluate(() => document.fonts.ready);
         await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}.png`);
       });

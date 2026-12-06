@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDown } from 'lucide-react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { dropdownMenuMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(dropdownMenuSchema);
 
@@ -13,14 +14,7 @@ const meta = {
   parameters: { docs: { description: { component: dropdownMenuSchema.description ?? '' } } },
   args: {
     ...args,
-    items: [
-      { value: 'rename', label: 'Rename' },
-      { value: 'duplicate', label: 'Duplicate' },
-      { value: 'move', label: 'Move to folder', disabled: true },
-      { value: 'history', label: 'Version history', href: '#history' },
-      { type: 'separator' },
-      { value: 'delete', label: 'Delete', tone: 'danger' },
-    ],
+    items: dropdownMenuMock.items,
     onSelect: fn(),
     children: (
       <Button variant="outline" tone="neutral" iconEnd={ChevronDown}>

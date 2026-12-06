@@ -3,6 +3,7 @@ import { inputSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { inputMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(inputSchema);
 
@@ -15,7 +16,7 @@ const meta = {
     id: 'input-demo',
     type: 'email',
     autoComplete: 'email',
-    placeholder: 'name@example.com',
+    placeholder: inputMock.placeholder,
     onChange: fn(),
   } as Partial<InputProps>,
   argTypes: {

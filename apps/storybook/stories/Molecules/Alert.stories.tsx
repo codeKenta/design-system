@@ -3,6 +3,7 @@ import { alertSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { alertMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(alertSchema);
 
@@ -12,8 +13,8 @@ const meta = {
   parameters: { docs: { description: { component: alertSchema.description ?? '' } } },
   args: {
     ...args,
-    title: 'Scheduled maintenance',
-    children: 'The service is unavailable on Sunday from 02:00 to 04:00.',
+    title: alertMock.title,
+    children: alertMock.children,
   } as Partial<AlertProps>,
   argTypes: {
     ...argTypes,
@@ -55,7 +56,7 @@ export const Dismissible: Story = {
     tone: 'success',
     title: 'Saved',
     children: 'Your changes are saved.',
-    dismissLabel: 'Dismiss',
+    dismissLabel: alertMock.dismissLabel,
     onDismiss: fn(),
   },
   play: async ({ args, canvasElement }) => {

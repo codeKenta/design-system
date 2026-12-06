@@ -31,6 +31,11 @@
       "source": "./src/render.ts",
       "types": "./dist/render.d.ts",
       "default": "./dist/render.js"
+    },
+    "./mocks": {
+      "source": "./src/mocks.ts",
+      "types": "./dist/mocks.d.ts",
+      "default": "./dist/mocks.js"
     }
   },
   "publishConfig": {

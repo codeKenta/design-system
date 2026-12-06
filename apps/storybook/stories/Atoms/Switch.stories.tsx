@@ -3,6 +3,7 @@ import { switchSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { switchMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(switchSchema);
 
@@ -10,7 +11,7 @@ const meta = {
   title: 'Components/Atoms/Switch',
   component: Switch,
   parameters: { docs: { description: { component: switchSchema.description ?? '' } } },
-  args: { ...args, label: 'Dark mode', onChange: fn() } as Partial<SwitchProps>,
+  args: { ...args, label: switchMock.label, onChange: fn() } as Partial<SwitchProps>,
   argTypes: {
     ...argTypes,
     onChange: {

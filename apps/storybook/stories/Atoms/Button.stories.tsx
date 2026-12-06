@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRight, Plus } from 'lucide-react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { buttonMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(buttonSchema);
 const VARIANTS = ['solid', 'outline', 'ghost'] as const;
@@ -18,7 +19,7 @@ const meta = {
   title: 'Components/Atoms/Button',
   component: Button,
   parameters: { docs: { description: { component: buttonSchema.description ?? '' } } },
-  args: { ...args, children: 'Save changes', onClick: fn() } as Partial<ButtonProps>,
+  args: { ...args, children: buttonMock.children, onClick: fn() } as Partial<ButtonProps>,
   argTypes: {
     ...argTypes,
     children: {
@@ -83,7 +84,7 @@ export const Disabled: Story = {
 
 /** Loading: spinner, `aria-busy`, still focusable, clicks ignored. */
 export const Loading: Story = {
-  args: { loading: true, loadingLabel: 'Saving', iconEnd: ArrowRight },
+  args: { loading: true, loadingLabel: buttonMock.loadingLabel, iconEnd: ArrowRight },
   play: async ({ args, canvasElement }) => {
     const button = within(canvasElement).getByRole('button');
     await userEvent.click(button);

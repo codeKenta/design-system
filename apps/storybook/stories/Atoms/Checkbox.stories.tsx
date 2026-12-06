@@ -3,6 +3,7 @@ import { checkboxSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { checkboxMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(checkboxSchema);
 
@@ -10,7 +11,7 @@ const meta = {
   title: 'Components/Atoms/Checkbox',
   component: Checkbox,
   parameters: { docs: { description: { component: checkboxSchema.description ?? '' } } },
-  args: { ...args, label: 'Email me about new features', onChange: fn() } as Partial<CheckboxProps>,
+  args: { ...args, label: checkboxMock.label, onChange: fn() } as Partial<CheckboxProps>,
   argTypes: {
     ...argTypes,
     onChange: {

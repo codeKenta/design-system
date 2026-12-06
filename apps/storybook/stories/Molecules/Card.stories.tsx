@@ -3,6 +3,7 @@ import { cardSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { cardMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(cardSchema);
 
@@ -13,10 +14,10 @@ const meta = {
   args: {
     ...args,
     as: 'article',
-    title: 'Team plan',
+    title: cardMock.title,
     headingAs: 'h3',
-    description: 'For up to 20 people',
-    children: <Text>Shared workspaces, admin roles and priority support.</Text>,
+    description: cardMock.description,
+    children: <Text>{cardMock.children}</Text>,
     footer: (
       <>
         <Button variant="solid" tone="primary">

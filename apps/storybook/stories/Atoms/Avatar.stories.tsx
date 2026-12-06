@@ -3,6 +3,7 @@ import { avatarSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
 import { samplePortrait } from '../../foundations/sampleImage';
+import { avatarMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(avatarSchema);
 
@@ -13,8 +14,8 @@ const meta = {
   args: {
     ...args,
     src: samplePortrait,
-    alt: 'Ada Lovelace',
-    fallback: 'AL',
+    alt: avatarMock.alt,
+    fallback: avatarMock.fallback,
     size: 'lg',
   } as Partial<AvatarProps>,
   argTypes,

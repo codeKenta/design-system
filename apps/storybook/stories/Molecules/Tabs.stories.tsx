@@ -3,6 +3,7 @@ import { tabsSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { tabListMock, tabMock, tabPanelMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(tabsSchema);
 
@@ -26,8 +27,8 @@ const meta = {
   },
   render: (props: TabsProps) => (
     <Tabs {...props}>
-      <TabList label="Account settings">
-        <Tab value="profile">Profile</Tab>
+      <TabList label={tabListMock.label}>
+        <Tab value="profile">{tabMock.children}</Tab>
         <Tab value="billing" disabled>
           Billing
         </Tab>
@@ -35,7 +36,7 @@ const meta = {
         <Tab value="notifications">Notifications</Tab>
       </TabList>
       <TabPanel value="profile">
-        <Text>Your name, photo and contact details.</Text>
+        <Text>{tabPanelMock.children}</Text>
       </TabPanel>
       <TabPanel value="billing">
         <Text>Plan, invoices and payment method.</Text>

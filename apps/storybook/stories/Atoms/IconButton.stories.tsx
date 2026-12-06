@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { X } from 'lucide-react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { iconButtonMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(iconButtonSchema);
 const VARIANTS = ['solid', 'outline', 'ghost'] as const;
@@ -12,7 +13,12 @@ const meta = {
   title: 'Components/Atoms/IconButton',
   component: IconButton,
   parameters: { docs: { description: { component: iconButtonSchema.description ?? '' } } },
-  args: { ...args, icon: X, label: 'Close dialog', onClick: fn() } as Partial<IconButtonProps>,
+  args: {
+    ...args,
+    icon: X,
+    label: iconButtonMock.label,
+    onClick: fn(),
+  } as Partial<IconButtonProps>,
   argTypes: {
     ...argTypes,
     icon: {

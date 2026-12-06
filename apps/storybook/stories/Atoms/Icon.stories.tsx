@@ -3,6 +3,7 @@ import { iconSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Search } from 'lucide-react';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { iconMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(iconSchema);
 const TONES = [
@@ -20,7 +21,7 @@ const meta = {
   title: 'Components/Atoms/Icon',
   component: Icon,
   parameters: { docs: { description: { component: iconSchema.description ?? '' } } },
-  args: { ...args, icon: Search, size: 'lg', label: 'Search' } as Partial<IconProps>,
+  args: { ...args, icon: Search, size: 'lg', label: iconMock.label } as Partial<IconProps>,
   argTypes: {
     ...argTypes,
     icon: {

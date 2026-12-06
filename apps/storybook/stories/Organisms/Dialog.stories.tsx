@@ -3,6 +3,7 @@ import { dialogSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { dialogMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(dialogSchema);
 
@@ -12,9 +13,9 @@ const meta = {
   parameters: { docs: { description: { component: dialogSchema.description ?? '' } } },
   args: {
     ...args,
-    title: 'Rename project',
-    description: 'The new name is shown to everyone on the team.',
-    closeLabel: 'Close',
+    title: dialogMock.title,
+    description: dialogMock.description,
+    closeLabel: dialogMock.closeLabel,
     trigger: <Button>Rename</Button>,
     children: (
       <FormField label="Project name">

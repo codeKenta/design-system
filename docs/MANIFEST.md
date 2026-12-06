@@ -5,11 +5,13 @@ renderer that turns a model's JSON tree into React (generative UI), and later a 
 that writes a brand from a prompt or a form. This page describes the format, the tree validator
 and the renderer.
 
-| What                    | Import                                        | File                                 |
-| ----------------------- | --------------------------------------------- | ------------------------------------ |
-| Component manifest      | `componentManifest` from `@ds/react/manifest` | `@ds/react/manifest.json`            |
-| UI tree validator       | `validateTree` from `@ds/react/manifest`      |                                      |
-| Brand input JSON Schema | `brandInputJsonSchema()` from `@ds/tokens`    | `@ds/tokens/brand-input.schema.json` |
+| What                    | Import                                         | File                                 |
+| ----------------------- | ---------------------------------------------- | ------------------------------------ |
+| Component manifest      | `componentManifest` from `@ds/react/manifest`  | `@ds/react/manifest.json`            |
+| UI tree validator       | `validateTree` from `@ds/react/manifest`       |                                      |
+| Renderer                | `renderTree`, `UiTree` from `@ds/react/render` |                                      |
+| Placeholder copy        | `componentMocks` from `@ds/react/mocks`        |                                      |
+| Brand input JSON Schema | `brandInputJsonSchema()` from `@ds/tokens`     | `@ds/tokens/brand-input.schema.json` |
 
 The manifest entry imports Zod; the main `@ds/react` entry stays free of it.
 
@@ -140,6 +142,22 @@ component, path, payload }`. The payload is JSON-safe, never a DOM event: `{ val
   have no value props in their schemas yet, so a tree cannot prefill them.
 - Storybook's **Renderer/UiTree** story is a playground: edit the `tree` control and watch the
   Actions panel.
+
+## Placeholder copy (mocks)
+
+`componentMocks` from `@ds/react/mocks` maps each component with text props to placeholder copy
+for every one of them, as plain JSON (each also exported on its own, e.g. `buttonMock`). A model
+can lay out a page before it writes copy: fill each node's missing text props, and text
+`children`, from its mock before rendering.
+
+```ts
+import { componentMocks } from '@ds/react/mocks';
+
+componentMocks.Card; // { title: 'Team plan', description: 'For up to 20 people', children: '…' }
+```
+
+Mocks also hold the copy for states a component may not show by default (`error`, a Toast's
+`actionLabel`, a Table's `emptyMessage`), so fill only the props the node uses or requires.
 
 ## Brand input JSON Schema
 

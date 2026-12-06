@@ -3,6 +3,7 @@ import { visuallyHiddenSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { visuallyHiddenMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(visuallyHiddenSchema);
 
@@ -19,7 +20,7 @@ const meta = {
   },
   args: {
     ...args,
-    children: 'Text announced by screen readers only',
+    children: visuallyHiddenMock.children,
   } as Partial<VisuallyHiddenProps>,
   argTypes: {
     ...argTypes,

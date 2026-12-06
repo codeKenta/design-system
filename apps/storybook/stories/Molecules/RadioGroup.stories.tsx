@@ -3,6 +3,7 @@ import { radioGroupSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { radioGroupMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(radioGroupSchema);
 
@@ -12,14 +13,10 @@ const meta = {
   parameters: { docs: { description: { component: radioGroupSchema.description ?? '' } } },
   args: {
     ...args,
-    legend: 'Delivery',
+    legend: radioGroupMock.legend,
     name: 'delivery',
-    hint: 'Express orders placed before 14:00 arrive tomorrow.',
-    options: [
-      { value: 'standard', label: 'Standard delivery' },
-      { value: 'express', label: 'Express delivery' },
-      { value: 'pickup', label: 'Pick up in store' },
-    ],
+    hint: radioGroupMock.hint,
+    options: radioGroupMock.options,
     onValueChange: fn(),
   } as Partial<RadioGroupProps>,
   argTypes: {
@@ -53,7 +50,7 @@ export const Default: Story = {
 
 /** Error: the message and the radios' danger borders; the group is marked invalid. */
 export const WithError: Story = {
-  args: { required: true, error: 'Choose how you want your order delivered' },
+  args: { required: true, error: radioGroupMock.error },
 };
 
 /** Disabled: every option in its disabled colours. */

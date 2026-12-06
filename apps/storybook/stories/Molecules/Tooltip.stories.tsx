@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Share2 } from 'lucide-react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { tooltipMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(tooltipSchema);
 
@@ -13,7 +14,7 @@ const meta = {
   parameters: { docs: { description: { component: tooltipSchema.description ?? '' } } },
   args: {
     ...args,
-    content: 'Anyone with the link can view this page',
+    content: tooltipMock.content,
     children: <IconButton icon={Share2} label="Share" variant="outline" />,
   } as Partial<TooltipProps>,
   argTypes: {

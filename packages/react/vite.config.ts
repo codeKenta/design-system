@@ -12,6 +12,7 @@ export default defineConfig({
         schemas: 'src/schemas.ts',
         manifest: 'src/manifest.ts',
         render: 'src/render.ts',
+        mocks: 'src/mocks.ts',
       },
       formats: ['es'],
       cssFileName: 'styles',

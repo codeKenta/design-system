@@ -2,6 +2,7 @@ import { Badge, Inline, Stack, type BadgeProps } from '@ds/react';
 import { badgeSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { badgeMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(badgeSchema);
 const TONES = ['neutral', 'primary', 'accent', 'success', 'warning', 'danger', 'info'] as const;
@@ -11,7 +12,7 @@ const meta = {
   title: 'Components/Atoms/Badge',
   component: Badge,
   parameters: { docs: { description: { component: badgeSchema.description ?? '' } } },
-  args: { ...args, children: 'In review' } as Partial<BadgeProps>,
+  args: { ...args, children: badgeMock.children } as Partial<BadgeProps>,
   argTypes: {
     ...argTypes,
     children: {

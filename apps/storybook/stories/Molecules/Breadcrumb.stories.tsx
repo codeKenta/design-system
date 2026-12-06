@@ -3,6 +3,7 @@ import { breadcrumbSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { breadcrumbMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(breadcrumbSchema);
 
@@ -12,13 +13,8 @@ const meta = {
   parameters: { docs: { description: { component: breadcrumbSchema.description ?? '' } } },
   args: {
     ...args,
-    label: 'Breadcrumb',
-    items: [
-      { label: 'Home', href: '#' },
-      { label: 'Furniture', href: '#' },
-      { label: 'Chairs', href: '#' },
-      { label: 'Oslo lounge chair' },
-    ],
+    label: breadcrumbMock.label,
+    items: breadcrumbMock.items,
   } as Partial<BreadcrumbProps>,
   argTypes: {
     ...argTypes,

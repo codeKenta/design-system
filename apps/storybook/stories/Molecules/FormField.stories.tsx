@@ -3,6 +3,7 @@ import { formFieldSchema } from '@ds/react/schemas';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { formFieldMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(formFieldSchema);
 
@@ -12,8 +13,8 @@ const meta = {
   parameters: { docs: { description: { component: formFieldSchema.description ?? '' } } },
   args: {
     ...args,
-    label: 'Email',
-    hint: 'We send the receipt here.',
+    label: formFieldMock.label,
+    hint: formFieldMock.hint,
     children: <Input type="email" autoComplete="email" />,
   } as Partial<FormFieldProps>,
   argTypes: {
@@ -48,7 +49,7 @@ export const Default: Story = {
 export const WithError: Story = {
   args: {
     required: true,
-    error: 'Enter an email address like name@example.com',
+    error: formFieldMock.error,
     children: <Input type="email" autoComplete="email" defaultValue="ada@" />,
   },
   play: async ({ canvasElement }) => {

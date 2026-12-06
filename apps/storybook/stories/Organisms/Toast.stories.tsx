@@ -3,6 +3,7 @@ import { toastSchema } from '@ds/react/schemas';
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { controlsFromSchema } from '../../.storybook/schema-controls';
+import { toastMock } from '@ds/react/mocks';
 
 const { args, argTypes } = controlsFromSchema(toastSchema);
 
@@ -26,8 +27,8 @@ const meta = {
   args: {
     ...args,
     tone: 'success',
-    title: 'Changes saved',
-    description: 'Your profile is up to date.',
+    title: toastMock.title,
+    description: toastMock.description,
   } as Partial<ToastProps>,
   argTypes: {
     ...argTypes,
@@ -75,8 +76,8 @@ export const WithAction: Story = {
     title: 'Project archived',
     description: undefined,
     persistent: true,
-    actionLabel: 'Undo',
-    actionAltText: 'Restore it from Archived projects',
+    actionLabel: toastMock.actionLabel,
+    actionAltText: toastMock.actionAltText,
     onAction: fn(),
   },
   render: (props: ToastProps) => <Toast {...props} defaultOpen />,

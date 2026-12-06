@@ -25,6 +25,9 @@ const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
   Dialog: { title: 'Delete project?', closeLabel: 'Close' },
   DropdownMenu: { items: [{ value: 'edit', label: 'Edit' }, { type: 'separator' }] },
   Toast: { title: 'Changes saved' },
+  Accordion: { headingAs: 'h3' },
+  Header: { title: 'Northwind', navLabel: 'Main', items: [], menuLabel: 'Menu' },
+  Table: { caption: 'Invoices', columns: [{ key: 'id', header: 'Invoice' }], rows: [] },
 };
 
 describe.each(Object.entries(componentSchemas))('%s schema', (name, { schema }) => {

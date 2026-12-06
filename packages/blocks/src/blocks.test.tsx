@@ -1,7 +1,18 @@
 import { render, screen, within } from '@testing-library/react';
-import { genericSuite, HeroFull, HeroSplit, MediaGrid, RichText, SectionHeading } from './generic';
+import {
+  FeatureCards,
+  FeatureSplit,
+  genericSuite,
+  HeroFull,
+  HeroSplit,
+  MediaGrid,
+  RichText,
+  SectionHeading,
+} from './generic';
 import { heroSplitSchema } from './schemas';
 import {
+  featureCardsMock,
+  featureSplitMock,
   heroFullMock,
   heroSplitMock,
   mediaGridMock,
@@ -98,6 +109,67 @@ describe('MediaGrid', () => {
   it('is not a landmark without a heading', () => {
     render(<MediaGrid rows={mediaGridMock.rows} />);
     expect(screen.queryByRole('region')).toBeNull();
+  });
+});
+
+describe('FeatureCards', () => {
+  it('lists the cards with titles one level below the heading, each card one link', () => {
+    render(<FeatureCards {...featureCardsMock} />);
+    const region = screen.getByRole('region', { name: featureCardsMock.heading });
+    const items = within(region).getAllByRole('listitem');
+    expect(items).toHaveLength(3);
+    expect(within(region).getAllByRole('heading', { level: 3 })).toHaveLength(3);
+    const first = featureCardsMock.cards[0];
+    if (!first) throw new Error('The mock has cards.');
+    const link = within(items[0] as HTMLElement).getByRole('link');
+    // The title is the link's name; the image and text are not inside the link.
+    expect(link.textContent).toBe(first.heading);
+    expect(link.getAttribute('href')).toBe(first.href);
+    expect(
+      within(items[0] as HTMLElement).getByRole('img', { name: first.image.alt }),
+    ).toBeTruthy();
+    // The block's action follows the grid.
+    expect(within(region).getByRole('link', { name: 'Read about our materials' })).toBeTruthy();
+  });
+
+  it('keeps card titles at headingAs without a heading, and plain text without href', () => {
+    render(
+      <FeatureCards
+        headingAs="h3"
+        cards={[{ heading: 'Free delivery', text: 'On orders over 1 000 kr.' }]}
+      />,
+    );
+    expect(screen.queryByRole('region')).toBeNull();
+    expect(screen.getByRole('heading', { level: 3, name: 'Free delivery' })).toBeTruthy();
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+
+  it('sizes card images by the number of columns', () => {
+    const { container } = render(<FeatureCards {...featureCardsMock} columns={4} />);
+    expect(container.querySelector('img')?.getAttribute('sizes')).toBe(
+      genericSuite.imageSizes.cards(4),
+    );
+  });
+});
+
+describe('FeatureSplit', () => {
+  it('is a region with the heading, body with subheadings one level down, action and image', () => {
+    render(<FeatureSplit {...featureSplitMock} />);
+    const region = screen.getByRole('region', { name: featureSplitMock.heading });
+    expect(within(region).getByRole('heading', { level: 2 })).toBeTruthy();
+    expect(
+      within(region).getByRole('heading', { level: 3, name: 'What that means for you' }),
+    ).toBeTruthy();
+    expect(within(region).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(region).getByRole('link', { name: 'Meet the makers' })).toBeTruthy();
+    const image = within(region).getByRole('img', { name: featureSplitMock.image.alt });
+    expect(image.getAttribute('loading')).toBe('lazy');
+    expect(image.getAttribute('sizes')).toBe(genericSuite.imageSizes.featureSplit);
+  });
+
+  it('nests subheadings below an h3 heading', () => {
+    render(<FeatureSplit {...featureSplitMock} headingAs="h3" />);
+    expect(screen.getByRole('heading', { level: 4, name: 'What that means for you' })).toBeTruthy();
   });
 });
 

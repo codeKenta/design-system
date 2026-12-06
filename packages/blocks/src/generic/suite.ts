@@ -34,6 +34,11 @@ export const genericSuite = {
   imageSizes: {
     heroSplit: `(min-width: ${BREAKPOINTS.md}) 40vw, 100vw`,
     heroFull: '100vw',
+    /** A grid of cards: `columns` per row on wide screens, two from `sm`, one on phones. */
+    cards: (columns: number) =>
+      `(min-width: ${BREAKPOINTS.md}) ${String(Math.round(100 / columns))}vw, (min-width: ${BREAKPOINTS.sm}) 50vw, 100vw`,
+    /** The image beside the text of a feature: about two fifths of the content width. */
+    featureSplit: `(min-width: ${BREAKPOINTS.md}) 40vw, 100vw`,
     /** A gallery row of `columns` images; `narrowColumns` per row on phones. */
     grid: (columns: number, narrowColumns: number) =>
       `(min-width: ${BREAKPOINTS.sm}) ${String(Math.round(100 / columns))}vw, ${String(Math.round(100 / narrowColumns))}vw`,

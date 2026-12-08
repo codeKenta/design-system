@@ -23,7 +23,8 @@
     "./base.css": "./dist/css/base.css",
     "./themes.css": "./dist/css/themes.css",
     "./fjord.css": "./dist/css/fjord.css",
-    "./ember.css": "./dist/css/ember.css"
+    "./ember.css": "./dist/css/ember.css",
+    "./wireframe.css": "./dist/css/wireframe.css"
   },
   "publishConfig": {
     "access": "restricted"

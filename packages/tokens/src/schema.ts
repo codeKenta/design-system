@@ -216,6 +216,10 @@ export const componentSchema = {
     size: 'space',
     radius: 'radius',
   },
+  /** Page sections (blocks): a rule between stacked sections. Zero unless a brand wants one. */
+  section: {
+    borderWidth: 'borderWidth',
+  },
 } as const satisfies SchemaNode;
 
 export type SemanticSchema = typeof semanticSchema;

@@ -1,4 +1,4 @@
-import { vars } from '@ds/theme/contract';
+import { componentVars, vars } from '@ds/theme/contract';
 import { style, styleVariants, type StyleRule } from '@vanilla-extract/css';
 import type { SectionBackground, SectionSpace } from '../../shared/section.props';
 import { components } from '../../styles/layers.css';
@@ -13,6 +13,8 @@ export const section = style({
       fontSize: vars.typography.body.size,
       lineHeight: vars.typography.body.lineHeight,
       letterSpacing: vars.typography.body.letterSpacing,
+      // Zero in most brands; the wireframe theme draws a rule between stacked sections.
+      borderBlockEnd: `${componentVars.section.borderWidth} solid ${vars.color.border}`,
     },
   },
 });

@@ -52,7 +52,7 @@ design-system/
 │  │  ├─ resolve.ts    BrandInput → Theme {light, dark}, contrast-adjusted
 │  │  ├─ color/        OKLCH palettes, contrast pairs
 │  │  ├─ css.ts        Theme → CSS custom properties
-│  │  └─ brands/       fjord, ember
+│  │  └─ brands/       fjord, ember, wireframe
 │  ├─ theme/           @ds/theme    — vanilla-extract contract + build-time theme CSS + runtime apply
 │  ├─ react/           @ds/react    — components, recipes, sprinkles, prop schemas, manifest
 │  ├─ blocks/          @ds/blocks   — page-section blocks in suites (docs/BLOCKS.md)
@@ -185,6 +185,20 @@ The test suite checks this for both brands and for 300 random and 8 extreme seed
 
 They are deliberately far apart, so tokens that leak or get hard-coded show up in visual regression.
 
+### 5.1 Wireframe
+
+`wireframe` is a third brand for trying out block layouts before any design decision is made, so
+nothing on the page reads as a brand choice:
+
+- every seed is a pure grey, status colours included (alerts and toasts still differ by icon and
+  title);
+- system fonts, sans headings, sharp corners, flat surfaces;
+- borders instead of shadows: cards are outlined, and the `section.borderWidth` component token
+  draws a rule between stacked blocks. That token is `0` in every other brand.
+
+It resolves and is contrast-checked like any brand, and has a dark mode. Visual tests capture it
+only for block stories in light mode; the a11y matrix covers every story in both modes.
+
 ## 6. Theme package (`@ds/theme`)
 
 - **Contract** (`@ds/theme/contract`): `vars` (semantic) and `componentVars`, built with
@@ -196,8 +210,8 @@ They are deliberately far apart, so tokens that leak or get hard-coded show up i
   invalid theme. The build writes it to files; runtime injection uses the same function, so the
   two cannot diverge. (The plan's `createGlobalTheme` was dropped for this reason.)
 - **Files:** `@ds/theme/base.css` (theme-root background, text colour, body type, border-box, in
-  `ds.reset`), `@ds/theme/fjord.css`, `@ds/theme/ember.css`, and `@ds/theme/themes.css` (base +
-  all brands).
+  `ds.reset`), `@ds/theme/fjord.css`, `@ds/theme/ember.css`, `@ds/theme/wireframe.css`, and
+  `@ds/theme/themes.css` (base + all brands).
 - **Runtime:** `injectTheme(theme)` and `injectStylesheet(id, css)` add or replace a
   `<style data-ds-stylesheet>` and return a dispose function. Generated themes need no build.
 - **Layers:** `LAYERS` / `LAYER_ORDER_STATEMENT` are shared constants; every stylesheet starts

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MAX_PAGE_BLOCKS } from './page/types';
 import { blockSchemas, type BlockGroup, type BlockName, type Suite } from './schemas';
 
 export type JsonSchema = Record<string, unknown>;
@@ -12,9 +13,17 @@ export interface BlockManifestEntry {
   props: JsonSchema;
 }
 
+/** How blocks are put together into a page, for a model writing one. */
+export interface PageFormat {
+  description: string;
+  example: { blocks: { block: BlockName; props: Record<string, unknown> }[] };
+  maxBlocks: number;
+}
+
 export interface BlockManifest {
   manifestVersion: 1;
   package: '@ds/blocks';
+  page: PageFormat;
   blocks: Record<BlockName, BlockManifestEntry>;
 }
 
@@ -34,6 +43,29 @@ function entry(name: BlockName): BlockManifestEntry {
 export const blockManifest: BlockManifest = {
   manifestVersion: 1,
   package: '@ds/blocks',
+  page: {
+    description:
+      'A page is { "blocks": [ { "block": <name>, "props": { … }, "key"?: <string> } ] }, stacked top to bottom. Props follow each block\'s schema below; unknown props are errors. Use one h1 per page (usually the first hero); set "headingAs": "h2" on later heroes. Use spaceBefore/spaceAfter "none" to join a SectionHeading to the block after it, and alternate FeatureSplit mediaPosition.',
+    example: {
+      blocks: [
+        {
+          block: 'HeroSplit',
+          props: {
+            heading: 'Furniture made to last',
+            image: { src: '/hero.jpg', alt: 'An oak chair' },
+          },
+        },
+        {
+          block: 'FeatureCards',
+          props: {
+            heading: 'Why choose us',
+            cards: [{ heading: 'Solid wood' }, { heading: 'Repairs for life' }],
+          },
+        },
+      ],
+    },
+    maxBlocks: MAX_PAGE_BLOCKS,
+  },
   blocks: Object.fromEntries(
     (Object.keys(blockSchemas) as BlockName[]).map((name) => [name, entry(name)]),
   ) as Record<BlockName, BlockManifestEntry>,

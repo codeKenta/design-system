@@ -124,12 +124,66 @@ visual tests and previews never fetch an image.
 ## Manifest
 
 `blockManifest` (`@ds/blocks/manifest`, also `manifest.json`) lists every block with its suite,
-group, description and props as JSON Schema. A page is a list of `{ block, props }`. The UI tree
-renderer does not place blocks yet; that is a later step.
+group, description and props as JSON Schema, plus `page`: the page format, its rules and an
+example, ready to put in a model prompt.
+
+## Pages and the renderer
+
+A page is data: blocks stacked top to bottom.
+
+```json
+{
+  "blocks": [
+    {
+      "block": "HeroSplit",
+      "props": {
+        "heading": "Furniture made to last",
+        "image": { "src": "/hero.jpg", "alt": "An oak chair" }
+      }
+    },
+    {
+      "block": "FeatureCards",
+      "props": { "columns": 4, "cards": [{ "heading": "Solid wood" }] },
+      "key": "why"
+    }
+  ]
+}
+```
+
+`@ds/blocks/render` validates and renders it:
+
+```tsx
+import { BlockPage } from '@ds/blocks/render';
+
+<main>
+  <BlockPage
+    page={pageFromModel}
+    linkComponent={Link}
+    onInvalid={sendIssuesBack}
+    fallback={<Spinner />}
+  />
+</main>;
+```
+
+- `validatePage(page)` returns `{ valid, issues }`, each issue with a path and a message meant to
+  go back to a model: `$.blocks[1].block: Unknown block "Carousel". Use one of: HeroSplit, …`.
+  It checks block names, each block's props against its schema (unknown props are errors), unique
+  `key`s and **one `h1` per page**: a second hero at the default `h1` gets
+  `Set "headingAs": "h2"`.
+- `renderPage(page, options)` returns `{ element, issues, page }`; `BlockPage` wraps it as a
+  component. Nothing renders unless the whole page is valid. `linkComponent` goes to every block
+  with links. The page renders as a fragment: wrap it in your `<main>`.
+- **Placeholders.** With `placeholders: true`, whatever a block leaves out is filled from its
+  mock before validation (`withPlaceholders(page)`), so a layout without copy previews as a
+  complete page: `{ "block": "FeatureSplit" }` shows the mock as is, and
+  `{ "block": "FeatureCards", "props": { "cards": [{}, {}, {}, {}] } }` shows four mock cards.
+  Given values always win; array items take the mock's items in turn (rich-text items by `type`).
+  Try it in Storybook under _Renderer/BlockPage_.
 
 ## Testing
 
 - Unit tests render every block from its mock (roles, heading levels, links, images).
 - Storybook runs play and axe tests for every block story in every brand and mode.
+- `render.test.tsx` covers page validation, placeholders and rendering.
 - Visual tests take two full-page screenshots of each block story, 1280 px wide and 390 px
   narrow, so both layouts are covered.

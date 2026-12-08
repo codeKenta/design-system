@@ -52,7 +52,7 @@ design-system/
 │  │  ├─ resolve.ts    BrandInput → Theme {light, dark}, contrast-adjusted
 │  │  ├─ color/        OKLCH palettes, contrast pairs
 │  │  ├─ css.ts        Theme → CSS custom properties
-│  │  └─ brands/       fjord, ember, nova, wireframe
+│  │  └─ brands/       fjord, ember, saasy, wireframe
 │  ├─ theme/           @ds/theme    — vanilla-extract contract + build-time theme CSS + runtime apply
 │  ├─ react/           @ds/react    — components, recipes, sprinkles, prop schemas, manifest
 │  ├─ blocks/          @ds/blocks   — page-section blocks in suites (docs/BLOCKS.md)
@@ -185,9 +185,9 @@ The test suite checks this for both brands and for 300 random and 8 extreme seed
 
 They are deliberately far apart, so tokens that leak or get hard-coded show up in visual regression.
 
-### 5.1 Nova
+### 5.1 Saasy
 
-`nova` is a modern AI-SaaS brand and the theme editor app's own theme: electric violet primary,
+`saasy` is a modern AI-SaaS brand and the theme editor app's own theme: electric violet primary,
 cyan accent and cool slate neutrals; Geist-style sans throughout with an expressive type scale;
 rounded surfaces, soft shadows, pill buttons and rounded inputs. Visual tests capture it for
 component stories in both modes; the a11y matrix covers every story.
@@ -217,7 +217,7 @@ only for block stories in light mode; the a11y matrix covers every story in both
   invalid theme. The build writes it to files; runtime injection uses the same function, so the
   two cannot diverge. (The plan's `createGlobalTheme` was dropped for this reason.)
 - **Files:** `@ds/theme/base.css` (theme-root background, text colour, body type, border-box, in
-  `ds.reset`), `@ds/theme/fjord.css`, `@ds/theme/ember.css`, `@ds/theme/nova.css`,
+  `ds.reset`), `@ds/theme/fjord.css`, `@ds/theme/ember.css`, `@ds/theme/saasy.css`,
   `@ds/theme/wireframe.css`, and
   `@ds/theme/themes.css` (base + all brands).
 - **Runtime:** `injectTheme(theme)` and `injectStylesheet(id, css)` add or replace a

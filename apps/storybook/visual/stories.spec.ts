@@ -48,13 +48,13 @@ const isBlock = (story: IndexEntry) => story.tags?.includes('block') ?? false;
 
 /**
  * What each brand is captured for. Fjord and ember are deliberately far apart, so they cover
- * everything. Nova (the theme editor app's brand) covers components in both modes. Wireframe
+ * everything. Saasy (the theme editor app's brand) covers components in both modes. Wireframe
  * exists to try out block layouts, so it covers blocks in light mode. Every story still runs in
  * every brand and mode in the a11y matrix.
  */
 const storiesFor = (brand: string, mode: string): IndexEntry[] => {
   switch (brand) {
-    case 'nova':
+    case 'saasy':
       return stories.filter((story) => !isBlock(story));
     case 'wireframe':
       return mode === 'light' ? stories.filter(isBlock) : [];

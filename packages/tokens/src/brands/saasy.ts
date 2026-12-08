@@ -5,8 +5,8 @@ import { defineBrand } from '../brand.ts';
  * Geist-style sans throughout, expressive type, rounded surfaces and pill buttons. Used by the
  * theme editor app.
  */
-export const nova = defineBrand({
-  name: 'nova',
+export const saasy = defineBrand({
+  name: 'saasy',
   seeds: {
     primary: '#6d4aff',
     neutral: '#6b7085',

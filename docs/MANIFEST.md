@@ -5,13 +5,14 @@ renderer that turns a model's JSON tree into React (generative UI), and later a 
 that writes a brand from a prompt or a form. This page describes the format, the tree validator
 and the renderer.
 
-| What                    | Import                                         | File                                 |
-| ----------------------- | ---------------------------------------------- | ------------------------------------ |
-| Component manifest      | `componentManifest` from `@ds/react/manifest`  | `@ds/react/manifest.json`            |
-| UI tree validator       | `validateTree` from `@ds/react/manifest`       |                                      |
-| Renderer                | `renderTree`, `UiTree` from `@ds/react/render` |                                      |
-| Placeholder copy        | `componentMocks` from `@ds/react/mocks`        |                                      |
-| Brand input JSON Schema | `brandInputJsonSchema()` from `@ds/tokens`     | `@ds/tokens/brand-input.schema.json` |
+| What                    | Import                                                             | File                                 |
+| ----------------------- | ------------------------------------------------------------------ | ------------------------------------ |
+| Component manifest      | `componentManifest` from `@ds/react/manifest`                      | `@ds/react/manifest.json`            |
+| UI tree validator       | `validateTree` from `@ds/react/manifest`                           |                                      |
+| Renderer                | `renderTree`, `UiTree` from `@ds/react/render`                     |                                      |
+| Block pages             | `renderPage`, `BlockPage`, `validatePage` from `@ds/blocks/render` | See docs/BLOCKS.md                   |
+| Placeholder copy        | `componentMocks` from `@ds/react/mocks`                            |                                      |
+| Brand input JSON Schema | `brandInputJsonSchema()` from `@ds/tokens`                         | `@ds/tokens/brand-input.schema.json` |
 
 The manifest entry imports Zod; the main `@ds/react` entry stays free of it.
 

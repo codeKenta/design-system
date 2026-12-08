@@ -36,6 +36,11 @@
       "types": "./dist/placeholders.d.ts",
       "default": "./dist/placeholders.js"
     },
+    "./render": {
+      "source": "./src/render.ts",
+      "types": "./dist/render.d.ts",
+      "default": "./dist/render.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {

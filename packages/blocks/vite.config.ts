@@ -13,6 +13,7 @@ export default defineConfig({
         manifest: 'src/manifest.ts',
         mocks: 'src/mocks.ts',
         placeholders: 'src/placeholders.ts',
+        render: 'src/render.ts',
       },
       formats: ['es'],
       cssFileName: 'styles',

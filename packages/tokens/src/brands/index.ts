@@ -3,12 +3,13 @@ import { resolveTheme } from '../resolve.ts';
 import type { Theme } from '../schema.ts';
 import { ember } from './ember.ts';
 import { fjord } from './fjord.ts';
+import { wireframe } from './wireframe.ts';
 
-/** Brands shipped with the design system. */
-export const BRANDS = ['fjord', 'ember'] as const;
+/** Brands shipped with the design system. `wireframe` is for trying out layouts, not a real brand. */
+export const BRANDS = ['fjord', 'ember', 'wireframe'] as const;
 export type Brand = (typeof BRANDS)[number];
 
-export const brandInputs: Record<Brand, BrandInput> = { fjord, ember };
+export const brandInputs: Record<Brand, BrandInput> = { fjord, ember, wireframe };
 
 const cache = new Map<Brand, Theme>();
 
@@ -22,4 +23,4 @@ export function getTheme(brand: Brand): Theme {
   return theme;
 }
 
-export { ember, fjord };
+export { ember, fjord, wireframe };

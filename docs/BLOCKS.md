@@ -186,4 +186,5 @@ import { BlockPage } from '@ds/blocks/render';
 - Storybook runs play and axe tests for every block story in every brand and mode.
 - `render.test.tsx` covers page validation, placeholders and rendering.
 - Visual tests take two full-page screenshots of each block story, 1280 px wide and 390 px
-  narrow, so both layouts are covered.
+  narrow, so both layouts are covered. Block stories are also captured in the `wireframe` theme
+  (light), the theme for trying out layouts: pick it in the Storybook brand toolbar.

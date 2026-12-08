@@ -215,4 +215,8 @@ export const COMPONENT_DEFAULTS: ComponentTokens = {
     size: S['5'],
     radius: R.xs,
   },
+  // Most brands separate sections with background and space alone.
+  section: {
+    borderWidth: BW.none,
+  },
 };

@@ -44,9 +44,20 @@ async function openStory(page: Page, id: string, brand: string, mode: string) {
   });
 }
 
+/**
+ * The wireframe theme exists to try out block layouts, so it is captured only for blocks and in
+ * light mode. Its components still run in the a11y matrix in both modes.
+ */
+const storiesFor = (brand: string, mode: string) =>
+  brand !== 'wireframe'
+    ? stories
+    : mode === 'light'
+      ? stories.filter((story) => story.tags?.includes('block'))
+      : [];
+
 for (const { brand, mode } of THEME_MATRIX) {
   test.describe(`${brand}-${mode}`, () => {
-    for (const story of stories) {
+    for (const story of storiesFor(brand, mode)) {
       test(story.id, async ({ page }) => {
         if (!story.tags?.includes('block')) {
           await openStory(page, story.id, brand, mode);

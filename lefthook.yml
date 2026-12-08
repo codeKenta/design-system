@@ -1,0 +1,49 @@
+# Git hooks, installed by `pnpm install` (root `prepare` script). CI still runs everything: hooks
+# are a fast first check, not the gate. Skip once with `git commit --no-verify` /
+# `git push --no-verify`, or for a whole shell with LEFTHOOK=0.
+
+# Seconds: format and lint only the staged files. Prettier runs first and re-stages what it fixes,
+# then ESLint checks the result with each package's own config.
+pre-commit:
+  piped: true
+  jobs:
+    - name: format
+      glob: '*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css,html}'
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: lint
+      group:
+        parallel: true
+        jobs:
+          - name: lint tokens
+            root: packages/tokens/
+            glob: '*.{ts,tsx,js,mjs}'
+            run: pnpm exec eslint --no-warn-ignored {staged_files}
+          - name: lint theme
+            root: packages/theme/
+            glob: '*.{ts,tsx,js,mjs}'
+            run: pnpm exec eslint --no-warn-ignored {staged_files}
+          - name: lint react
+            root: packages/react/
+            glob: '*.{ts,tsx,js,mjs}'
+            run: pnpm exec eslint --no-warn-ignored {staged_files}
+          - name: lint blocks
+            root: packages/blocks/
+            glob: '*.{ts,tsx,js,mjs}'
+            run: pnpm exec eslint --no-warn-ignored {staged_files}
+          - name: lint storybook
+            root: apps/storybook/
+            glob: '*.{ts,tsx,js,mjs}'
+            run: pnpm exec eslint --no-warn-ignored {staged_files}
+
+# About a minute: typecheck, lint and unit tests for the packages changed since origin/main and
+# the packages that depend on them. Leaves out the Storybook play + a11y matrix (minutes); CI
+# runs that. Turbo's local cache skips anything already checked.
+pre-push:
+  piped: true
+  jobs:
+    - name: typecheck and lint
+      run: pnpm exec turbo run typecheck lint --filter='...[origin/main]' --output-logs=errors-only
+    - name: unit tests
+      run: pnpm exec turbo run test --filter='...[origin/main]' --filter='!@ds/storybook' --output-logs=errors-only

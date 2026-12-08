@@ -39,6 +39,20 @@ Components and brands are also described as JSON, for generative UI and theme ge
 
 Storybook's first test run needs Chromium: `pnpm --filter @ds/storybook exec playwright install chromium`.
 
+## Git hooks and CI
+
+`pnpm install` installs git hooks ([lefthook](https://lefthook.dev), `lefthook.yml`):
+
+- **pre-commit** (seconds): Prettier fixes and re-stages the staged files, then ESLint checks
+  them with each package's config.
+- **pre-push** (under a minute; about a second when nothing changed): typecheck, lint and unit
+  tests for packages changed since `origin/main` and the packages that depend on them. It leaves
+  out the Storybook play + a11y matrix.
+
+Skip them once with `--no-verify`, or for a shell with `LEFTHOOK=0`. CI remains the gate and runs
+everything, including the a11y matrix. It keeps Turbo's cache between runs, so tasks whose inputs
+have not changed are replayed, and it skips changes that only touch `docs/` or Markdown files.
+
 ## House rules (enforced)
 
 - All user-facing text and every `aria-label` come in via props; the linter rejects literals.

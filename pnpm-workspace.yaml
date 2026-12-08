@@ -5,6 +5,8 @@ packages:
 # Packages allowed to run install scripts. Keep this list minimal and explicit.
 allowBuilds:
   esbuild: true
+  # Its postinstall only installs the git hooks; the root `prepare` script does that instead.
+  lefthook: false
 
 minimumReleaseAgeExclude:
   - '@radix-ui/env-check@0.0.2'

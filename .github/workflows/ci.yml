@@ -1,9 +1,13 @@
 name: CI
 
+# Changes that only touch docs (docs/ and Markdown files) skip CI: nothing they change is built
+# or tested.
 on:
   pull_request:
+    paths: ['**', '!docs/**', '!**/*.md']
   push:
     branches: [main]
+    paths: ['**', '!docs/**', '!**/*.md']
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -17,6 +21,8 @@ jobs:
     name: Typecheck, lint, test (incl. a11y matrix), build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      LEFTHOOK: 0 # `pnpm install` would install the git hooks; CI does not need them.
     steps:
       - uses: actions/checkout@v7
 
@@ -35,9 +41,19 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      # Turbo's cache is kept between runs, so a task whose inputs are unchanged since an earlier
+      # run (any branch) is replayed instead of run again. The key is unique per commit; restore
+      # takes the most recent entry.
+      - name: Restore Turbo cache
+        uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-
+
       # test runs every story's play function + axe (WCAG 2.2 A/AA) in every brand × mode.
       - name: Typecheck, lint, test, build
-        run: pnpm turbo run typecheck lint test build
+        run: pnpm turbo run typecheck lint test build --cache-dir=.turbo/cache
         env:
           TURBO_TELEMETRY_DISABLED: 1
           STORYBOOK_DISABLE_TELEMETRY: 1

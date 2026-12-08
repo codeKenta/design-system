@@ -2,6 +2,7 @@ import {
   BRAND_ATTRIBUTE,
   BRANDS,
   baseStylesheet,
+  cssVarName,
   getTheme,
   injectStylesheet,
   injectTheme,
@@ -16,6 +17,17 @@ import type { Decorator, Preview } from '@storybook/react-vite';
 // exactly the CSS that @ds/theme ships as files, and updates live while editing tokens.
 injectStylesheet('base', baseStylesheet());
 for (const brand of BRANDS) injectTheme(getTheme(brand));
+
+// Docs pages draw each story on Storybook's own canvas, which is white whatever the mode, so
+// dark-mode stories showed light text on white. Paint the canvas with the active theme instead.
+// Unlayered and qualified by the theme attribute, so it wins over Storybook's own canvas style.
+const docsCanvas = document.createElement('style');
+docsCanvas.dataset['ds'] = 'docs-canvas';
+docsCanvas.textContent = `html[${MODE_ATTRIBUTE}] .docs-story {
+  background-color: var(${cssVarName(['color', 'background'])});
+  color: var(${cssVarName(['color', 'text'])});
+}`;
+document.head.append(docsCanvas);
 
 /**
  * Applies the toolbar brand and mode to <html>, not to a wrapper, so Radix portals (dialogs,

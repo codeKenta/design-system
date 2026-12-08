@@ -44,22 +44,30 @@ async function openStory(page: Page, id: string, brand: string, mode: string) {
   });
 }
 
+const isBlock = (story: IndexEntry) => story.tags?.includes('block') ?? false;
+
 /**
- * The wireframe theme exists to try out block layouts, so it is captured only for blocks and in
- * light mode. Its components still run in the a11y matrix in both modes.
+ * What each brand is captured for. Fjord and ember are deliberately far apart, so they cover
+ * everything. Saasy (the theme editor app's brand) covers components in both modes. Wireframe
+ * exists to try out block layouts, so it covers blocks in light mode. Every story still runs in
+ * every brand and mode in the a11y matrix.
  */
-const storiesFor = (brand: string, mode: string) =>
-  brand !== 'wireframe'
-    ? stories
-    : mode === 'light'
-      ? stories.filter((story) => story.tags?.includes('block'))
-      : [];
+const storiesFor = (brand: string, mode: string): IndexEntry[] => {
+  switch (brand) {
+    case 'saasy':
+      return stories.filter((story) => !isBlock(story));
+    case 'wireframe':
+      return mode === 'light' ? stories.filter(isBlock) : [];
+    default:
+      return stories;
+  }
+};
 
 for (const { brand, mode } of THEME_MATRIX) {
   test.describe(`${brand}-${mode}`, () => {
     for (const story of storiesFor(brand, mode)) {
       test(story.id, async ({ page }) => {
-        if (!story.tags?.includes('block')) {
+        if (!isBlock(story)) {
           await openStory(page, story.id, brand, mode);
           await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}.png`);
           return;

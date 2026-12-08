@@ -24,6 +24,7 @@
     "./themes.css": "./dist/css/themes.css",
     "./fjord.css": "./dist/css/fjord.css",
     "./ember.css": "./dist/css/ember.css",
+    "./saasy.css": "./dist/css/saasy.css",
     "./wireframe.css": "./dist/css/wireframe.css"
   },
   "publishConfig": {

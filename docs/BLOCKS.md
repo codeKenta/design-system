@@ -13,12 +13,12 @@ Blocks from different suites can still be mixed; nothing prevents it.
 
 Inside a suite, blocks are sorted into **groups**, which every suite names the same way:
 
-| Group      | For                                              | Generic blocks               |
-| ---------- | ------------------------------------------------ | ---------------------------- |
-| `heroes`   | The opening of a page or a major section         | `HeroSplit`, `HeroFull`      |
-| `content`  | Headings and running text                        | `SectionHeading`, `RichText` |
-| `media`    | Images and galleries                             | `MediaGrid`                  |
-| `features` | Offers, benefits, cards and alternating sections | next                         |
+| Group      | For                                              | Generic blocks                 |
+| ---------- | ------------------------------------------------ | ------------------------------ |
+| `heroes`   | The opening of a page or a major section         | `HeroSplit`, `HeroFull`        |
+| `content`  | Headings and running text                        | `SectionHeading`, `RichText`   |
+| `media`    | Images and galleries                             | `MediaGrid`                    |
+| `features` | Offers, benefits, cards and alternating sections | `FeatureCards`, `FeatureSplit` |
 
 The first suite is **Generic**: neutral blocks that suit most sites. Its layouts are inspired by
 the blocks of an earlier portfolio project (split and full-bleed heroes, section headings,
@@ -71,6 +71,13 @@ group. The story check fails until the block has all its files, is registered, a
   and `spaceBefore: "none"` or `"sm"` to join a heading to the block after it.
 - **Headings.** Heroes default to `h1` (`h2` further down the page); section blocks default to
   `h2`. A block with a heading is a `<section>` named by it, so it is a region landmark.
+  Headings inside a block (card titles, subheadings in a FeatureSplit `body`) are one level
+  below the block's heading, so the page outline stays intact whatever `headingAs` is.
+- **Linked cards.** A FeatureCards card with `href` is one link: the title is the link text, and
+  the link's hit area is stretched over the whole card, so the image and text are clickable
+  without being read out as part of the link. The focus ring outlines the whole card.
+- **Rich text.** RichText and FeatureSplit share the `content` format: paragraphs, subheadings,
+  lists and quotes as plain data (`RichTextContent`).
 - **Pictures.** Every image is a responsive `<picture>`, described as data:
 
   ```ts

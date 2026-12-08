@@ -1,5 +1,15 @@
-import { HeroFull, HeroSplit, MediaGrid, RichText, SectionHeading } from '@ds/blocks/generic';
 import {
+  FeatureCards,
+  FeatureSplit,
+  HeroFull,
+  HeroSplit,
+  MediaGrid,
+  RichText,
+  SectionHeading,
+} from '@ds/blocks/generic';
+import {
+  featureCardsMock,
+  featureSplitMock,
   heroFullMock,
   heroSplitMock,
   mediaGridMock,
@@ -17,6 +27,24 @@ function Page() {
   return (
     <main>
       <HeroSplit {...heroSplitMock} />
+      <FeatureCards {...featureCardsMock} background="subtle" />
+      <FeatureSplit {...featureSplitMock} />
+      <FeatureSplit
+        {...featureSplitMock}
+        eyebrow={undefined}
+        heading="Fabrics woven to be replaced"
+        body={[
+          {
+            type: 'paragraph',
+            text: 'Our wool covers are woven in Borås and zip off for washing. When one wears out, order a new one instead of a new sofa.',
+          },
+        ]}
+        actions={[{ label: 'Browse fabrics', href: '#fabrics' }]}
+        image={{ ...featureSplitMock.image, alt: 'Rolls of green and grey wool fabric' }}
+        mediaPosition="start"
+        ratio="square"
+        spaceBefore="none"
+      />
       <SectionHeading {...sectionHeadingMock} spaceAfter="none" />
       <RichText {...richTextMock} spaceBefore="sm" />
       <MediaGrid {...mediaGridMock} background="subtle" />
@@ -39,6 +67,6 @@ export const Default: StoryObj<typeof meta> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    await expect(canvas.getAllByRole('region')).toHaveLength(4);
+    await expect(canvas.getAllByRole('region')).toHaveLength(7);
   },
 };

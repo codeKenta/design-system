@@ -130,3 +130,19 @@ export function storybookApp(tsconfigRootDir) {
     rules: { 'react/jsx-no-literals': 'off', 'no-restricted-syntax': 'off' },
   });
 }
+
+/**
+ * App config (e.g. the Next.js theme editor). Apps hold their own copy, so the copy rules that
+ * keep the library locale-agnostic do not apply.
+ */
+export function app(tsconfigRootDir) {
+  return tseslint.config(
+    ...react(tsconfigRootDir),
+    {
+      ignores: ['.next/**', 'next-env.d.ts', '.data/**'],
+    },
+    {
+      rules: { 'react/jsx-no-literals': 'off', 'no-restricted-syntax': 'off' },
+    },
+  );
+}

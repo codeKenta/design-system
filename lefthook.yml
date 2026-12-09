@@ -36,6 +36,10 @@ pre-commit:
             root: apps/storybook/
             glob: '*.{ts,tsx,js,mjs}'
             run: pnpm exec eslint --no-warn-ignored {staged_files}
+          - name: lint theme editor
+            root: apps/theme-editor/
+            glob: '*.{ts,tsx,js,mjs}'
+            run: pnpm exec eslint --no-warn-ignored {staged_files}
 
 # About a minute: typecheck, lint and unit tests for the packages changed since origin/main and
 # the packages that depend on them. Leaves out the Storybook play + a11y matrix (minutes); CI

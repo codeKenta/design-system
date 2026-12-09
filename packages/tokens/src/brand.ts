@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ComponentTokens, SemanticTokens } from './schema.ts';
+import { overridesSchema } from './overrides.ts';
 import { FONT_FAMILY_PATTERN, FONT_WEIGHTS, type FontWeightValue } from './values.ts';
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
@@ -41,9 +42,12 @@ export interface BrandInput {
   density: (typeof DENSITIES)[number];
   /** Shadow strength. */
   elevation: (typeof ELEVATIONS)[number];
-  /** Optional escape hatch, applied to both modes. Colours are not overridable: they come from seeds. */
+  /**
+   * Single tokens set by hand, applied to both modes. Colours and font stacks are not
+   * overridable: they come from seeds and `typography`. See OVERRIDE_FIELDS.
+   */
   overrides?: {
-    semantic?: DeepPartial<Omit<SemanticTokens, 'color'>>;
+    semantic?: DeepPartial<Omit<SemanticTokens, 'color' | 'font'>>;
     component?: DeepPartial<ComponentTokens>;
   };
 }
@@ -61,8 +65,8 @@ const fontFamily = z
   .regex(FONT_FAMILY_PATTERN, 'Font family contains disallowed characters');
 
 /**
- * Runtime schema for a brand input (e.g. from a generator). Overrides are checked loosely here
- * and strictly when the resolved theme is validated.
+ * Runtime schema for a brand input (e.g. from a generator or the theme editor), down to every
+ * override token. Contrast is checked when the theme is resolved.
  */
 export const brandInputSchema = z
   .strictObject({
@@ -108,21 +112,7 @@ export const brandInputSchema = z
       .describe('Corner rounding of controls and containers: `sharp`, `soft` or `rounded`.'),
     density: z.enum(DENSITIES).describe('Spacing scale: `compact` fits more on screen.'),
     elevation: z.enum(ELEVATIONS).describe('Shadow strength of raised surfaces and overlays.'),
-    overrides: z
-      .strictObject({
-        semantic: z
-          .record(z.string(), z.unknown())
-          .optional()
-          .describe('Semantic tokens other than colour, e.g. `{ radius: { control: "…" } }`.'),
-        component: z
-          .record(z.string(), z.unknown())
-          .optional()
-          .describe('Component tokens, e.g. `{ button: { fontWeight: "700" } }`.'),
-      })
-      .optional()
-      .describe(
-        'Escape hatch for single tokens, applied to both modes. Colours cannot be overridden: they come from seeds. Checked strictly when the theme is validated.',
-      ),
+    overrides: overridesSchema,
   })
   .describe(
     'What a brand decides: seed colours and a few design choices. `resolveTheme` turns it into a complete light and dark theme, validated and contrast-checked. This is the surface a theme generator writes; it never writes CSS.',

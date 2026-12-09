@@ -44,7 +44,7 @@ export const valueSchemas: Record<TokenType, z.ZodType<string>> = {
 export const REF_PATTERN = /^\{semantic\.([A-Za-z0-9.]+)\}$/;
 
 /** A component value: a valid literal of the token's type, or a reference to a semantic token of that type. */
-function componentValueSchema(type: TokenType): z.ZodType<string> {
+export function componentValueSchema(type: TokenType): z.ZodType<string> {
   return z.string().superRefine((value, ctx) => {
     const ref = REF_PATTERN.exec(value);
     if (ref) {

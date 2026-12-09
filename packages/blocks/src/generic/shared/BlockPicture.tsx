@@ -1,4 +1,5 @@
 import { BREAKPOINTS } from '@ds/tokens';
+import { resolvePlaceholderSrc, resolvePlaceholderSrcSet } from '../../placeholders';
 import { cx } from '../../shared/cx';
 import {
   PICTURE_BREAKPOINTS,
@@ -35,21 +36,23 @@ export function BlockPicture({
   className,
 }: BlockPictureProps) {
   const displaySizes = picture.sizes ?? sizes;
+  // Placeholder images can be swapped for something else in previews (setPlaceholderResolver).
+  const srcSet = (value: string) => resolvePlaceholderSrcSet(value, picture.alt);
   const sources = [...(picture.sources ?? [])].sort((a, b) => rank(b) - rank(a));
   return (
     <picture className={styles.picture}>
       {sources.map((source) => (
         <source
           key={`${source.minWidth ?? ''}-${source.type ?? ''}-${source.srcSet}`}
-          srcSet={source.srcSet}
+          srcSet={srcSet(source.srcSet)}
           type={source.type}
           media={source.minWidth ? `(min-width: ${BREAKPOINTS[source.minWidth]})` : undefined}
           sizes={source.sizes ?? displaySizes}
         />
       ))}
       <img
-        src={picture.src}
-        srcSet={picture.srcSet}
+        src={resolvePlaceholderSrc(picture.src, picture.alt)}
+        srcSet={picture.srcSet && srcSet(picture.srcSet)}
         sizes={picture.srcSet ? displaySizes : undefined}
         width={picture.width}
         height={picture.height}

@@ -118,8 +118,23 @@ that a mock covers every text prop in the block's schema and that it parses.
 `@ds/blocks/placeholders` makes neutral SVG placeholders as data URLs, in `square`, `portrait`,
 `landscape` or `wide`: `placeholderPicture(ratio, variant)` returns a whole responsive picture
 (fallback, a 480/960/1920 `srcSet` and intrinsic size; add `alt`), `placeholderSrcSet()` a
-`srcSet` for sources, and `placeholderImage()` a single file. They ship with the package: stories,
-visual tests and previews never fetch an image.
+`srcSet` for sources, and `placeholderImage()` a single file. They ship with the package: tests
+and previews work without fetching an image.
+
+### Photos instead of placeholders
+
+Previews can show real photos in place of the SVGs: `setPlaceholderResolver(resolve)` makes every
+block picture pass placeholder images (recognised by `parsePlaceholder`; real images are never
+touched) through `resolve({ ratio, variant, width, height, alt })`, once per `srcSet` candidate,
+so each width gets its own URL. `setPlaceholderResolver(undefined)` goes back to the SVGs. It is
+one setting per page, read when blocks render: set it on the client, not during server rendering.
+
+Storybook uses it to show photos in every brand except wireframe, which keeps the SVGs so
+layouts can be judged before any design decisions. The photos are picked by hand per brand
+(fjord: Nordic interiors and fjords, ember: woodworking and warm craft, saasy: modern desks and
+tech) from [Lorem Picsum](https://picsum.photos) and stored in `apps/storybook/public/photos/`
+(credits in its README); the list per brand is in `apps/storybook/.storybook/photo-placeholders.ts`.
+They are local files, so the visual and a11y tests show them too without using the network.
 
 ## Manifest
 

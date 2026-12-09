@@ -13,3 +13,6 @@ playwright-report/
 blob-report/
 # Vitest browser mode screenshots on failure
 __screenshots__/
+
+# Visual baselines are generated per checkout from main (see README), not committed.
+apps/storybook/visual/__snapshots__/

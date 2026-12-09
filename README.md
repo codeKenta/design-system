@@ -34,10 +34,16 @@ Components and brands are also described as JSON, for generative UI and theme ge
 | `pnpm turbo run typecheck lint test build`       | Everything CI runs                                                           |
 | `pnpm test`                                      | Unit tests + every story's play function and axe check in every brand × mode |
 | `pnpm test:visual`                               | Screenshot every story × brand × mode in the Playwright Docker image         |
-| `pnpm --filter @ds/storybook test:visual:update` | Accept new baselines (review the diffs first)                                |
+| `pnpm --filter @ds/storybook test:visual:update` | Write local baselines (run on `main` first; see below)                       |
 | `pnpm changeset`                                 | Record a version bump for a published package                                |
 
 Storybook's first test run needs Chromium: `pnpm --filter @ds/storybook exec playwright install chromium`.
+
+Visual baselines are not committed (`apps/storybook/visual/__snapshots__/` is gitignored), so PRs
+carry no screenshot files. Each checkout keeps its own: generate them from `main` with
+`test:visual:update` (after pulling, or in a new worktree before changing anything), then make your
+change and run `test:visual` to see what moved. Accept intended changes with `test:visual:update`.
+PR descriptions show the visual changes as screenshot grids instead.
 
 ## Git hooks and CI
 

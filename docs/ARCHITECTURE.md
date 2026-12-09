@@ -35,7 +35,7 @@ Status: draft, agreed in planning interview 2026-12-05.
 | Releases               | Changesets, semver per package, published to a **private** registry                                                           |                                                                                                                  |
 | Browser baseline       | Chrome/Edge 105+, Safari 16+, Firefox 110+ (container queries + cascade layers)                                               | Lets components use `@container` and `@layer` freely                                                             |
 | Cascade layers         | All library CSS in `@layer ds.reset, ds.theme, ds.components, ds.utilities` (via vanilla-extract `layer()`)                   | App styles outside the layers win without specificity wars                                                       |
-| Visual regression      | Playwright screenshots, run **locally** during development; baselines committed                                               | Free and fast; not a CI gate (see §8)                                                                            |
+| Visual regression      | Playwright screenshots, run **locally** during development; baselines kept per checkout, not committed                        | Free and fast; not a CI gate (see §8)                                                                            |
 | Stories                | Live in `apps/storybook`, not co-located                                                                                      |                                                                                                                  |
 
 ## 3. Monorepo layout
@@ -358,7 +358,7 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
 | Unit / interaction                | Vitest + Storybook play functions                                                                                                                                                                 | test failure                                        |
 | **a11y**                          | Storybook Vitest addon + `addon-a11y` (axe, tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`), `a11y.test: 'error'`, run once per **brand × mode** (Vitest projects setting Storybook globals) | any violation                                       |
 | Keyboard / focus                  | play functions for interactive components (Tab order, Esc, arrow keys, focus return)                                                                                                              | test failure                                        |
-| Visual regression (local, not CI) | Playwright screenshots per story × brand × mode, `pnpm test:visual`; run before opening a PR, baselines committed and updated with `--update-snapshots`                                           | an unapproved diff                                  |
+| Visual regression (local, not CI) | Playwright screenshots per story × brand × mode, `pnpm test:visual`; run before opening a PR against baselines generated from `main` (not committed), updated with `--update-snapshots`           | an unapproved diff                                  |
 | Lint: copy                        | `react/jsx-no-literals` in `packages/react`                                                                                                                                                       | a raw string in JSX                                 |
 | Lint: tokens                      | `ds/no-raw-css-values` (eslint-config): no raw colours or lengths in `.css.ts`                                                                                                                    | a raw value                                         |
 | Lint: stories                     | `check-stories.mjs` (Storybook lint): schema, registry entry, story with matching title                                                                                                           | a missing story                                     |
@@ -394,8 +394,8 @@ check).
 
 ## 11. Resolved questions
 
-1. Visual regression: Playwright snapshots run locally during development, not in CI. Baselines are
-   committed. Fonts render differently per OS, so baselines are generated in the official Playwright
+1. Visual regression: Playwright snapshots run locally during development, not in CI. Baselines are not
+   committed (PRs show screenshot grids instead): each checkout generates them from `main`. Fonts render differently per OS, so baselines are generated in the official Playwright
    Docker image (`pnpm test:visual` wraps it) to keep diffs stable across machines.
 2. Registry: private. Exact host (e.g. GitHub Packages) and the npm scope are set at M0.
 3. Browser baseline: container queries + cascade layers supported (§2).

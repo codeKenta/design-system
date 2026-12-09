@@ -6,7 +6,7 @@
 
 - [ ] Every new or changed component has a story under `Components/{Primitives,Atoms,Molecules,Organisms}/…`, with every prop in `args` + `argTypes` and every handler wired to `fn()`
 - [ ] Checked in every brand, in light and dark, using the Storybook toolbar
-- [ ] `pnpm test:visual` passes; any baseline updates are intended and committed
+- [ ] `pnpm test:visual` passes against baselines from `main`; visual changes are intended and shown in a screenshot grid
 - [ ] `pnpm changeset` added if a published package changed (`@ds/tokens`, `@ds/theme`, `@ds/react`)
 
 ## Manual accessibility check

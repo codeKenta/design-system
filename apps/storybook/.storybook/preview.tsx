@@ -11,7 +11,9 @@ import {
   type Brand,
   type Mode,
 } from '@ds/theme';
+import { setPlaceholderResolver } from '@ds/blocks/placeholders';
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { photoResolver } from './photo-placeholders';
 
 // Themes are injected with the runtime API (the same path a generated theme takes). It produces
 // exactly the CSS that @ds/theme ships as files, and updates live while editing tokens.
@@ -40,6 +42,15 @@ const withTheme: Decorator = (Story, context) => {
   return <Story />;
 };
 
+/**
+ * Block images: each brand's photos (wireframe keeps the SVG placeholders). They are static
+ * files, so tests show them too without depending on the network.
+ */
+const withImages: Decorator = (Story, context) => {
+  setPlaceholderResolver(photoResolver(context.globals['brand'] as string));
+  return <Story />;
+};
+
 const preview: Preview = {
   globalTypes: {
     brand: {
@@ -52,7 +63,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: { brand: BRANDS[0], mode: 'light' },
-  decorators: [withTheme],
+  decorators: [withTheme, withImages],
   tags: ['autodocs'],
   parameters: {
     controls: { expanded: true, sort: 'requiredFirst' },

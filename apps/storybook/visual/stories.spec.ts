@@ -10,8 +10,11 @@ const index = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '../storybook-static/index.json'), 'utf8'),
 ) as { entries: Record<string, IndexEntry> };
 
-/** Render phases from `completed` on: the play function and animations have finished. */
-const DONE_PHASES = ['completed', 'afterEach'];
+/**
+ * Render phases from `completed` on: the play function and animations have finished. `finished`
+ * is the last one; a fast story can pass `completed` and `afterEach` between two polls.
+ */
+const DONE_PHASES = ['completed', 'afterEach', 'finished'];
 const BLOCK_VIEWPORTS = { wide: { width: 1280, height: 800 }, narrow: { width: 390, height: 844 } };
 
 const stories = Object.values(index.entries).filter(
@@ -37,10 +40,24 @@ async function openStory(page: Page, id: string, brand: string, mode: string) {
   await page.evaluate(() => document.fonts.ready);
   // Load every image now (lazy ones too) and wait until each is decoded, so a screenshot never
   // shows a responsive picture before its source for this width has replaced what was painted.
+  await page.evaluate(() => {
+    for (const image of document.images) image.loading = 'eager';
+  });
+  await imagesReady(page);
+}
+
+/**
+ * Waits until every image has loaded (`complete` with a size) and decoded, then for two frames,
+ * so the screenshot shows each photo painted. `decode()` alone can settle before the picture's
+ * chosen source has loaded.
+ */
+async function imagesReady(page: Page) {
+  await page.waitForFunction(() =>
+    [...document.images].every((image) => image.complete && image.naturalWidth > 0),
+  );
   await page.evaluate(async () => {
-    const images = [...document.images];
-    for (const image of images) image.loading = 'eager';
-    await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+    await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
 }
 
@@ -87,9 +104,7 @@ for (const { brand, mode } of THEME_MATRIX) {
             width: viewport.width,
             height: Math.max(height, viewport.height),
           });
-          await page.evaluate(() =>
-            Promise.all([...document.images].map((i) => i.decode().catch(() => undefined))),
-          );
+          await imagesReady(page);
           await expect(page).toHaveScreenshot(`${story.id}--${brand}-${mode}--${name}.png`);
         }
       });

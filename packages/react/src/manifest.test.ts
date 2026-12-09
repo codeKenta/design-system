@@ -141,7 +141,7 @@ describe('validateTree', () => {
     });
     expect(field.map((i) => i.message)).toEqual([
       'FormField takes at most 1 here.',
-      'Checkbox is not allowed here. Allowed: Input, Textarea, Select.',
+      'Checkbox is not allowed here. Allowed: Input, Textarea, Select, Combobox, ColorField, Slider.',
     ]);
   });
 

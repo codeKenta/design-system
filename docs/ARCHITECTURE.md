@@ -299,12 +299,12 @@ apps/storybook/stories/Atoms/Button.stories.tsx   args/argTypes from controlsFro
 
 ### 7.2 v1 component set
 
-| Layer      | Components                                                                                                                        |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Primitives | Box, Stack, Inline, Grid, Container, VisuallyHidden                                                                               |
-| Atoms      | Text, Heading, Link, Icon, Button, IconButton, Label, Input, Textarea, Checkbox, Radio, Switch, Badge, Avatar, Spinner, Separator |
-| Molecules  | FormField, Select, RadioGroup, Card, Alert, Tooltip, Tabs, Breadcrumb                                                             |
-| Organisms  | Dialog, DropdownMenu, Toast, Accordion, Table, Header/Nav                                                                         |
+| Layer      | Components                                                                                                                                |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Primitives | Box, Stack, Inline, Grid, Container, VisuallyHidden                                                                                       |
+| Atoms      | Text, Heading, Link, Icon, Button, IconButton, Label, Input, Textarea, Checkbox, Radio, Switch, Slider, Badge, Avatar, Spinner, Separator |
+| Molecules  | FormField, Select, Combobox, ColorField, RadioGroup, Card, Alert, Tooltip, Tabs, Breadcrumb                                               |
+| Organisms  | Dialog, DropdownMenu, Toast, Accordion, Table, Header/Nav                                                                                 |
 
 Primitives have their own Storybook group: `Components/Primitives/Name`.
 
@@ -329,7 +329,15 @@ Primitives have their own Storybook group: `Components/Primitives/Name`.
   works with keyboard, screen readers, touch and forms, and needs no JavaScript. Only the closed
   field is token-styled; the open list is the browser's. A Radix listbox can be added later if
   styled option lists are needed.
-- Choice lists (Select, RadioGroup) take `options: { value, label, disabled? }[]`, which is
+- Combobox is for long lists that need search (fonts, countries); Select stays the default for a
+  few options. It follows the WAI-ARIA combobox pattern with a list popup: focus stays in the text
+  field, `aria-activedescendant` marks the active option, the list is a Radix Popover. A hidden
+  input submits the chosen value.
+- Slider is a native range input; keyboard steps, Home/End and touch come from the browser.
+  `valueText` names each value (`aria-valuetext`), so a slider over scale indexes reads "8px".
+- ColorField pairs the browser's colour picker (named by the required `pickerLabel`) with a hex
+  text field that FormField labels. `onValueChange` only ever receives a valid `#rrggbb`.
+- Choice lists (Select, RadioGroup, Combobox) take `options: { value, label, disabled? }[]`, which is
   serialisable, so a generated UI can fill them.
 - Error messages come before hints in `aria-describedby`, and carry an icon so colour is not the
   only signal. They are not live regions: they are read when the control gets focus.

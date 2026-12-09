@@ -15,6 +15,8 @@ const MINIMAL_PROPS: Partial<Record<ComponentName, Record<string, unknown>>> = {
     options: [{ value: 'standard', label: 'Standard' }],
   },
   Select: { options: [{ value: 'se', label: 'Sweden' }] },
+  Combobox: { options: [{ value: 'se', label: 'Sweden' }], emptyMessage: 'No matches' },
+  ColorField: { pickerLabel: 'Pick a colour' },
   IconButton: { label: 'Close' },
   Radio: { label: 'Standard delivery' },
   Switch: { label: 'Notifications' },

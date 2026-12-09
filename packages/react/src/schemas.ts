@@ -21,6 +21,9 @@ import { cardSchema } from './components/molecules/Card/Card.schema';
 import { formFieldSchema } from './components/molecules/FormField/FormField.schema';
 import { radioGroupSchema } from './components/molecules/RadioGroup/RadioGroup.schema';
 import { selectSchema } from './components/molecules/Select/Select.schema';
+import { sliderSchema } from './components/atoms/Slider/Slider.schema';
+import { colorFieldSchema } from './components/molecules/ColorField/ColorField.schema';
+import { comboboxSchema } from './components/molecules/Combobox/Combobox.schema';
 import {
   tabListSchema,
   tabPanelSchema,
@@ -71,6 +74,7 @@ export const componentSchemas = {
   Radio: { layer: 'atoms', schema: radioSchema },
   Switch: { layer: 'atoms', schema: switchSchema },
   Textarea: { layer: 'atoms', schema: textareaSchema },
+  Slider: { layer: 'atoms', schema: sliderSchema },
   Avatar: { layer: 'atoms', schema: avatarSchema },
   Badge: { layer: 'atoms', schema: badgeSchema },
   Heading: { layer: 'atoms', schema: headingSchema },
@@ -85,6 +89,8 @@ export const componentSchemas = {
   FormField: { layer: 'molecules', schema: formFieldSchema },
   RadioGroup: { layer: 'molecules', schema: radioGroupSchema },
   Select: { layer: 'molecules', schema: selectSchema },
+  Combobox: { layer: 'molecules', schema: comboboxSchema },
+  ColorField: { layer: 'molecules', schema: colorFieldSchema },
   Tabs: { layer: 'molecules', schema: tabsSchema },
   Tooltip: { layer: 'molecules', schema: tooltipSchema },
   Accordion: { layer: 'organisms', schema: accordionSchema },
@@ -127,6 +133,9 @@ export {
   formFieldSchema,
   radioGroupSchema,
   selectSchema,
+  sliderSchema,
+  colorFieldSchema,
+  comboboxSchema,
   tabsSchema,
   tabListSchema,
   tabSchema,

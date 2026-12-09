@@ -16,6 +16,9 @@ import { spinnerMock } from './components/atoms/Spinner/Spinner.mock';
 import { visuallyHiddenMock } from './components/primitives/VisuallyHidden/VisuallyHidden.mock';
 import { formFieldMock } from './components/molecules/FormField/FormField.mock';
 import { selectMock } from './components/molecules/Select/Select.mock';
+import { sliderMock } from './components/atoms/Slider/Slider.mock';
+import { colorFieldMock } from './components/molecules/ColorField/ColorField.mock';
+import { comboboxMock } from './components/molecules/Combobox/Combobox.mock';
 import { radioGroupMock } from './components/molecules/RadioGroup/RadioGroup.mock';
 import { cardMock } from './components/molecules/Card/Card.mock';
 import { alertMock } from './components/molecules/Alert/Alert.mock';
@@ -52,6 +55,9 @@ export {
   radioGroupMock,
   radioMock,
   selectMock,
+  sliderMock,
+  colorFieldMock,
+  comboboxMock,
   spinnerMock,
   switchMock,
   tabListMock,
@@ -89,6 +95,9 @@ export const componentMocks = {
   VisuallyHidden: visuallyHiddenMock,
   FormField: formFieldMock,
   Select: selectMock,
+  Combobox: comboboxMock,
+  ColorField: colorFieldMock,
+  Slider: sliderMock,
   RadioGroup: radioGroupMock,
   Card: cardMock,
   Alert: alertMock,

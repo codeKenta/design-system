@@ -136,7 +136,7 @@ const fjord = defineBrand({
   shape: 'rounded', // sharp | soft | rounded → semantic.radius
   density: 'comfortable', // compact | comfortable → semantic.space
   elevation: 'soft', // flat | soft | pronounced → semantic.elevation
-  overrides: { component: { button: { fontWeight: '700' } } }, // optional, validated
+  overrides: { component: { button: { fontWeight: '700' } } }, // optional, typed per token (§4.3.1)
 });
 
 const { theme, adjustments } = resolveTheme(fjord); // validated and contrast-checked, or throws
@@ -145,6 +145,37 @@ validateTheme(unknownValue); // for themes written by hand or by a generator
 
 The future generator produces a `BrandInput` (small, safe surface) or a full `Theme`; both go
 through the same validation. It never writes raw CSS.
+
+### 4.3.1 Editable fields
+
+The theme editor and agents edit a `BrandInput`, never a theme or CSS. `EDITABLE_FIELDS` lists
+every field they may change, as one flat list:
+
+- **Brand fields:** the seeds (colour picker), fonts (font picker), heading font, heading weight,
+  type scale, density, shape and elevation (dropdowns, heading weight a slider).
+- **Override fields** (`OVERRIDE_FIELDS`): every semantic token except colours and font stacks,
+  and every component token, under `overrides`. Colours stay seed-only so every theme stays
+  accessible. Each override applies to both modes.
+
+Each field has a path in the brand input (`overrides.component.button.radius`), a label,
+description, editor group and a control: `slider` steps are the core scale's (so a slider can only
+land on an allowed value), `select` options are searchable, `color`, `font`, or `text` with a
+pattern (shadows). Component fields also list the `{semantic.…}` references they may follow
+instead of a literal. The same descriptions fill the brand input's JSON Schema, where every
+override is typed down to its allowed values (`brand-input.schema.json`, about 80 KB).
+
+```ts
+const result = applyEdits(brand, [
+  { path: 'overrides.semantic.radius.control', value: '0.75rem' },
+  { path: 'overrides.component.card.shadow', value: null }, // null clears an optional field
+]);
+if (result.ok)
+  result.resolved.theme; // the edited brand, resolved and contrast-checked
+else result.issues; // [{ path, message }], written for a person or a model to act on
+
+fieldValue(brand, theme, 'overrides.component.button.radius');
+// { value: '9999px', source: 'override', reference: '{semantic.radius.pill}' }
+```
 
 ### 4.4 Contrast guarantees
 

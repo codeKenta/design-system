@@ -58,12 +58,13 @@ design-system/
 │  ├─ blocks/          @ds/blocks   — page-section blocks in suites (docs/BLOCKS.md)
 │  └─ eslint-config/   house rules (see §8)
 ├─ apps/
-│  └─ storybook/       stories, docs, a11y + visual regression
+│  ├─ storybook/       stories, docs, a11y + visual regression
+│  └─ theme-editor/    Next.js app + Hono API + SQLite: create, verify, export themes (docs/THEME-EDITOR.md)
 ├─ docs/
 └─ turbo.json, pnpm-workspace.yaml
 ```
 
-Dependency direction: `tokens` ← `theme` ← `react` ← `blocks` ← `storybook`. `tokens` and the CSS emitted by
+Dependency direction: `tokens` ← `theme` ← `react` ← `blocks` ← `storybook`, `theme-editor`. `tokens` and the CSS emitted by
 `theme` never depend on React.
 
 ## 4. Token layer

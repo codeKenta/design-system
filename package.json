@@ -12,6 +12,7 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "storybook": "pnpm --filter @ds/storybook dev",
+    "editor": "pnpm --filter @ds/theme-editor dev",
     "test:visual": "pnpm --filter @ds/storybook test:visual",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

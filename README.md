@@ -14,9 +14,11 @@ turned into CSS custom properties, with a light and a dark mode per brand. See
 | `@ds/blocks`        | Page-section blocks in suites (Generic first), built on `@ds/react`.  |
 | `@ds/eslint-config` | Shared lint rules, including the house rules.                         |
 | `apps/storybook`    | Storybook: docs, a11y matrix, visual regression.                      |
+| `apps/theme-editor` | Next.js app and API to create, verify and export themes.              |
 
 Components and brands are also described as JSON, for generative UI and theme generators: see
-[docs/MANIFEST.md](docs/MANIFEST.md). Blocks, suites and their conventions: [docs/BLOCKS.md](docs/BLOCKS.md).
+[docs/MANIFEST.md](docs/MANIFEST.md). Blocks, suites and their conventions: [docs/BLOCKS.md](docs/BLOCKS.md). The theme editor and
+its API: [docs/THEME-EDITOR.md](docs/THEME-EDITOR.md).
 
 ## Requirements
 
@@ -31,6 +33,7 @@ Components and brands are also described as JSON, for generative UI and theme ge
 | ------------------------------------------------ | ---------------------------------------------------------------------------- |
 | `pnpm install`                                   | Install dependencies                                                         |
 | `pnpm storybook`                                 | Storybook on http://localhost:6006                                           |
+| `pnpm editor`                                    | Theme editor on http://localhost:3100 (build the packages first)             |
 | `pnpm turbo run typecheck lint test build`       | Everything CI runs                                                           |
 | `pnpm test`                                      | Unit tests + every story's play function and axe check in every brand × mode |
 | `pnpm test:visual`                               | Screenshot every story × brand × mode in the Playwright Docker image         |

@@ -5,6 +5,7 @@ export type ActionPayload =
   | undefined
   | string
   | string[]
+  | number
   | boolean
   | { value: string }
   | { checked: boolean; value: string }
@@ -29,8 +30,8 @@ export function payloadOf(event: string, args: unknown[]): ActionPayload {
     }
     case 'onValueChange':
     case 'onSelect':
-      return typeof first === 'string' || Array.isArray(first)
-        ? (first as string | string[])
+      return typeof first === 'string' || typeof first === 'number' || Array.isArray(first)
+        ? (first as string | number | string[])
         : undefined;
     case 'onOpenChange':
       return typeof first === 'boolean' ? first : undefined;

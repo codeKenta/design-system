@@ -25,7 +25,14 @@ const text = (description: string): Spec['children'] => ({ kind: 'text', descrip
 const none: Spec['children'] = { kind: 'none' };
 
 const TRIGGERS = ['Button', 'IconButton'] as const satisfies readonly ManifestName[];
-const CONTROLS = ['Input', 'Textarea', 'Select'] as const satisfies readonly ManifestName[];
+const CONTROLS = [
+  'Input',
+  'Textarea',
+  'Select',
+  'Combobox',
+  'ColorField',
+  'Slider',
+] as const satisfies readonly ManifestName[];
 
 const onClick: EventSpec = {
   description: 'Called when it is activated.',
@@ -113,6 +120,30 @@ export const COMPOSITION = {
     },
   },
   Select: { children: none, events: { onChange } },
+  Combobox: {
+    children: none,
+    events: {
+      onValueChange: { description: 'Called with the chosen option.', args: 'value: string' },
+    },
+  },
+  ColorField: {
+    children: none,
+    events: {
+      onValueChange: {
+        description: 'Called with a valid lower-case `#rrggbb` when the colour changes.',
+        args: 'value: string',
+      },
+    },
+  },
+  Slider: {
+    children: none,
+    events: {
+      onValueChange: {
+        description: 'Called with the new value as it moves.',
+        args: 'value: number',
+      },
+    },
+  },
   RadioGroup: {
     children: none,
     events: {

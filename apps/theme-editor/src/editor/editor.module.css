@@ -1,0 +1,61 @@
+/*
+ * Page layout only: the controls beside a preview that stays in view. Everything inside uses
+ * @ds/react components; values come from the editor's own (Saasy) theme variables.
+ */
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+  gap: var(--ds-space-xl);
+  align-items: start;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  min-width: 0;
+}
+
+/* The save bar stays at the top of the controls while they scroll. */
+.saveBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: var(--ds-space-sm);
+  background: var(--ds-color-background);
+}
+
+.preview {
+  position: sticky;
+  top: var(--ds-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-sm);
+  min-width: 0;
+}
+
+.previewCanvas {
+  height: calc(100vh - 10rem);
+  overflow: auto;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-container);
+}
+
+.previewTheme {
+  min-height: 100%;
+}
+
+@media (max-width: 64rem) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview {
+    position: static;
+  }
+
+  .previewCanvas {
+    height: 70vh;
+  }
+}

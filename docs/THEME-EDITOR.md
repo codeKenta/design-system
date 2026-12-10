@@ -22,6 +22,33 @@ made on (`baseVersion`), and a change on an outdated version is refused with `40
 The database is one file: `apps/theme-editor/.data/themes.db` (gitignored), or the path in
 `THEME_EDITOR_DB`. It uses Node's built-in `node:sqlite`, so there is nothing to install.
 
+## Editing a theme
+
+A theme's page (`/themes/:id`) puts every field of `EDITABLE_FIELDS` beside a live preview. Each
+field gets the control its metadata names:
+
+| Control | Fields                                     | Built with                                           |
+| ------- | ------------------------------------------ | ---------------------------------------------------- |
+| colour  | seeds                                      | `ColorField`                                         |
+| slider  | sizes, spacing, radii, weights, durations… | `Slider` over the core scale's steps (no free value) |
+| select  | type scale, density, shape, easing…        | `Combobox`, searchable                               |
+| text    | shadows, and fonts until the font picker   | `Input`                                              |
+
+Fields are grouped as in `EDITABLE_FIELDS` (Colours, Typography, …, Components / Button), and
+**Find a setting** searches names, groups and descriptions. An unset override shows the value the
+brand's choices give it (and the semantic token a component token follows); a value between two
+steps is placed on the nearest one and snaps when the slider moves.
+
+Changes are a **draft in the browser**: each one goes through `applyEdits` at once, so the preview
+shows the resolved theme and a field shows its error as you type. While any change does not
+resolve, Save is off and the preview keeps the last theme that did. **Save version** sends the
+draft as one `PATCH` (one version); **Discard** drops it, and each field can undo its change or,
+for optional fields, go back to the default. Leaving the page with unsaved changes asks first.
+
+The **preview** renders mock block pages (`src/editor/previewPages.ts`: landing page, article,
+features) with each block's placeholder copy, in a `ThemeRoot` given the draft theme, in light or
+dark mode. Download CSS gives the saved version.
+
 ## API
 
 All bodies are JSON. Errors are `{ error, message, issues: [{ path, message }] }`, with paths into
@@ -60,5 +87,6 @@ curl -X PATCH localhost:3100/api/themes/acme -H 'Content-Type: application/json'
 
 ## Not yet
 
-- Editor controls and a live preview with mock pages (part 4), and the font picker (part 5).
+- The font picker (part 5); fonts are text fields until then.
+- Colours stay seed-only: no per-token colour edits yet.
 - Sign-in: anyone who can reach the app can change themes. It comes with the chat's RAG step.

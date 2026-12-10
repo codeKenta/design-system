@@ -1,7 +1,8 @@
 import '@ds/theme/base.css';
 import '@ds/theme/saasy.css';
 import '@ds/react/styles.css';
-import { Box, Container, Header } from '@ds/react';
+import '@ds/blocks/styles.css';
+import { Box, Header } from '@ds/react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -22,9 +23,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           menuLabel="Menu"
           items={[{ label: 'Themes', href: '/' }]}
         />
-        <Container as="main" size="lg">
-          <Box paddingBlock="2xl">{children}</Box>
-        </Container>
+        <Box as="main" paddingBlock="2xl">
+          {children}
+        </Box>
       </body>
     </html>
   );

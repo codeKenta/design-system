@@ -34,7 +34,9 @@ export default async function ThemePage({ params }: { params: Promise<{ id: stri
             <Heading as="h1">{theme.name}</Heading>
             <Text variant="bodySm">
               Version {theme.version}, changed {dateFormat.format(new Date(theme.updatedAt))}.
-              Download gives the saved version.
+              Downloads give the saved version. “With fonts” adds @font-face rules that load the
+              fonts from the jsDelivr CDN; without, the file says which Fontsource packages to
+              install.
             </Text>
           </Stack>
           <Inline gap="sm" wrap>
@@ -44,6 +46,11 @@ export default async function ThemePage({ params }: { params: Promise<{ id: stri
               </a>
             </Button>
             <Button asChild variant="outline">
+              <a href={`${cssHref}?download=1&fonts=cdn`} download={`${theme.name}.css`}>
+                Download CSS with fonts
+              </a>
+            </Button>
+            <Button asChild variant="ghost">
               <a href={cssHref}>View CSS</a>
             </Button>
           </Inline>

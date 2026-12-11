@@ -3,3 +3,4 @@ dist
 storybook-static
 coverage
 .changeset/*.md
+apps/theme-editor/src/fonts/fontsource.json

@@ -1,8 +1,59 @@
 # Design System
 
-A token-driven, multi-brand React design system. A theme is a validated JavaScript token object
-turned into CSS custom properties, with a light and a dark mode per brand. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the plan.
+**A design system that machines can design with.** A multi-brand React design system where a
+theme is data and every component is described for a model, so a person or an AI can go from
+"fresh design, lots of space, bold modern typography, our brand colours" to a working, accessible,
+on-brand page in minutes, with no designer handoff and no rebuild.
+
+## Why
+
+Building a branded product UI usually means a long chain of handoffs: a designer picks colours and
+type, someone turns them into tokens, developers wire the tokens into components, someone checks
+contrast and accessibility, and every new brand or redesign starts the chain again. Generative AI
+can write UI code, but what it produces is usually generic, inconsistent from screen to screen, and
+not accessible. It doesn't know your components, your brand or your rules.
+
+## What it is
+
+A design system built from the ground up for **people and AI alike**:
+
+- **A theme is data, not code.** A brand is a small object: a few seed colours, fonts and design
+  choices (density, corner shape, elevation, type scale). The system resolves it into a complete
+  light and dark theme, generating colour palettes and **adjusting them until every text and
+  colour pair meets WCAG AA contrast**. A generated theme is accessible by construction, not by
+  review.
+- **Components and blocks a model can read.** Every component and page block has one schema that
+  becomes its TypeScript types, its documentation and a JSON manifest. A model gets the exact
+  catalogue of what exists and which props are allowed, and the renderer validates whatever it
+  produces before anything is drawn.
+- **Pages from blocks.** Full-width sections (heroes, feature cards, galleries, rich text) designed
+  to stack in any order. A page is a JSON list of blocks; with placeholder copy and images, a
+  layout can be previewed before a word of real content exists.
+- **Accessibility enforced by tooling.** WCAG 2.2 A + AA and EN 301 549: every story is tested
+  with axe in every brand and mode, and the linter rejects hard-coded user-facing text.
+- **Multi-brand from day one.** Four brands ship: two contrasting brands, a modern AI-SaaS brand,
+  and a grayscale **wireframe** theme for trying out layouts before any design decision is made.
+- **A theme editor** (`apps/theme-editor`), a web app and an API for agents:
+  - create a theme from a preset and tune it field by field, previewed live on mock pages
+  - colour pickers for the seeds, and sliders that snap to the design scale
+  - searchable dropdowns, and a font picker over about 2,000 open-source fonts
+  - every change validated and kept as a version, by a person or an agent
+  - the result downloads as one CSS file
+
+## Where it is going
+
+1. **Generative themes:** describe a brand in words in a chat, and an agent builds the theme
+   through the editor's API. The theme is contrast-checked, versioned and stays editable by hand.
+2. **Generative pages:** the same agent composes pages from the block catalogue, which the renderer
+   validates. When a model makes a mistake, it gets errors pointing to the exact field and can
+   correct itself.
+3. **The end goal, UI from your own data:** a signed-in user asks for a layout or a report, and
+   the AI generates it from data that user has access to (retrieval-augmented generation). It is
+   rendered in the organisation's own brand and components, and meets the accessibility bar
+   without anyone having to check.
+
+What is done, what is next and the known gaps: [docs/TODO.md](docs/TODO.md). How it is built:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Packages
 

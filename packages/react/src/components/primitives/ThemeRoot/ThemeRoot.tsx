@@ -10,8 +10,8 @@ import type { ThemeRootOwnProps } from './ThemeRoot.schema';
 export type ThemeRootProps = ThemeRootOwnProps & {
   /**
    * A theme object to apply at runtime, e.g. one generated from a brand input. It is validated
-   * (allowed values, WCAG contrast) and throws if invalid. Its stylesheet is added to the document
-   * head once, also when server rendering.
+   * (allowed values, WCAG contrast) and throws if invalid. Its stylesheet is rendered inside the
+   * root, also when server rendering, and follows every change to the theme (a live editor).
    */
   theme?: Theme;
   /** Content rendered in the theme. */
@@ -42,11 +42,12 @@ export function ThemeRoot({
       {...{ [BRAND_ATTRIBUTE]: brandName, [MODE_ATTRIBUTE]: mode }}
       className={className ? `${themeRoot} ${className}` : themeRoot}
     >
-      {stylesheet !== undefined && (
-        <style href={`ds-theme-${brandName}`} precedence="ds-theme">
-          {stylesheet}
-        </style>
-      )}
+      {/*
+       * A plain <style>, not a hoisted one (href + precedence): React keeps the first stylesheet
+       * it sees for an href, so a theme edited under the same name would never update. The
+       * stylesheet declares the layer order itself, so its place in the body does not matter.
+       */}
+      {stylesheet !== undefined && <style>{stylesheet}</style>}
       <PortalContainerContext value={container ?? undefined}>{children}</PortalContainerContext>
     </div>
   );

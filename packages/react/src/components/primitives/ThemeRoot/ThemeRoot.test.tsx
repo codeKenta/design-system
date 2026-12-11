@@ -31,7 +31,7 @@ describe('ThemeRoot', () => {
     });
   });
 
-  it('applies a runtime theme: validated, named after the theme, stylesheet in the head', async () => {
+  it('applies a runtime theme: validated, named after the theme, stylesheet inside the root', () => {
     const { theme } = resolveTheme({
       ...fjord,
       name: 'preview',
@@ -42,10 +42,32 @@ describe('ThemeRoot', () => {
         content
       </ThemeRoot>,
     );
-    expect(screen.getByTestId('root').getAttribute('data-ds-brand')).toBe('preview');
-    await waitFor(() => {
-      expect(document.head.innerHTML).toContain('[data-ds-brand="preview"][data-ds-mode="light"]');
-    });
+    const root = screen.getByTestId('root');
+    expect(root.getAttribute('data-ds-brand')).toBe('preview');
+    expect(root.querySelector('style')?.textContent).toContain(
+      '[data-ds-brand="preview"][data-ds-mode="light"]',
+    );
+  });
+
+  it('follows changes to a runtime theme that keeps its name', () => {
+    const themeWith = (primary: string) =>
+      resolveTheme({ ...fjord, name: 'preview', seeds: { ...fjord.seeds, primary } }).theme;
+    const first = themeWith('#7c3aed');
+    const { rerender } = render(
+      <ThemeRoot theme={first} data-testid="root">
+        content
+      </ThemeRoot>,
+    );
+    const second = themeWith('#0e9f6e');
+    rerender(
+      <ThemeRoot theme={second} data-testid="root">
+        content
+      </ThemeRoot>,
+    );
+    const styles = document.querySelectorAll('style');
+    const css = [...styles].map((style) => style.textContent).join('\n');
+    expect(css).toContain(`--ds-color-primary: ${second.light.semantic.color.primary};`);
+    expect(css).not.toContain(`--ds-color-primary: ${first.light.semantic.color.primary};`);
   });
 
   it('refuses an invalid runtime theme', () => {

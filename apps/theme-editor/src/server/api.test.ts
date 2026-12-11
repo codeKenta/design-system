@@ -16,6 +16,7 @@ interface Body {
   endpoints: string[];
   fields: EditableField[];
   presets: { name: string }[];
+  fonts: { id: string; category: string }[];
 }
 
 let store: ThemeStore;
@@ -145,6 +146,30 @@ describe('theme API', () => {
     const download = await call('GET', '/api/themes/acme/css?version=1&download=1');
     expect(download.headers.get('Content-Disposition')).toBe('attachment; filename="acme.css"');
     expect((await call('GET', '/api/themes/acme/css?version=9')).status).toBe(404);
+  });
+
+  it('lists Fontsource fonts by query and category, and refuses an unknown category', async () => {
+    const { fonts } = (await call('GET', '/api/fonts?q=playfair')).json();
+    expect(fonts.map((font) => font.id)).toContain('playfair-display');
+    const mono = (await call('GET', '/api/fonts?category=monospace')).json();
+    expect(mono.fonts.every((font) => font.category === 'monospace')).toBe(true);
+    const bad = await call('GET', '/api/fonts?category=comic');
+    expect(bad.status).toBe(422);
+    expect(paths(bad.json().issues)).toEqual(['category']);
+  });
+
+  it('names the fonts to install in the CSS, and includes CDN @font-face rules on request', async () => {
+    await create('studio', 'saasy');
+    const plain = await call('GET', '/api/themes/studio/css');
+    expect(plain.text).toContain(
+      'npm install @fontsource-variable/geist @fontsource-variable/geist-mono',
+    );
+    expect(plain.text).not.toContain('@font-face');
+    const cdn = await call('GET', '/api/themes/studio/css?fonts=cdn');
+    expect(cdn.text).toContain('@font-face');
+    expect(cdn.text).toContain('https://cdn.jsdelivr.net/fontsource/fonts/geist:vf@latest/');
+    expect(cdn.text.indexOf('@font-face')).toBeLessThan(cdn.text.indexOf('--ds-color-primary'));
+    expect((await call('GET', '/api/themes/studio/css?fonts=all')).status).toBe(422);
   });
 
   it('replaces and deletes themes, and answers unknown ids with 404', async () => {

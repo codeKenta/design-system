@@ -12,7 +12,10 @@ import {
   Stack,
 } from '@ds/react';
 import type { EditableField, FieldValue } from '@ds/tokens';
+import { useState } from 'react';
 import { plainText, stepIndex } from './draft';
+import { FontInput } from './FontInput';
+import { useFonts } from './useFonts';
 
 export interface FieldControlProps {
   field: EditableField;
@@ -30,6 +33,10 @@ export interface FieldControlProps {
 /** What a field shows when it sets nothing: the theme's value and where it comes from. */
 function hint(field: EditableField, effective: FieldValue, off: boolean): string {
   const parts = [plainText(field.description)];
+  if (field.control.kind === 'font') {
+    if (effective.value !== undefined) parts.push(`Stack: ${effective.value}.`);
+    return parts.join(' ');
+  }
   if (effective.source === 'default') {
     const from = effective.reference
       ? `follows ${effective.reference.slice(1, -1).replace('semantic.', '')}`
@@ -44,7 +51,7 @@ function hint(field: EditableField, effective: FieldValue, off: boolean): string
 
 /**
  * One editable field, with the control its metadata names: colour, slider on the core scale,
- * searchable dropdown, or text. Fonts are text until the font picker arrives.
+ * searchable dropdown, font picker or text.
  */
 export function FieldControl({
   field,
@@ -60,6 +67,7 @@ export function FieldControl({
   const slider = control.kind === 'slider' ? stepIndex(control.steps, shown) : undefined;
   const isOverride = path.startsWith('overrides.');
   const canClear = !field.required && value !== undefined;
+  const [editStack, setEditStack] = useState(false);
 
   let input;
   switch (control.kind) {
@@ -107,11 +115,21 @@ export function FieldControl({
       );
       break;
     case 'font':
+      input = (
+        <FontFieldInput
+          path={path}
+          stack={shown}
+          editStack={editStack}
+          optional={!field.required}
+          onChange={onChange}
+        />
+      );
+      break;
     case 'text':
       input = (
         <Input
           value={shown ?? ''}
-          placeholder={control.kind === 'text' ? control.placeholder : undefined}
+          placeholder={control.placeholder}
           autoComplete="off"
           spellCheck={false}
           onChange={(event) => {
@@ -132,8 +150,20 @@ export function FieldControl({
       >
         {input}
       </FormField>
-      {(changed || canClear) && (
+      {(changed || canClear || control.kind === 'font') && (
         <Inline gap="xs" align="center" wrap>
+          {control.kind === 'font' && (
+            <Button
+              size="sm"
+              variant="ghost"
+              aria-pressed={editStack}
+              onClick={() => {
+                setEditStack(!editStack);
+              }}
+            >
+              Edit as text
+            </Button>
+          )}
           {changed && <Badge tone="info">Unsaved</Badge>}
           {changed && (
             <Button
@@ -161,4 +191,10 @@ export function FieldControl({
       )}
     </Stack>
   );
+}
+
+/** The font picker, with the font list it needs: loaded only once a font field is shown. */
+function FontFieldInput(props: Omit<Parameters<typeof FontInput>[0], 'fonts'>) {
+  const fonts = useFonts();
+  return <FontInput {...props} fonts={fonts} />;
 }
